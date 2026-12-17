@@ -5,6 +5,14 @@ ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 TMP_DIR="$(mktemp -d)"
 trap 'rm -rf "$TMP_DIR"' EXIT
 
+# Manifiesto de prueba: una fila fijada contra un upstream permitido y otra manual.
+# No se usa el real para que el test no dependa de qué esté vendorizado hoy.
+printf '%s\n' \
+  '# component	local_path	upstream_url	upstream_ref	local_ref	notes' \
+  'mattpocock-skills-adapted	agents/.agents/skills/grilling	https://github.com/mattpocock/skills.git	HEAD	6cbdba434fd15fc3818302a5843593da47db2eb4	Pinned fixture.' \
+  'manual-fixture	some/path	https://example.com/x.git	manual	unknown	Manual fixture.' \
+  >"$TMP_DIR/fixture.tsv"
+
 write_git_stub() {
   local mode="$1"
   mkdir -p "$TMP_DIR/bin"
@@ -99,7 +107,7 @@ run_check() {
   export GIT_COMMON_DIR="$TMP_DIR/evil-common.git"
   export GIT_CONFIG="$TMP_DIR/evil-config"
   export GIT_ASKPASS="$TMP_DIR/evil-askpass"
-  "$ROOT_DIR/scripts/check-vendor-updates.sh" "$ROOT_DIR/scripts/vendor/upstreams.tsv"
+  "$ROOT_DIR/scripts/check-vendor-updates.sh" "$TMP_DIR/fixture.tsv"
 }
 
 run_check_with_manifest() {
@@ -116,9 +124,9 @@ STUB
 }
 
 output="$(run_check current)"
-grep -Fq 'herdr-skill' <<<"$output"
-grep -Fq 'current' <<<"$output"
 grep -Fq 'mattpocock-skills-adapted' <<<"$output"
+grep -Fq 'current' <<<"$output"
+grep -Fq 'manual-fixture' <<<"$output"
 grep -Fq 'manual/unknown' <<<"$output"
 
 output="$(run_check updated)"
@@ -144,43 +152,43 @@ grep -Fq 'current' <<<"$output"
 malicious_manifest="$TMP_DIR/malicious.tsv"
 
 cat >"$malicious_manifest" <<'EOF'
-herdr-skill	agents/.agents/skills/herdr	--upload-pack=evil	HEAD	6cbdba434fd1	Option-like URL.
+mattpocock-skills-adapted	agents/.agents/skills/grilling	--upload-pack=evil	HEAD	6cbdba434fd1	Option-like URL.
 EOF
 output="$(run_check_with_manifest "$malicious_manifest")"
 grep -Fq 'blocked_value' <<<"$output"
 
 cat >"$malicious_manifest" <<'EOF'
-herdr-skill	agents/.agents/skills/herdr	https://example.com/ogulcancelik/herdr.git	HEAD	6cbdba434fd1	Wrong host.
+mattpocock-skills-adapted	agents/.agents/skills/grilling	https://example.com/mattpocock/skills.git	HEAD	6cbdba434fd1	Wrong host.
 EOF
 output="$(run_check_with_manifest "$malicious_manifest")"
 grep -Fq 'blocked_upstream' <<<"$output"
 
 cat >"$malicious_manifest" <<'EOF'
-herdr-skill	agents/.agents/skills/herdr	ssh://github.com/ogulcancelik/herdr.git	HEAD	6cbdba434fd1	Wrong protocol.
+mattpocock-skills-adapted	agents/.agents/skills/grilling	ssh://github.com/mattpocock/skills.git	HEAD	6cbdba434fd1	Wrong protocol.
 EOF
 output="$(run_check_with_manifest "$malicious_manifest")"
 grep -Fq 'blocked_upstream' <<<"$output"
 
 cat >"$malicious_manifest" <<'EOF'
-herdr-skill	agents/.agents/skills/herdr	https://github.com/ogulcancelik/herdr.git	--upload-pack=evil	6cbdba434fd1	Option-like ref.
+mattpocock-skills-adapted	agents/.agents/skills/grilling	https://github.com/mattpocock/skills.git	--upload-pack=evil	6cbdba434fd1	Option-like ref.
 EOF
 output="$(run_check_with_manifest "$malicious_manifest")"
 grep -Fq 'blocked_value' <<<"$output"
 
 cat >"$malicious_manifest" <<'EOF'
-herdr-skill	agents/.agents/skills/herdr	https://github.com/ogulcancelik/herdr.git	refs/heads/main..evil	6cbdba434fd1	Invalid ref.
+mattpocock-skills-adapted	agents/.agents/skills/grilling	https://github.com/mattpocock/skills.git	refs/heads/main..evil	6cbdba434fd1	Invalid ref.
 EOF
 output="$(run_check_with_manifest "$malicious_manifest")"
 grep -Fq 'invalid_ref' <<<"$output"
 
 cat >"$malicious_manifest" <<'EOF'
-herdr-skill	agents/.agents/skills/herdr	https://github.com/ogulcancelik/herdr.git	refs/tags/v1.0.0	6cbdba434fd15fc3818302a5843593da47db2eb4	Tags are not needed by the inventory.
+mattpocock-skills-adapted	agents/.agents/skills/grilling	https://github.com/mattpocock/skills.git	refs/tags/v1.0.0	6cbdba434fd15fc3818302a5843593da47db2eb4	Tags are not needed by the inventory.
 EOF
 output="$(run_check_with_manifest "$malicious_manifest")"
 grep -Fq 'invalid_ref' <<<"$output"
 
 cat >"$malicious_manifest" <<'EOF'
-herdr-skill	agents/.agents/skills/herdr	https://github.com/ogulcancelik/herdr.git	HEAD	6cbdba434fd1	Short hash.
+mattpocock-skills-adapted	agents/.agents/skills/grilling	https://github.com/mattpocock/skills.git	HEAD	6cbdba434fd1	Short hash.
 EOF
 output="$(run_check_with_manifest "$malicious_manifest")"
 grep -Fq 'invalid_local_ref' <<<"$output"

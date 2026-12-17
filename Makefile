@@ -3,7 +3,7 @@
 
 # vscode se stowea solo en macOS (~/Library/…); en Linux VS Code lee ~/.config/Code/User,
 # que configura vscode-install vía install.sh. gnome sigue el mismo patrón condicional.
-PACKAGES := shell git starship ghostty herdr opencode codex claude agents nvim
+PACKAGES := shell git starship ghostty opencode codex claude agents nvim
 ifeq ($(shell uname -s),Darwin)
 PACKAGES += vscode
 endif
@@ -39,9 +39,7 @@ help:
 	@echo "  make render-install - Instala mesh-render en VS Code (requiere node y code)"
 	@echo "  make cli-build      - Compila el CLI mesh-review (genera agents/.agents/skills/doc-review/bin/mesh-review.mjs)"
 	@echo "  make vendor-check   - Comprueba metadatos upstream de componentes vendorizados (no actualiza nada)"
-	@echo "  make collie-install - Instala Collie (puente móvil de herdr) y enlaza sus presets"
 	@echo "  make terminal-browser-install - Instala Terminal Browser fijado y con el parche para artefactos de claude.ai"
-	@echo "  make assistant-install - Instala el Assistant de herdr (herdr-task vendorizado, plantillas, ajustes)"
 	@echo "  make nvim-install   - Instala Neovim >= 0.11 y el CLI de tree-sitter en ~/.local/bin (sin sudo, idempotente)"
 	@echo "  make link-skills - Symlink ~/.claude/skills -> ~/.agents/skills"
 	@echo "  make seed-claude-settings - Copia settings.json base a ~/.claude (no sobreescribe)"
@@ -257,32 +255,12 @@ wsl-terminal:
 		bash "$(abspath windows-terminal/scripts/install.sh)"; \
 	fi
 
-# Instala Collie, el puente que sirve los panes de herdr al móvil por el tailnet.
-# collie/ no entra en PACKAGES ni en `make install`: el puente es acceso a shell remoto
-# y se instala a propósito, no de arrastre. El script no usa sudo y es idempotente.
-.PHONY: collie-install
-collie-install:
-	@bash "$(abspath collie/scripts/install.sh)"
-
-# Instala Terminal Browser, el navegador que abre los artefactos de claude.ai en un pane
-# de herdr. Fuera de PACKAGES y de `make install`: su parche rebaja el aislamiento de
+# Instala Terminal Browser, el navegador que abre los artefactos de claude.ai en un panel
+# del terminal. Fuera de PACKAGES y de `make install`: su parche rebaja el aislamiento de
 # Chromium y se instala a propósito (ver terminal-browser/README.md). Sin sudo, idempotente.
 .PHONY: terminal-browser-install
 terminal-browser-install:
 	@bash "$(abspath terminal-browser/scripts/install.sh)"
-
-# Enlaza los atajos de la app gráfica de herdr. Fuera de PACKAGES: la app regenera su
-# keys.json al instante y Stow abortaría contra él (ver herdr-app/README.md). Solo macOS.
-.PHONY: herdr-app-install
-herdr-app-install:
-	@bash "$(abspath herdr-app/scripts/install.sh)"
-
-# Instala el Assistant (ADR 0004): herdr-task vendorizado, lanzador, plantillas y ajustes
-# iniciales. Fuera de PACKAGES y de `make install`: arranca agentes fuera del sandbox y se
-# instala a propósito. Se niega junto a un shepherdr (ver assistant/vendor/PATCHES.md).
-.PHONY: assistant-install
-assistant-install:
-	@bash "$(abspath assistant/scripts/install.sh)"
 
 .PHONY: nvim-install
 nvim-install:
@@ -307,15 +285,6 @@ health:
 		echo "  n/a ghostty  (WSL — usa Windows Terminal)"; \
 	else \
 		command -v ghostty >/dev/null && echo "  ok  ghostty" || echo "  --  ghostty  (brew install --cask ghostty)"; \
-	fi
-	@if [ "$(IS_WSL)" = "1" ]; then \
-		echo "  n/a herdr    (WSL — no disponible)"; \
-	else \
-		command -v herdr >/dev/null && echo "  ok  herdr" || echo "  --  herdr    (brew install herdr)"; \
-		command -v herdr >/dev/null && herdr integration status 2>/dev/null \
-			| grep -qE '^claude: current' \
-			&& echo "  ok  integraciones herdr (claude·codex·opencode)" \
-			|| echo "  --  integraciones herdr (ver docs/INSTALL.md)"; \
 	fi
 	@command -v jq       >/dev/null && echo "  ok  jq"       || echo "  --  jq  (requerido por los hooks de seguridad)"
 	@if [ "$$(uname -s)" = "Linux" ]; then \
@@ -345,31 +314,12 @@ health:
 			|| echo "  --  Rectangle  (brew install --cask rectangle)"; \
 		[ -d /Applications/Rectangle.app ] && { \
 			[ "$$(defaults read com.knollsoft.Rectangle alternateDefaultShortcuts 2>/dev/null)" = "0" ] \
-				&& echo "  ok  Rectangle en juego Spectacle (Ctrl+Opt+letra libre para herdr)" \
-				|| echo "  --  Rectangle en juego recomendado: pisa chords de herdr (corre 'make macos-rectangle')"; \
+				&& echo "  ok  Rectangle en juego Spectacle (Ctrl+Opt+letra libre para los chords de Rex)" \
+				|| echo "  --  Rectangle en juego recomendado: pisa chords ctrl+alt de Rex (corre 'make macos-rectangle')"; \
 		}; \
 	fi
 	@[ "$$(uname -s)" = "Linux" ] && [ "$(IS_WSL)" != "1" ] && { command -v gsettings >/dev/null && echo "  ok  gsettings" || echo "  --  gsettings"; } || true
 	@[ "$$(uname -s)" = "Linux" ] && [ "$(IS_WSL)" != "1" ] && { systemctl --user is-active dotmesh-monitor-guard.service >/dev/null 2>&1 && echo "  ok  dotmesh-monitor-guard (eco tras hotplug de monitores)" || echo "  --  dotmesh-monitor-guard inactivo (corre 'make gnome-rice')"; } || true
-	@[ "$$(uname -s)" = "Linux" ] && [ "$(IS_WSL)" != "1" ] && { \
-		if systemctl --user list-unit-files 2>/dev/null | grep -q '^collie'; then \
-			systemctl --user is-active collie.service >/dev/null 2>&1 \
-				&& echo "  ok  collie activo (párralo al terminar: systemctl --user stop collie)" \
-				|| echo "  ok  collie instalado y parado (arranque manual, por diseño)"; \
-		else \
-			echo "  --  collie no instalado (opcional: corre 'make collie-install')"; \
-		fi; \
-	} || true
-	@if [ -d "$$HOME/.config/herdr/plugins/config/herdr.collie" ]; then \
-		[ -L "$$HOME/.config/herdr/plugins/config/herdr.collie/keys.toml" ] \
-			&& echo "  ok  presets de collie enlazados" \
-			|| echo "  --  presets de collie sin enlazar (corre 'make collie-install')"; \
-	fi
-	@if [ -e "$$HOME/.herdr/.dotmesh-assistant" ] || [ -L "$$HOME/.local/bin/herdr-task" ]; then \
-		bash "$(abspath assistant/scripts/install.sh)" --status || true; \
-	else \
-		echo "  --  assistant no instalado (opcional: corre 'make assistant-install')"; \
-	fi
 	@app="$${XDG_DATA_HOME:-$$HOME/.local/share}/terminal-browser/app"; \
 	if [ -d "$$app" ]; then \
 		st=$$(bash "$(abspath terminal-browser/scripts/site-isolation.sh)" --status 2>&1) \

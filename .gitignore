@@ -35,10 +35,5 @@ codex/.codex/skills/terminal-browser
 # `agents/.stow-local-ignore` evita además que stow choque contra ellas.
 agents/.agents/skills/synced/
 
-# Red de seguridad: el .env del puente de Collie vive fuera del repo, en el directorio de
-# config del plugin. Nunca debería aparecer aquí, pero si alguien lo copia al paquete
-# mientras depura, `git add .` se lo llevaría: lleva las claves VAPID.
-collie/.config/herdr/plugins/config/herdr.collie/.env
-
 # Lo escribe Claude Code junto a un mod que carga, apuntando a los tipos que genera.
 claude/.claude/mods/*/tsconfig.json
