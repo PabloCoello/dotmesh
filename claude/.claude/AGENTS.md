@@ -61,21 +61,9 @@ freno real que queda, así que no lo esquives por comodidad.
   inofensivo. Para temporales usa `$TMPDIR`, nunca `/tmp` a pelo.
 - **Sin `bubblewrap` y `socat` la sesión no arranca**, porque la plantilla lleva
   `failIfUnavailable`. Correr sin caja y no enterarse es peor que no correr.
-- **Cuatro comandos corren fuera** (`excludedCommands`): `stow` y `make`, que
-  escriben por todo `$HOME` cuando instalan dotfiles; `herdr`, que necesita su
-  socket Unix; y `gh`, que dentro de la caja pierde el token del llavero y se
-  degrada a anónimo sin decirlo.
-- **`hc` y `herdr-task` se excluyen por sesión, nunca en la plantilla.** El
-  daemon de herdr-core arranca fuera de la caja lo que se le pida (`hc run`,
-  `send`, `file write`…), así que solo los excluye la sesión del Assistant,
-  con el `--settings` de su lanzador (`assistant/bin/assistant`), que además
-  niega los verbos de `hc` que ejecutan o escriben (`run`, `exec`, `file`…) y
-  cualquier llamada que empiece por una opción. Un worker de
-  `herdr-task` excluye solo sus propios verbos, uno a uno (`herdr-task ready *`,
-  `status *`…), y tiene negados todos los demás. Ni el Assistant ni los workers
-  tienen la escotilla: herdr-task trata como agente a quien llama sin terminal
-  de control, y con la escotilla bastaría un pty para pasar por la persona. Si una sesión normal necesita `hc`, no lo añadas a
-  la plantilla: ADR 0004, enmienda.
+- **Tres comandos corren fuera** (`excludedCommands`): `stow` y `make`, que
+  escriben por todo `$HOME` cuando instalan dotfiles; y `gh`, que dentro de la
+  caja pierde el token del llavero y se degrada a anónimo sin decirlo.
 - **La exclusión vale para el comando que lanzas, no para lo que ese comando
   lance.** Dentro de un script todo hereda la caja. Por eso un harness que
   arranca sesiones headless se corre por su target de `make`, no llamando al
@@ -88,7 +76,7 @@ freno real que queda, así que no lo esquives por comodidad.
   02-10-2026 contra la 2.1.287, esa misma línea da `TMPDIR` puesto y 5
   procesos: la cadena ahora corre **dentro**. El agujero se cerró entre las dos
   versiones. Upstream no documenta ni el agujero ni su cierre, así que la lista
-  se queda en cuatro por prudencia y porque nada nuevo pide entrada, ya no
+  se queda en tres por prudencia y porque nada nuevo pide entrada, ya no
   porque una entrada arrastre la cadena.
 - **Una redirección o una tubería bastan para meter la llamada en la caja.**
   Medido el 02-10-2026 con un Makefile sonda que imprime `TMPDIR` y cuenta
@@ -129,7 +117,7 @@ freno real que queda, así que no lo esquives por comodidad.
   tunnel failed, response 403`; sin ella, los dos devuelven 200. El `curl` no
   dice qué host cayó, pero el aviso que te llega sí (`deny network-outbound
   example.org:443`). Corta `curl`, `npm`, `git`, `uv` y `pip` directos. No
-  alcanza a los cuatro excluidos, que corren fuera y por tanto fuera de la
+  alcanza a los tres excluidos, que corren fuera y por tanto fuera de la
   lista: `api.github.com` no es lo que hace funcionar a `gh`. Tampoco a
   WebFetch, que no va en la caja. Un servidor en localhost sigue funcionando. Un
   dominio no cubre sus subdominios, por eso los de GitHub van uno a uno. Si algo

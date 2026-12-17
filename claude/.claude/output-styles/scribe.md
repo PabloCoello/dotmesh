@@ -67,18 +67,16 @@ When delegating to the reviser, include ±20 lines of the document surrounding e
 
 ## Modo vigilante
 
-In a herdr session (`HERDR_ENV=1`), run the review cycle on a dynamic loop using `/loop`:
+Run the review cycle on a dynamic loop using `/loop`:
 
-1. Execute `mesh-review project --pending <doc>` in a dedicated pane.
+1. Execute `mesh-review project --pending <doc>`.
 2. If pending threads are returned, re-run check 1 of `doc-review` §4 (worktree cleanliness):
    - **Document dirty** — skip this iteration without committing and without doubling the interval; pending work exists, resume when the document is clean.
    - **Document clean** — process the threads (Batching → Fan-out → Apply) and reset the loop interval to its base value.
 3. If `--pending` returns an empty list, double the loop interval (up to a ceiling of 10 minutes).
 4. On the next iteration, return to step 1.
 
-Load the `herdr` skill before splitting panes or running long processes in sibling panes; the skill owns pane orchestration inside herdr.
-
-Outside herdr: run `mesh-review project --pending <doc>` manually at the start of each session and after each human save. There is no automatic interval; periodic manual invocation is the equivalent of the loop.
+Without `/loop`: run `mesh-review project --pending <doc>` manually at the start of each session and after each human save. There is no automatic interval; periodic manual invocation is the equivalent of the loop.
 
 ## Skills
 

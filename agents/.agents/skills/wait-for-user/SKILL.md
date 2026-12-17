@@ -27,7 +27,7 @@ WAIT_FOR_USER: choose whether to keep the broader commit or split the ambiguous 
 - A destructive or high-blast-radius action needs explicit approval.
 - A review, security, maths, or editor pass returns a blocking issue and the next step is a human choice.
 - A needed secret, credential, private URL, or local account setup is missing.
-- A subagent, herdr pane, Claude, Codex, or another tool cannot ask a native blocking question.
+- A subagent, terminal pane, Claude, Codex, or another tool cannot ask a native blocking question.
 
 ## OpenCode path
 
