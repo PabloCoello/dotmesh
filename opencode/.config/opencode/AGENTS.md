@@ -75,7 +75,7 @@ sobre este archivo.
 - En OpenCode, solo los agentes `primary` usan la herramienta nativa `question`:
   pregunta cerrada, opción recomendada primero, sin pedir secretos. Tras llamar a
   `question`, no uses más herramientas hasta recibir respuesta.
-- En subagentes, herdr, Claude, Codex o flujos de solo texto, emite una sola línea
+- En subagentes, Claude, Codex o flujos de solo texto, emite una sola línea
   `WAIT_FOR_USER: <decisión concreta>` y detente. No hagas polling, sleep,
   daemon, job board ni plugins para esperar.
 

@@ -138,7 +138,7 @@ En OpenCode, usa la herramienta nativa `question`: una pregunta cerrada, con la
 opción recomendada primero y sin pedir secretos. Tras llamar a `question`, no se
 usan más herramientas hasta recibir respuesta.
 
-En subagentes, herdr, Claude o Codex, si no hay pregunta nativa bloqueante, emite
+En subagentes, Claude o Codex, si no hay pregunta nativa bloqueante, emite
 una sola línea con este contrato y detente:
 
 ```text

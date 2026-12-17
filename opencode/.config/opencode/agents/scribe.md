@@ -126,7 +126,7 @@ OpenCode does not expose a `/loop` command. Run the watchful review cycle manual
    - **Document clean** — process the threads (Batching → Fan-out → Apply).
 3. If `--pending` returns an empty list, there is nothing to process; check again at the next natural pause in editing.
 
-This is the degraded equivalent of the Claude+herdr loop: the interval is driven by human action rather than an automatic timer. For documents under active review, run step 1 once per editing session or whenever you return to the document.
+This is the degraded equivalent of the Claude `/loop` watcher: the interval is driven by human action rather than an automatic timer. For documents under active review, run step 1 once per editing session or whenever you return to the document.
 
 ## Skills
 
