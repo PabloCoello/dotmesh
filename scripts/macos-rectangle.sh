@@ -12,11 +12,11 @@
 #
 #   false -> juego heredado de Spectacle: mitades en Cmd+Opt+flechas.
 #   true  -> juego "recomendado" de Rectangle: mitades y tercios en
-#            Ctrl+Opt+letra, que es justo la familia que usan los chords
-#            directos de herdr (ctrl+alt+h/j/k/l/c/d/g/n/p/q/w/x/z).
+#            Ctrl+Opt+letra, una familia que otras aplicaciones usan para
+#            sus propios atajos globales.
 #
-# Con true, Rectangle registra atajos globales y se come seis chords de herdr
-# (J, K, C, D, G, además de Ctrl+Opt+= y -). Por eso se deja en false.
+# Con true, Rectangle registra atajos globales en esa familia y se los come a
+# esas aplicaciones. Por eso se deja en false.
 
 set -e
 
@@ -59,7 +59,7 @@ set_int() {
 
 echo "→ aplicando prefs de Rectangle"
 
-# Juego de atajos: Spectacle. Deja libre Ctrl+Opt+letra para herdr.
+# Juego de atajos: Spectacle. Deja libre Ctrl+Opt+letra.
 set_bool alternateDefaultShortcuts false
 
 # Repetir el mismo atajo mueve la ventana al monitor siguiente (acrossMonitor)

@@ -242,7 +242,7 @@ if (mode) s.permissions = { defaultMode: mode };
 // con config aislado sale TMPDIR=[/tmp/claude-1000].
 //
 // Más estricto que la máquina a propósito. Un brazo no tiene nada que hacer
-// llamando a stow, make, herdr ni gh, así que excludedCommands va vacío: una
+// llamando a stow, make ni gh, así que excludedCommands va vacío: una
 // entrada ahí arrastra fuera de la caja la llamada encadenada entera.
 // allowUnsandboxedCommands en false para que tampoco pueda abrir la escotilla,
 // que es una decisión meditada y comando a comando de una sesión con una

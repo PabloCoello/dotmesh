@@ -1,9 +1,9 @@
-# terminal-browser: los artefactos de claude.ai en un pane de herdr
+# terminal-browser: los artefactos de claude.ai en un pane del terminal
 
 [Terminal Browser](https://github.com/zenbu-labs/terminal-browser) es un Chromium
 empaquetado con Electron que se dibuja dentro del terminal con el protocolo de gráficos
-de kitty. En dotmesh tiene un solo uso: abrir los artefactos de claude.ai en un pane de
-herdr, al lado de la conversación, y comentarlos sin cambiar de ventana.
+de kitty. En dotmesh tiene un solo uso: abrir los artefactos de claude.ai en un pane del
+terminal, al lado de la conversación, y comentarlos sin cambiar de ventana.
 
 Funciona gracias a un parche que rebaja una defensa de Chromium. Antes de usarlo, lee
 [el parche](#el-parche) y [las reglas de uso](#reglas-de-uso).
@@ -39,14 +39,14 @@ Quedan dos pasos manuales, una vez por máquina:
 2. **Sesión en claude.ai.** La primera vez que abras un artefacto, inicia sesión dentro
    del navegador. El perfil persiste entre arranques.
 
-herdr necesita `kitty_graphics = true` en su sección `[experimental]`. Ya está en
-`herdr/.config/herdr/config.toml`; sin ella, el pane se queda en negro.
+El terminal que hospede el pane tiene que admitir gráficos de kitty; sin ellos, el
+pane se queda en negro. Ghostty sí los admite.
 
 ## Uso
 
 ```bash
 terminal-browser open <url del artefacto> --split right
-terminal-browser ls         # navegadores y pestañas de esta pestaña de herdr
+terminal-browser ls         # navegadores y pestañas de esta pestaña del terminal
 terminal-browser shutdown   # cierra todos los navegadores y su daemon
 ```
 
@@ -56,12 +56,8 @@ Todos los panes comparten un mismo proceso de navegador: cerrar un pane no lo pa
 Claude Code también puede abrirlo. La skill `terminal-browser` le enseña los comandos
 (ver [lo que toca fuera del paquete](#lo-que-toca-fuera-del-paquete)).
 
-Cuando Claude Code publica un artefacto por primera vez dentro de un pane de herdr, el
-hook `claude/.claude/hooks/offer-terminal-browser.sh` le recuerda que ofrezca abrirlo al
-lado. Solo lo ofrece: el navegador se abre si aceptas. Calla al republicar, porque la
-vista abierta se actualiza sola, y fuera de herdr o sin `terminal-browser` instalado. Del
-resultado de la publicación solo pasa al agente una URL de artefacto de claude.ai con la
-forma exacta; cualquier otra cosa se descarta.
+Ningún hook ofrece abrir el artefacto de forma automática: el agente lo abre cuando se
+lo pides.
 
 ## El parche
 
@@ -171,9 +167,9 @@ revertir el parche de aislamiento no se lleva el tope por delante.
 `TERMINAL_BROWSER_FPS` sigue mandando por encima del tope, con la misma prueba que hace
 el navegador: manda si es un número finito mayor que cero, y con cualquier otro valor se
 queda el tope. Y solo llega si está en el shell del pane que lanza el navegador:
-`open --split` pide a herdr que corra el comando en un pane nuevo, que no hereda el
+`open --split` pide al terminal que corra el comando en un pane nuevo, que no hereda el
 entorno de quien llama. Para probar otro
-ritmo hay que montar el pane a mano con `herdr pane split` y lanzar ahí el navegador
+ritmo hay que montar el pane a mano y lanzar ahí el navegador
 con la variable en línea y `--no-merge`.
 
 Tras aplicarlo o revertirlo hay que correr `terminal-browser shutdown`.
@@ -238,8 +234,8 @@ Además guarda su estado en `~/.local/state/terminal-browser/`.
 
 ## Trampas conocidas
 
-1. **Pane en negro.** Falta `kitty_graphics = true` en herdr, o el terminal que hospeda
-   herdr no admite gráficos de kitty. Ghostty sí los admite.
+1. **Pane en negro.** El terminal que hospeda el pane no admite gráficos de kitty.
+   Ghostty sí los admite.
 2. **Dentro del sandbox de Bash de Claude Code no funciona**, porque `terminal-browser`
    escribe su estado en `~/.local/share` en cada llamada, también en `ls`, y la caja no
    deja escribir ahí. El agente lo lanza fuera del sandbox, comando a comando.
@@ -247,7 +243,8 @@ Además guarda su estado en `~/.local/state/terminal-browser/`.
    pliega cuando no existían), el `setup` crea el enlace de la skill dentro de
    `agents/.agents/skills/`. Aparece como fichero sin seguimiento y no se commitea. Lo
    mismo vale para `~/.codex/skills`.
-4. **WSL.** El instalador no hace nada, porque herdr no corre en WSL.
+4. **WSL.** El instalador no hace nada, porque no hay un terminal con gráficos de kitty
+   configurado para WSL.
 
 ## Deudas
 

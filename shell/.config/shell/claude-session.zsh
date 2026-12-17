@@ -14,7 +14,7 @@
 #
 # `--style` es azúcar de este wrapper: la CLI de Claude Code no lo conoce
 # ("error: unknown option --style"). Cualquier lanzamiento programático que no
-# pase por esta función —extensión mesh-review, panes de herdr, scripts— debe
+# pase por esta función —extensión mesh-review, scripts— debe
 # usar `--settings '{"outputStyle":…}'` directamente.
 #
 # Si el repo tiene `.claude-session-init.sh` ejecutable en la raíz, se

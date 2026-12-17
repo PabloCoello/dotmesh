@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 #
 # Installs Terminal Browser at dotmesh's pinned release, applies the site
-# isolation patch that makes claude.ai artifacts usable inside a herdr pane,
+# isolation patch that makes claude.ai artifacts usable inside a terminal pane,
 # hardens it (no web MIDI, no downloads) and caps its frame rate, which is what
 # keeps a pane responsive.
 #
@@ -34,9 +34,10 @@ info() { echo "→ $*"; }
 die()  { echo "  --  $1" >&2; exit "${2:-1}"; }
 
 # --- 1. Platform ------------------------------------------------------------
-# The point is opening artifacts in a herdr pane, and herdr does not run on WSL.
+# The point is opening artifacts in a terminal pane with kitty graphics, which
+# is not set up on WSL.
 if [ -n "${WSL_DISTRO_NAME:-}" ] || grep -qi microsoft /proc/version 2>/dev/null; then
-  ok "terminal-browser-install no aplica en WSL (herdr no disponible); no-op"
+  ok "terminal-browser-install no aplica en WSL (sin terminal con gráficos de kitty); no-op"
   exit 0
 fi
 case "$(uname -s)-$(uname -m)" in
