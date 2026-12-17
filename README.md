@@ -1,6 +1,6 @@
 # dotmesh
 
-Dotfiles personales para macOS y Linux. Gestiona la configuración del terminal (Ghostty), el multiplexor de agentes herdr, shell, Git, Starship, VS Code, OpenCode, Codex, Claude y skills globales de agentes.
+Dotfiles personales para macOS y Linux. Gestiona la configuración del terminal (Ghostty en Ubuntu; en macOS el terminal es Rex), shell, Git, Starship, VS Code, OpenCode, Codex, Claude y skills globales de agentes.
 
 ## Quick start
 
@@ -34,8 +34,7 @@ concederle Accesibilidad: ver [docs/INSTALL.md](docs/INSTALL.md#rectangle-macos)
 | Componente | Herramienta | Paquete Stow |
 |---|---|---|
 | Shell | Zsh + Oh-My-Zsh | [shell/](shell/) |
-| Terminal | Ghostty | [ghostty/](ghostty/) |
-| Multiplexor de agentes | herdr | [herdr/](herdr/) |
+| Terminal | Rex en macOS · Ghostty en Ubuntu (hasta que Rex tenga cliente Linux) | [ghostty/](ghostty/) |
 | Prompt | Starship | [starship/](starship/) |
 | Editor | VS Code | [vscode/](vscode/) |
 | VCS | Git + delta | [git/](git/) |
@@ -54,7 +53,6 @@ dotmesh/
 ├── git/        .gitconfig, .gitignore_global, .gitmessage
 ├── starship/   .config/starship.toml
 ├── ghostty/    .config/ghostty/{config,themes/dotmesh}   (terminal)
-├── herdr/      .config/herdr/config.toml   (multiplexor de agentes)
 ├── vscode/     Library/.../Code/User/{settings.json,keybindings*.json} · themes/ · extensions/ · scripts/
 ├── opencode/   .config/opencode/{agents,commands,opencode.json,README.md}
 ├── codex/      .codex/{config.toml,AGENTS.md}
@@ -79,7 +77,7 @@ siete acentos de sintaxis muteados usados solo como señal, y JetBrains Mono com
 voz de código. Se aplica como:
 
 - **VS Code** — tema `dotmesh` ([`vscode/themes/dotmesh-color-theme.json`](vscode/themes/dotmesh-color-theme.json)), activo en `settings.json`.
-- **Ghostty** — tema [`ghostty/.config/ghostty/themes/dotmesh`](ghostty/.config/ghostty/themes/dotmesh), activo vía `theme = dotmesh` en [`ghostty/.config/ghostty/config`](ghostty/.config/ghostty/config). herdr hereda esta paleta con `[theme] name = "terminal"`.
+- **Ghostty** — tema [`ghostty/.config/ghostty/themes/dotmesh`](ghostty/.config/ghostty/themes/dotmesh), activo vía `theme = dotmesh` en [`ghostty/.config/ghostty/config`](ghostty/.config/ghostty/config).
 - **Starship** — paleta `dotmesh` en [`starship/.config/starship.toml`](starship/.config/starship.toml): segmentos grafito con iconos de sintaxis.
 - **delta/Git** — colores de diff y estado alineados con la paleta.
 
@@ -249,19 +247,6 @@ El script vive en el root del repo como fichero normal. Tres formas de gestionar
 | Symlink desde dotmesh | Quieres versionar el script en un sitio central y sobrevivir re-clones | Guardar el script en `dotmesh/` y crear `ln -s` desde el repo destino |
 
 `.git/info/exclude` es un `.gitignore` privado de tu clone: no se versiona, no se sincroniza, solo lo lee tu git local. El fichero existe en disco del repo origen, el wrapper lo encuentra (vía fallback al repo origen, porque el worktree nuevo no recibe ficheros untracked) y lo ejecuta, pero `git status` lo ignora y `git add .` no lo incluye. Caveat: si re-clonas el repo, pierdes tanto el script como la regla de exclude — en ese caso, prefiere la opción de symlink.
-
-## Montar un espacio de herdr: `hspace`
-
-`shell/.config/shell/functions.zsh` define `hspace`, que prepara el espacio de trabajo actual de herdr desde el pane en el que lo ejecutas. Crea dos pestañas nuevas sin robarte el foco, ambas con el cwd del directorio donde lanzas el comando: una ejecuta el harness (primer argumento, `claude` por defecto) y la otra abre `nvim .`. Junto con la terminal desde la que lo ejecutas, el espacio queda con tres pestañas: terminal, harness y editor.
-
-```bash
-cd ~/proyectos/mi-repo
-hspace                     # terminal + claude + nvim
-hspace opencode            # terminal + opencode + nvim
-hspace "claude --resume"   # el harness admite el comando completo, entre comillas
-```
-
-Requiere ejecutarse dentro de herdr (`HERDR_ENV=1`); fuera, avisa y devuelve error. Las pestañas se crean en el workspace enfocado: herdr solo arranca el shell de una pestaña nueva cuando su workspace está a la vista, así que `hspace` no sirve para preparar workspaces en segundo plano. La función usa sintaxis común a bash y zsh, como el resto de `functions.zsh`; si trabajas en bash, sourcéalo igual que `claude-session.zsh`: `source ~/Documentos/GitHub/dotmesh/shell/.config/shell/functions.zsh` en tu `~/.bashrc`.
 
 ## Comandos del Makefile
 

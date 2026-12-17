@@ -120,8 +120,7 @@ del prompt. Cualquier ajuste de color empieza aquí.
 | Editor | [`nvim/.config/nvim/colors/dotmesh.lua`](../nvim/.config/nvim/colors/dotmesh.lua) | colorscheme `dotmesh` de Neovim: paleta en `lua/dotmesh/palette.lua`, mismo mapa de sintaxis que el tema de VS Code, `g:terminal_color_0..15` iguales a los ANSI de Ghostty y tema de lualine a juego |
 | Revisión | [`vscode/review-extension/`](../vscode/review-extension/) | fondo `rgba(108,182,176,0.18)` (teal con alpha, compatible con tema claro) en el rango anclado; etiqueta de tipo al final de línea (rose `#E59A9A` edita · gold `#E3C58A` sugerencia · blue `#8FB4E3` pregunta · peach `#FFAA7A` verifica · teal `#6CB6B0` nota · sage `#A8CBA0` referencia · lilac `#CBAACB` supuesto); `#6e6e6e` en comentarios resueltos |
 | Revisión | [`nvim/.config/nvim/lua/mesh_review/`](../nvim/.config/nvim/lua/mesh_review/) | cliente Neovim con el mismo mapa tipo→color. Neovim no admite alpha en un grupo de resaltado, así que el 0.18 se precalcula mezclando el color del tipo sobre el fondo real de `Normal` (teal sobre Ink-0 da `#22302E`); en el signcolumn, la letra del tipo y una barra `▎` en su color; etiqueta `● tipo` al final de la línea anclada; `#6e6e6e` en hilos despegados |
-| Terminal | [`ghostty/.config/ghostty/themes/dotmesh`](../ghostty/.config/ghostty/themes/dotmesh) | tema de Ghostty (fondo Ink + ANSI de sintaxis); herdr lo hereda con `[theme] name = "terminal"` |
-| Multiplexor | [`herdr/.config/herdr/config.toml`](../herdr/.config/herdr/config.toml) | cromo de herdr sobre Ink-0: texto en tres escalones de grafito (`#cecece` · `#c6c6c6` · `#9e9e9e`), fila activa en teal apagado (`#20403D`, el único relleno con tono del cromo) y cursor de navegar en grafito (`#525252`), teal reservado al acento y estados de agente como señal, con glifo propio cada uno (`×` rose blocked · `◐` gold working · `✓` sage done · `○` grafito idle) |
+| Terminal | [`ghostty/.config/ghostty/themes/dotmesh`](../ghostty/.config/ghostty/themes/dotmesh) | tema de Ghostty (fondo Ink + ANSI de sintaxis) |
 | Prompt | [`starship/.config/starship.toml`](../starship/.config/starship.toml) | paleta `dotmesh`: segmentos grafito + iconos de sintaxis |
 | VCS | [`git/.gitconfig`](../git/.gitconfig) | colores de delta y de Git (sage/rose/gold/blue) |
 | Escritorio | [`gnome/`](../gnome/) | retint GNOME sobre Yaru: superficies Ink en apps (gtk.css), tipografía y tinte Ink del dock. El PNG de malla Ink (teal · sage · rose como señales) se enlaza, pero el rice no fija el fondo |
@@ -198,25 +197,6 @@ va en ink-0.
 - **Fuente de Ghostty**: la config pide `JetBrainsMono Nerd Font`. Si no está
   instalada, Ghostty cae a la mono del sistema y los glifos powerline de Starship
   no se ven. Instálala con `brew install --cask font-jetbrains-mono-nerd-font`.
-- **Integraciones de herdr**: los hooks de estado de agente (`herdr-agent-state.*`
-  en los paquetes `claude/`, `codex/`, `opencode/`) llevan un número de versión de
-  herdr. `herdr integration install` los reescribiría destructivamente (a claude le
-  reordena entero `settings.json`), así que dotmesh los mantiene versionados a mano.
-  Tras actualizar herdr, comprueba con `herdr integration status` si quedan
-  desfasados y, si es así, re-vendoriza el artefacto afectado. La forma no
-  destructiva de obtener la versión nueva es generarla en un `$HOME` de usar y
-  tirar y copiar de ahí al repo, sin que `install` toque nunca la instalación
-  viva:
-
-  ```bash
-  SB=$(mktemp -d); mkdir -p "$SB/.claude" "$SB/.codex" "$SB/.config/opencode"
-  for t in claude codex opencode; do HOME="$SB" herdr integration install "$t"; done
-  # diff y copia manual de $SB/... a los paquetes claude/, codex/, opencode/
-  ```
-
-  Al copiar, conserva las diferencias deliberadas de dotmesh: `hooks.json` de
-  codex y el hook `SessionStart` de claude usan rutas `~/…` portables donde
-  upstream escribe rutas absolutas de la máquina donde se generó.
 - **`syntax-theme` de delta**: se usa `ansi`, que delega en la paleta ANSI del
   terminal (el tema Ghostty dotmesh la define alineada con la sintaxis). Las decoraciones de
   `+/-`, cabeceras de hunk y números de línea van siempre en colores foreground

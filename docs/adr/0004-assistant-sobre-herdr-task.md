@@ -1,6 +1,6 @@
 # 0004. El Assistant se construye sobre herdr-task vendorizado
 
-- **Estado:** aceptada el 05-11-2026.
+- **Estado:** aceptada el 05-11-2026; retirada el 18-12-2026: Rex sustituye a herdr; el Assistant y Collie se retiran.
 - **Spec:** `.ai/tasks/2026-11-05-herdr-assistant/spec.md` (no versionado, como todo
   `.ai/`).
 

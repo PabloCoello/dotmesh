@@ -116,7 +116,7 @@ barras de desplazamiento) sigan al tema, y `accent-color` los deja en la rampa
 de grises.
 
 En Ink, `--warn` es gold y no el peach que `colors.css` pone en `--warning`: en
-DESIGN.md gold es el estado intermedio (herdr «working», Git) y peach ya
+DESIGN.md gold es el estado intermedio (un agente trabajando, Git) y peach ya
 significa Claude.
 
 Los fondos suaves de señal se derivan, no se inventan:

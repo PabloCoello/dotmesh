@@ -2,14 +2,14 @@
 
 ## Requisitos
 
-Las herramientas que vayas a usar instaladas: Ghostty, VS Code, OpenCode, Codex, Claude Code. herdr es opcional (multiplexor de agentes que corre dentro de Ghostty).
+Las herramientas que vayas a usar instaladas: un terminal (Rex en macOS, que se instala por separado; Ghostty en Ubuntu hasta que Rex tenga cliente Linux), VS Code, OpenCode, Codex, Claude Code.
 
 **macOS (Apple Silicon o Intel)**
 
 Homebrew es el gestor de dependencias:
 
 ```bash
-brew install stow git-delta starship herdr
+brew install stow git-delta starship
 brew install --cask ghostty visual-studio-code font-jetbrains-mono-nerd-font rectangle
 ```
 
@@ -92,10 +92,9 @@ make vscode-install # configura VS Code en ~/.config/Code/User/ (Linux no usa St
 | `git` | `~/.gitconfig`, `~/.gitignore_global`, `~/.gitmessage` |
 | `starship` | `~/.config/starship.toml` |
 | `ghostty` | `~/.config/ghostty/{config,themes/dotmesh}` |
-| `herdr` | `~/.config/herdr/config.toml` |
 | `vscode` | `~/Library/Application Support/Code/User/` (macOS, vía Stow) · `~/.config/Code/User/` (Linux, vía `make vscode-install`) |
-| `opencode` | `~/.config/opencode/{agents/,commands/,opencode.json,README.md,plugins/herdr-agent-state.js,herdr-tui-session.js,tui.jsonc,cli.json,herdr-opencode/tui.js}` |
-| `codex` | `~/.codex/{config.toml,AGENTS.md,hooks.json,herdr-agent-state.sh}` |
+| `opencode` | `~/.config/opencode/{agents/,commands/,opencode.json,README.md}` |
+| `codex` | `~/.codex/{config.toml,AGENTS.md,hooks.json}` |
 | `claude` | `~/.claude/{settings.json,agents/,commands/,hooks/,mcp/,output-styles/,statusline.sh}` |
 | `agents` | `~/.agents/skills/<skill>/` |
 
@@ -153,10 +152,10 @@ Lo que fija el script:
 - `true` → juego «recomendado» de Rectangle: mitades, cuartos y tercios en
   **Ctrl+Opt+letra**.
 
-Ctrl+Opt+letra es justo la familia que usan los chords directos de herdr
-(`ctrl+alt+h/j/k/l/c/d/g/n/p/q/w/x/z`). Con `true`, Rectangle registra atajos
-globales y se come seis de ellos —J, K, C, D, G— antes de que herdr los vea. Por
-eso se deja en `false`, y por eso `make health` avisa si alguien lo cambia.
+Ctrl+Opt+letra es una familia que otras aplicaciones usan para sus propios atajos.
+Con `true`, Rectangle registra atajos globales en ella y se los quita a esas
+aplicaciones antes de que los vean. Por eso se deja en `false`, y por eso
+`make health` avisa si alguien lo cambia.
 
 Los dos atajos que el Voyager sí usa, `previousDisplay` y `nextDisplay`
 (Ctrl+Opt+Cmd+←/→), son idénticos en los dos juegos.
@@ -210,27 +209,7 @@ make health | grep mesh-review
 
 ---
 
-## herdr y las integraciones de agente
-
-herdr corre dentro de Ghostty y detecta el estado de los agentes (trabajando,
-bloqueado, inactivo) mediante hooks que dotmesh versiona en los paquetes de cada
-agente:
-
-- claude: `~/.claude/hooks/herdr-agent-state.sh` + un hook `SessionStart` en
-  `settings.json`.
-- codex: `~/.codex/{herdr-agent-state.sh,hooks.json}` + `hooks = true` en
-  `config.toml`.
-- opencode: `~/.config/opencode/plugins/herdr-agent-state.js` más el plugin de
-  la TUI, `~/.config/opencode/{herdr-tui-session.js,tui.jsonc}`, que reporta la
-  sesión que eliges en el selector. Desde herdr 0.9.5 se añade una segunda
-  entrada, `cli.json` más `herdr-opencode/tui.js`, que reexporta el mismo plugin.
-
-`make stow` los enlaza en una máquina nueva; no hace falta correr `herdr
-integration install` (que reescribiría esos ficheros de forma destructiva).
-Arranca el servidor con `brew services start herdr` y ábrelo con `herdr`.
-Comprueba el estado con `herdr integration status`; tras actualizar herdr,
-re-vendoriza cualquier hook que salga desfasado (ver
-[docs/DESIGN.md](DESIGN.md), «Limitaciones conocidas»).
+## Componentes vendorizados
 
 Para comprobar componentes vendorizados sin modificar la instalación local:
 
@@ -389,7 +368,6 @@ Permite usar el keychain de Windows para los tokens de GitHub desde WSL.
 ### Lo que no funciona en WSL
 
 - `ghostty`: no hay binario para WSL. Los symlinks de `make stow` son inofensivos.
-- `herdr`: no hay binario para WSL. El flujo de agentes funciona sin él.
 - `make gnome-rice`: sin efecto (no hay GNOME en WSL).
 
 ---
