@@ -10,13 +10,8 @@ When reporting information directly to me, be extremely concise—sacrifice gram
 
 ## Waiting for human input
 
-When the next safe action depends on a human decision, load `wait-for-user` if it
-is available. If no native blocking question tool exists, emit exactly one line
-and stop:
-
-```text
-WAIT_FOR_USER: <concrete decision>
-```
+When the next safe action depends on a human decision, ask one closed question
+in your reply, recommended option first, and stop until the user answers.
 
 Ask for one closed decision, do not request secrets in chat, and do not call more
 tools until the human answers.
@@ -29,7 +24,7 @@ Shared agent skills live in `~/.agents/skills/` and are managed from the `agents
 
 Terminal Browser (the `terminal-browser` skill, linked by that tool's own setup) runs with Chromium site isolation turned off, and its profile holds the user's claude.ai session. Open it only on the user's own pages: their claude.ai artifacts, local HTML files or a `localhost` server. Never external websites or artifacts shared by other people; those go to the regular browser. Never run `terminal-browser upgrade`: it skips dotmesh's pin and drops the patch. dotmesh updates it with `make terminal-browser-install`.
 
-Load `tool-error-recovery` before retrying a failed tool call. Retry at most once and only for clearly idempotent reads. Do not retry writes, destructive Git or Stow operations, authenticated network calls, or mutable MCP calls. Preserve the exit/status and a redacted stderr summary, then stop after a repeated failure. Use native sandboxing and approvals before plugins or hooks. Do not rely on `wait-for-user` or `reflect`.
+Load `tool-error-recovery` before retrying a failed tool call. Retry at most once and only for clearly idempotent reads. Do not retry writes, destructive Git or Stow operations, authenticated network calls, or mutable MCP calls. Preserve the exit/status and a redacted stderr summary, then stop after a repeated failure. Use native sandboxing and approvals before plugins or hooks. Do not rely on `reflect`.
 
 ## Git
 
@@ -108,9 +103,8 @@ same names in natural language as follows:
   published history, push to the default branch, stage suspected secrets, or
   change Git identity.
 - `/check-last`: run a code-review pass and a security pass over the current
-  uncommitted diff. If either pass blocks, emit `WAIT_FOR_USER: choose whether
-  to fix the blocking review/security issues now or stop before committing` and
-  stop. Do not commit.
+  uncommitted diff. If either pass blocks, ask whether to fix the blocking
+  review/security issues now or stop before committing, and stop. Do not commit.
 - `/checkpoint`: because root `CHECKPOINT.md` is forbidden by default, write a
   checkpoint only when requested, preferably under the active `.ai/tasks/.../`
   directory.

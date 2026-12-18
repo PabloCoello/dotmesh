@@ -41,7 +41,7 @@ Summarise stderr. Keep the first relevant line and the final cause when useful. 
 2. If it is eligible, retry once with the same scope or a narrower read-only scope.
 3. If the retry also fails, stop. Keep the error summary and ask the user or choose a different non-destructive diagnostic path.
 4. If it is not eligible, do not retry. Report the preserved error context and stop before changing state.
-5. Do not use `wait-for-user`, `reflect`, or another synthetic tool as a recovery crutch. If user input is needed, ask directly.
+5. Do not use `reflect` or another synthetic tool as a recovery crutch. If user input is needed, ask directly.
 
 ## YAGNI boundary
 

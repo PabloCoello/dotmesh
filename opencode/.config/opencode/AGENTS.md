@@ -56,7 +56,7 @@ sobre este archivo.
   Conserva el exit/status y un resumen de stderr sin datos sensibles; si el fallo se repite,
   para.
 - Usa permisos nativos, sandbox y aprobaciones antes que plugins o hooks. No
-  dependas de `wait-for-user` ni de `reflect`.
+  dependas de `reflect`.
 
 ## Scripts de shell
 
@@ -71,14 +71,12 @@ sobre este archivo.
 
 ## Esperar intervención humana
 
-- Si el siguiente paso seguro depende de una persona, para y pregunta (la skill
-  `wait-for-user` lo detalla si está disponible).
+- Si el siguiente paso seguro depende de una persona, para y pregunta.
 - En OpenCode, solo los agentes `primary` usan la herramienta nativa `question`:
   pregunta cerrada, opción recomendada primero, sin pedir secretos. Tras llamar a
   `question`, no uses más herramientas hasta recibir respuesta.
-- En subagentes, Claude, Codex o flujos de solo texto, emite una sola línea
-  `WAIT_FOR_USER: <decisión concreta>` y detente. No hagas polling, sleep,
-  daemon, job board ni plugins para esperar.
+- Un subagente explica en su informe final qué decisión falta y se detiene. No
+  hagas polling, sleep, daemon, job board ni plugins para esperar.
 
 ## Idioma
 

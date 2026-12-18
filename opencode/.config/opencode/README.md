@@ -18,8 +18,7 @@ Configuración global para opencode con dos agentes principales (`maker`, ligero
     ├── setup.md          # Inicializa proyecto con skills compartidas
     ├── super-git.md      # Flujo Git autónomo: rama, slices, commits, push y PR
     ├── checkpoint.md     # Snapshot estructurado de sesión
-    ├── check-last.md     # review + security en paralelo
-    └── wait-for-user.md  # pregunta cerrada con `question` o contrato WAIT_FOR_USER
+    └── check-last.md     # review + security en paralelo
 
 # Skills (incluida castellano-peninsular) viven en ~/.agents/skills/
 # (paquete `agents/` del repo dotmesh)
@@ -91,7 +90,6 @@ Los permisos de comandos no son un sandbox de shell: las reglas de `scribe` y `s
 /super-git   # sincroniza, crea rama, hace commits por slices, hace push y abre PR
 /checkpoint  # genera CHECKPOINT.md
 /check-last  # review + security sobre git diff
-/wait-for-user # pausa la tarea hasta una decisión humana cerrada
 ```
 
 ## Flujo de trabajo
@@ -126,22 +124,14 @@ Si un proyecto necesita skills específicas adicionales, documenta antes dónde 
 
 ## Esperar intervención humana
 
-Cuando el siguiente paso dependa de una decisión humana, para y pregunta (la skill
-`wait-for-user` lo detalla si está disponible).
+Cuando el siguiente paso dependa de una decisión humana, para y pregunta.
 En OpenCode, usa la herramienta nativa `question`: una pregunta cerrada, con la
 opción recomendada primero y sin pedir secretos. Tras llamar a `question`, no se
 usan más herramientas hasta recibir respuesta.
 
-En subagentes, Claude o Codex, si no hay pregunta nativa bloqueante, emite
-una sola línea con este contrato y detente:
-
-```text
-WAIT_FOR_USER: <decisión concreta>
-```
-
 Solo los agentes `primary` (`maker` y `scribe`) tienen `question: allow`. Los
-subagentes tienen `question: deny`, así que devuelven la señal textual al agente
-principal u orquestador.
+subagentes tienen `question: deny`, así que explican en su informe final qué
+decisión falta y el agente principal pregunta.
 
 ## Fuentes de OpenCode consultadas
 

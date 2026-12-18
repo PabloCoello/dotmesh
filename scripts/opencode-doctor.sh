@@ -19,7 +19,7 @@ EXPECTED_SUBAGENTS=(editor maths review reviser security)
 # Closed inventories: an entry missing from the repository is a failure, an
 # extra file is a failure too. Adding an agent or a command means editing
 # these lists in the same change.
-EXPECTED_COMMANDS=(check-last checkpoint setup super-git wait-for-user)
+EXPECTED_COMMANDS=(check-last checkpoint setup super-git)
 EXPECTED_MCP=(github notion openalex tavily zotero)
 
 PASS=0
