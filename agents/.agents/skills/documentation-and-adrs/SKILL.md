@@ -1,6 +1,7 @@
 ---
 name: documentation-and-adrs
 description: Documents durable decisions and context. Use when making architecture or tooling decisions, changing interfaces, adding conventions, or recording knowledge future humans or agents will need.
+disable-model-invocation: true
 ---
 
 # Documentation and ADRs

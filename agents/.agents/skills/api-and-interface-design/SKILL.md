@@ -1,6 +1,7 @@
 ---
 name: api-and-interface-design
 description: Designs stable interfaces. Use when defining APIs, CLIs, module boundaries, config schemas, file formats, component props, commands, or any contract other code or users depend on.
+disable-model-invocation: true
 ---
 
 # API and Interface Design

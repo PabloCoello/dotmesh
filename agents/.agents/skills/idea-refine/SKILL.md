@@ -1,6 +1,7 @@
 ---
 name: idea-refine
 description: Refines vague ideas before planning or implementation. Use when the user has a rough concept, competing options, an unclear problem, or asks to ideate, stress-test, or choose a direction.
+disable-model-invocation: true
 ---
 
 # Idea Refine

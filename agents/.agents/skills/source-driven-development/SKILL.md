@@ -1,6 +1,7 @@
 ---
 name: source-driven-development
 description: Grounds implementation in current sources. Use when code, config, commands, APIs, SDKs, frameworks, CLIs, or best practices depend on versioned or external documentation.
+disable-model-invocation: true
 ---
 
 # Source-Driven Development

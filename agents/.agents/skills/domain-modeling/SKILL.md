@@ -1,6 +1,7 @@
 ---
 name: domain-modeling
 description: Build and sharpen a project's domain model (its ubiquitous language). Use when pinning down domain terminology, when another skill needs to maintain CONTEXT.md, or when a fuzzy or overloaded term needs a canonical definition.
+disable-model-invocation: true
 ---
 
 # Domain Modeling

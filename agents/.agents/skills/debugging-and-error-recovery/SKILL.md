@@ -1,6 +1,7 @@
 ---
 name: debugging-and-error-recovery
 description: Guides systematic debugging. Use when tests fail, builds break, commands error, runtime behaviour is unexpected, or a previous fix did not address the root cause.
+disable-model-invocation: true
 ---
 
 # Debugging and Error Recovery

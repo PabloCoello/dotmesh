@@ -1,6 +1,7 @@
 ---
 name: code-simplification
 description: Simplifies working code without changing behaviour. Use after code works but is harder to read, test, review, or maintain than necessary, or when reviewing avoidable complexity.
+disable-model-invocation: true
 ---
 
 # Code Simplification

@@ -8,6 +8,12 @@ agents/.agents/skills/
 
 Cada skill vive en `agents/.agents/skills/<skill-name>/SKILL.md` y debe tener frontmatter con `name` y `description`. La descripción es importante: los agentes la usan para decidir cuándo cargar la skill.
 
+## Invocación: de proceso o de conocimiento
+
+Las skills de proceso (`idea-refine`, `grilling`, `grill-me`, `spec-driven-development`, `planning-and-task-breakdown`, `incremental-implementation`, `test-driven-development`, `code-review-and-quality`, `code-simplification`, `git-workflow-and-versioning`, `documentation-and-adrs`, `domain-modeling`, `debugging-and-error-recovery`, `source-driven-development`, `api-and-interface-design`, `wait-for-user`) llevan `disable-model-invocation: true` en el frontmatter: las invoca la persona (`/nombre`) y el modelo no las carga solo. Las de conocimiento (`castellano-peninsular`, `anti-ai-style`, `plan-documento`, `redaccion-explicativa`, `doc-review`, `flow-artifacts`, `handoff`, `tool-error-recovery`, `security-and-hardening`) siguen siendo invocables por el modelo. Motivo: el A/B/C del arnés (ADR 0005) midió que cargar el flujo de proceso por defecto duplica el coste sin mejorar los resultados.
+
+Un subagente no puede cargar una skill con `disable-model-invocation`; por eso `review` lleva los criterios esenciales en su propio fichero.
+
 ## Criterio de adaptación
 
 Estas skills están adaptadas para trabajo diario con agentes en distintos repositorios. No son una copia literal de ningún pack externo.
@@ -59,7 +65,7 @@ Estas skills se mantienen como parte del setup personal, aunque no forman parte 
 
 ## Interrogatorio, dominio y traspaso
 
-Adaptadas de [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). Complementan la exploración divergente ahora integrada en `grilling`, `idea-refine` y la persona `maker` (el antiguo agente `debate`).
+Adaptadas de [mattpocock/skills](https://github.com/mattpocock/skills) (MIT). Complementan la exploración divergente ahora integrada en `grilling`, `idea-refine` (el antiguo agente `debate`).
 
 | Skill | Cuándo usarla |
 |---|---|

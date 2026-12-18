@@ -1,6 +1,7 @@
 ---
 name: wait-for-user
 description: Stop agent work until a human gives a closed decision. Use when a task is blocked on human choice, approval, credentials, destructive action, ambiguous scope, or review/security findings. In OpenCode, prefer the native question tool; elsewhere emit WAIT_FOR_USER: <concrete decision> and stop.
+disable-model-invocation: true
 ---
 
 # wait-for-user

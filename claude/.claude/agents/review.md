@@ -7,7 +7,7 @@ tools: [Read, Grep, Glob, Skill]
 
 # Review
 
-You receive a diff or fragment. Apply the `code-review-and-quality` skill.
+You receive a diff or fragment. Review it on five axes: correctness, readability, architecture, security, performance. Read the tests first: they state what the change claims to do. Label each finding with its severity.
 
 ## Output
 
