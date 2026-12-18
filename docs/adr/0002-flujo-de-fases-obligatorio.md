@@ -1,6 +1,6 @@
 # 0002. El flujo de fases sigue siendo obligatorio
 
-- **Estado:** aceptada el 12-09-2026.
+- **Estado:** aceptada el 12-09-2026; sustituida por la [0005](0005-arnes-adelgazado.md) el 19-12-2026.
 - **Punto del backlog:** K-3, que responde a la recomendación E2 de la auditoría
   externa.
 
