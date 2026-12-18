@@ -31,7 +31,7 @@ porque Opt+←/→ es el salto de palabra.
 | Rex (macOS y Windows) | `rex/.config/rex/init.lua` | `make stow` |
 | Ghostty (Ubuntu) | `ghostty/.config/ghostty/config` | `make stow` |
 | OmniWM (macOS) | `scripts/macos-omniwm.sh` | `make macos-omniwm`, incluido en `make install` |
-| niri (Ubuntu) | fragmento de este documento | a mano, cuando Ubuntu pase a niri |
+| niri (Ubuntu) | `niri/.config/niri/config.kdl` | `make niri-config`; niri se instala a mano ([INSTALL.md](INSTALL.md)) |
 
 ### Rex y Ghostty
 
@@ -90,30 +90,35 @@ quedan en `true`: en la ventana del borde, la flecha hacia fuera pasa el foco
 
 ### niri
 
-Ubuntu sigue en GNOME. Cuando pase a niri, añade este fragmento al bloque
-`binds` de `~/.config/niri/config.kdl`, con Super como modificador (`Mod`):
+La configuración completa está en `niri/.config/niri/config.kdl` y la enlaza
+`make niri-config`, que la valida con `niri validate` si niri está instalado.
+La instalación de niri en Ubuntu 24.04 está en [INSTALL.md](INSTALL.md). Super
+(`Mod`) hace de tecla WM, y los atajos repiten las letras de OmniWM:
 
-```kdl
-binds {
-    // Foco y movimiento: al llegar al borde pasan a la otra pantalla.
-    Mod+Left        { focus-column-or-monitor-left; }
-    Mod+Right       { focus-column-or-monitor-right; }
-    Mod+Up          { focus-window-up; }
-    Mod+Down        { focus-window-down; }
-    Mod+Shift+Left  { move-column-left-or-to-monitor-left; }
-    Mod+Shift+Right { move-column-right-or-to-monitor-right; }
-    Mod+Shift+Up    { move-window-up; }
-    Mod+Shift+Down  { move-window-down; }
+| Acción | OmniWM (macOS) | niri (Ubuntu) |
+|---|---|---|
+| Foco, también a otra pantalla | WM+flechas | Super+flechas |
+| Mover, también a otra pantalla | WM+Shift+flechas | Super+Shift+flechas |
+| Ventana anterior | WM+Tab | Super+Tab |
+| Escritorio anterior / siguiente | WM+PgUp / PgDn | Super+PgUp / PgDn (niri los apila en vertical) |
+| Ir al escritorio N / llevar la ventana | WM+N / WM+Shift+N | Super+N / Super+Shift+N |
+| Escritorio anterior (ida y vuelta) | WM+Shift+Tab | Super+Shift+Tab |
+| Vista general | WM+O | Super+O |
+| Tamaños predefinidos | WM+. / WM+, | Super+. / Super+, |
+| Columna más estrecha / ancha | WM+− / WM+= | Super+− / Super++ |
+| Expandir / todo el ancho | WM+F / WM+Shift+F | Super+F / Super+Shift+F |
+| Alto inicial | WM+R | Super+R |
+| Pantalla completa | WM+Enter | Super+Enter |
+| Columna en pestañas | WM+T | Super+T |
+| Flotante ↔ mosaico / saltar el foco | WM+V / WM+Shift+V | Super+V / Super+Shift+V |
+| Paleta / lanzador | WM+Espacio | Super+Espacio (fuzzel) |
+| Terminal flotante | WM+Esc | Super+Esc (abre un Ghostty flotante nuevo) |
 
-    // Escritorios en vertical y vista general: los de niri por defecto.
-    Mod+Page_Up   { focus-workspace-up; }
-    Mod+Page_Down { focus-workspace-down; }
-    Mod+O repeat=false { toggle-overview; }
-}
-```
+niri no tiene scratchpad, ni terminal desplegable que se esconda, ni deshacer,
+ni un segundo layout: esos atajos de OmniWM no tienen equivalente. Super+Esc,
+que en niri suspende los atajos, pasa a Super+Shift+Esc. Ctrl+Alt+letra queda
+libre para Ghostty.
 
-En la configuración por defecto de niri, Mod+Shift+flechas cambia el foco de
-pantalla y mover usa Mod+Ctrl. El fragmento sustituye esas combinaciones, así que
-quita las originales para no tener dos binds en la misma tecla. Los nombres de
-las acciones están escritos de memoria: compruébalos con `niri validate` antes
-de recargar.
+Los nombres de las acciones salen de la configuración por defecto de niri
+26.04, salvo `focus-window-previous` y `focus-workspace-previous`, que no
+aparecen activos en ella: `make niri-config` avisa si alguno no existe.

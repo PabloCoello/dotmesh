@@ -1,0 +1,2 @@
+# Solo se enlaza .config/niri. El README es documentación del paquete.
+^/README\.md

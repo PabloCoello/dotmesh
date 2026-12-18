@@ -43,6 +43,7 @@ cree su configuración: ver [docs/TECLADO.md](docs/TECLADO.md).
 | Agente IA #3 | Claude Code | [claude/](claude/) (CLAUDE.md/AGENTS.md globales + settings + hooks + statusline + agentes + comandos + mcp) |
 | Skills globales | Convención `.agents/skills/` | [agents/](agents/) |
 | Escritorio (Linux) | GNOME (retint dotmesh) | [gnome/](gnome/) |
+| Gestor de ventanas (Linux) | niri | [niri/](niri/) |
 | Terminal (WSL) | Windows Terminal | [windows-terminal/](windows-terminal/) |
 
 ## Estructura
@@ -61,6 +62,7 @@ dotmesh/
 ├── agents/     .agents/skills/<skill>/SKILL.md   (skills globales)
 ├── nvim/       .config/nvim/   (Neovim; instalar con make nvim-install + make stow)
 ├── gnome/      .config/gtk-{3,4}.0/gtk.css   (rice GNOME, Linux; fuera de PACKAGES)
+├── niri/       .config/niri/config.kdl   (niri, Ubuntu; make niri-config; fuera de PACKAGES)
 ├── windows-terminal/  themes/dotmesh.json + scripts/install.sh   (esquema WT, solo WSL; fuera de PACKAGES)
 ├── scripts/    backup-current-config.sh
 ├── docs/       INSTALL.md, SECRETS.md, TROUBLESHOOTING.md

@@ -46,6 +46,7 @@ help:
 	@echo "  make sync-claude-settings - Propaga hooks, permissions.deny y sandbox de la plantilla a ~/.claude/settings.json"
 	@echo "  make gnome-rice   - Retint dotmesh del escritorio GNOME (solo Linux)"
 	@echo "  make gnome-unrice - Deshace los symlinks de gnome-rice (solo Linux; dconf: manual)"
+	@echo "  make niri-config  - Enlaza la configuración de niri y la valida (solo Linux; niri se instala a mano, ver docs/INSTALL.md)"
 	@echo "  make macos-omniwm    - Pasa los atajos de OmniWM a la gramática del Voyager (solo macOS)"
 	@echo "  make wsl-terminal - Instala el esquema dotmesh en Windows Terminal (solo WSL)"
 	@echo "  make health    - Verifica que las herramientas estén instaladas"
@@ -215,6 +216,12 @@ sync-claude-settings:
 macos-omniwm:
 	@./scripts/macos-omniwm.sh
 
+# Configuración de niri (Ubuntu). niri/ no entra en PACKAGES: mientras Ubuntu
+# siga en GNOME no hace falta, y niri se instala a mano (docs/INSTALL.md).
+.PHONY: niri-config
+niri-config:
+	@./scripts/niri-config.sh
+
 # Rice del escritorio GNOME (retint sobre Yaru). Enlaza gtk.css por stow y
 # aplica la capa dconf. Solo Linux; en macOS es un no-op informativo.
 .PHONY: gnome-rice
@@ -318,6 +325,22 @@ health:
 		}; \
 		[ -d /Applications/Rectangle.app ] \
 			&& echo "  --  Rectangle sigue instalado: lo sustituye OmniWM" || true; \
+	fi
+	@if [ "$$(uname -s)" = "Linux" ] && [ "$(IS_WSL)" != "1" ] && command -v niri >/dev/null; then \
+		echo "  ok  niri $$(niri --version 2>/dev/null | awk '{print $$2}')"; \
+		if [ -L "$$HOME/.config/niri/config.kdl" ]; then \
+			niri validate -c "$$HOME/.config/niri/config.kdl" >/dev/null 2>&1 \
+				&& echo "  ok  configuración de niri enlazada y válida" \
+				|| echo "  --  la configuración de niri no valida (niri validate)"; \
+		else \
+			echo "  --  configuración de niri sin enlazar (corre 'make niri-config')"; \
+		fi; \
+		for t in fuzzel waybar mako swaylock xwayland-satellite; do \
+			command -v $$t >/dev/null && echo "  ok  $$t (niri)" || echo "  --  $$t (niri; ver docs/INSTALL.md)"; \
+		done; \
+		[ -x /usr/libexec/polkit-mate-authentication-agent-1 ] \
+			&& echo "  ok  agente de polkit (niri)" \
+			|| echo "  --  agente de polkit (niri; sudo apt install mate-polkit)"; \
 	fi
 	@[ "$$(uname -s)" = "Linux" ] && [ "$(IS_WSL)" != "1" ] && { command -v gsettings >/dev/null && echo "  ok  gsettings" || echo "  --  gsettings"; } || true
 	@[ "$$(uname -s)" = "Linux" ] && [ "$(IS_WSL)" != "1" ] && { systemctl --user is-active dotmesh-monitor-guard.service >/dev/null 2>&1 && echo "  ok  dotmesh-monitor-guard (eco tras hotplug de monitores)" || echo "  --  dotmesh-monitor-guard inactivo (corre 'make gnome-rice')"; } || true
