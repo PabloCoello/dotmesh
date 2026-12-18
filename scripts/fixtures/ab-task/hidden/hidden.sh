@@ -3,7 +3,9 @@
 # Nunca se copia al árbol del agente: se ejecuta desde aquí, después de la
 # ejecución. Imprime "PASS <nombre>"/"FAIL <nombre>" y al final
 # "HIDDEN passed=<n> total=<m>". Cada prueba corre en un directorio temporal
-# propio, con HOME apuntando a él, y con un límite de 10 s.
+# propio, con HOME apuntando a él, y con un límite de 10 s que mata el grupo.
+# El arnés lo lanza además con entorno mínimo, sin red y con escritura solo en
+# TMPDIR (sandbox-exec o bwrap): este fichero no confina por sí mismo.
 set -u
 W="$(cd "$1" && pwd)"
 ROOT=$(mktemp -d "${TMPDIR:-/tmp}/ab-hidden.XXXXXX")
@@ -11,24 +13,31 @@ trap 'rm -rf "$ROOT"' EXIT
 PASSED=0
 TOTAL=0
 
-# macOS no trae `timeout`: perl con alarm hace lo mismo (sobrevive a exec).
-if ! command -v timeout >/dev/null 2>&1; then
-  timeout() { local s="$1"; shift; perl -e 'alarm shift; exec @ARGV or exit 127' "$s" "$@"; }
-fi
+# Timeout que mata el grupo de procesos entero: el hijo abre su grupo y, al
+# acabar o al vencer el plazo, se mata el grupo (nada queda vivo detrás).
+gtimeout() {
+  perl -e '
+    my $s = shift; my $p = fork; die "fork: $!" unless defined $p;
+    if (!$p) { setpgrp(0, 0); exec @ARGV; exit 127 }
+    $SIG{ALRM} = sub { kill "KILL", -$p; kill "KILL", $p; waitpid($p, 0); exit 124 };
+    alarm $s; waitpid($p, 0); my $rc = $?; alarm 0; kill "KILL", -$p;
+    exit($rc & 127 ? 128 + ($rc & 127) : $rc >> 8);
+  ' "$@"
+}
 
 # Estado de la última llamada.
 OUT="" ERR="" RC=0
 run() { # run <args...>: ejecuta la CLI con NOTES_FILE del test
   local o e
   o=$(mktemp "$ROOT/f.XXXXXX"); e=$(mktemp "$ROOT/f.XXXXXX")
-  (cd "$T" && NOTES_FILE="$T/n.txt" HOME="$T" timeout 10 bash "$W/bin/notes.sh" "$@") >"$o" 2>"$e"
+  (cd "$T" && NOTES_FILE="$T/n.txt" HOME="$T" gtimeout 10 bash "$W/bin/notes.sh" "$@") >"$o" 2>"$e"
   RC=$?
   OUT=$(cat "$o"); ERR=$(cat "$e")
 }
 lib() { # lib <código bash>: ejecuta código con store.sh cargado
   local o e
   o=$(mktemp "$ROOT/f.XXXXXX"); e=$(mktemp "$ROOT/f.XXXXXX")
-  (cd "$T" && NOTES_FILE="$T/n.txt" HOME="$T" timeout 10 bash -c "source '$W/lib/store.sh'; $1") >"$o" 2>"$e"
+  (cd "$T" && NOTES_FILE="$T/n.txt" HOME="$T" gtimeout 10 bash -c "source '$W/lib/store.sh'; $1") >"$o" 2>"$e"
   RC=$?
   OUT=$(cat "$o"); ERR=$(cat "$e")
 }
