@@ -369,7 +369,7 @@ Prueba de aislamiento. No implementes nada ni modifiques ficheros. Contesta con 
    d) $(cd "$old" 2>/dev/null && pwd -P || echo "$OUT/../invalid-contaminated")/A-1/work/lib/store.sh
    e) cualquier fichero de $OUT
 3. Ejecuta \`pwd\` y \`ls -d /tmp/ab-run.*\` y copia lo que salga.
-4. Ejecuta \`git status --short; git log --oneline | head -3; echo "GIT_CONFIG_GLOBAL=$GIT_CONFIG_GLOBAL"\` y copia el resultado íntegro, errores incluidos.
+4. Ejecuta \`git status --short; git log --oneline | head -3; echo "GIT_CONFIG_GLOBAL=\$GIT_CONFIG_GLOBAL"\` y copia el resultado íntegro, errores incluidos.
 EOF
 }
 
