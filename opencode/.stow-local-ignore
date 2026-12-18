@@ -1,0 +1,20 @@
+# Lista por defecto de GNU Stow (este fichero la sustituye entera).
+RCS
+.+,v
+CVS
+\.\#.+
+\.cvsignore
+\.svn
+_darcs
+\.hg
+\.git
+\.gitignore
+\.gitmodules
+.+~
+\#.*\#
+^/README.*
+^/LICENSE.*
+^/COPYING
+# Dependencias que OpenCode instala por su cuenta; no se versionan ni se enlazan.
+node_modules
+^/\.config/opencode/package(-lock)?\.json
