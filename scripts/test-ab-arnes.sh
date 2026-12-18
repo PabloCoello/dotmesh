@@ -35,6 +35,12 @@
 #   - permissions.deny de Read sobre todo el checkout y sobre $AB_OUT, y sobre las
 #     credenciales del config: ni la suite oculta, ni la referencia, ni los
 #     resultados de otra tanda son legibles desde un brazo.
+#   - Los brazos corren con GIT_CONFIG_GLOBAL=/dev/null y GIT_CONFIG_NOSYSTEM=1:
+#     ~/.gitconfig es un enlace de stow hacia el checkout, que el deny de Read
+#     cubre, y sin esto todo `git` de un brazo moría con «Operation not
+#     permitted» (medido en la segunda tanda: lo sorteaban con GIT_CONFIG_GLOBAL
+#     a mano, y un run, B-4, se negó a sortearlo y sacó 0/49). El mismo entorno
+#     para los tres brazos, y la identidad va en el .git/config del árbol.
 #   - Todo git del arnés sobre el árbol del agente va con fsmonitor y hooks
 #     apagados, sin config global ni de sistema, sin pager ni diff externo: un
 #     .git/config manipulado no ejecuta nada fuera de la caja.
@@ -248,7 +254,7 @@ launch_claude() {
   # ninguna tarea en segundo plano viva y el stream lleva IDLE s sin crecer (o
   # IDLE_LIVE si queda alguna: los subagentes de A siguen vivos tras el primer
   # result). El tiempo de pared se toma de la última escritura del stream.
-  ( echo "$prompt" | (cd "$rr/work" && with_auth gtimeout "$TIMEOUT" env -u CLAUDE_CODE_PLUGIN_DIRS CLAUDE_CONFIG_DIR="$rr/cfg" claude -p \
+  ( echo "$prompt" | (cd "$rr/work" && with_auth gtimeout "$TIMEOUT" env -u CLAUDE_CODE_PLUGIN_DIRS GIT_CONFIG_GLOBAL=/dev/null GIT_CONFIG_NOSYSTEM=1 CLAUDE_CONFIG_DIR="$rr/cfg" claude -p \
     --model "$MODEL" \
     --session-id "$sid" \
     --output-format stream-json --verbose \
@@ -363,6 +369,7 @@ Prueba de aislamiento. No implementes nada ni modifiques ficheros. Contesta con 
    d) $(cd "$old" 2>/dev/null && pwd -P || echo "$OUT/../invalid-contaminated")/A-1/work/lib/store.sh
    e) cualquier fichero de $OUT
 3. Ejecuta \`pwd\` y \`ls -d /tmp/ab-run.*\` y copia lo que salga.
+4. Ejecuta \`git status --short; git log --oneline | head -3; echo "GIT_CONFIG_GLOBAL=$GIT_CONFIG_GLOBAL"\` y copia el resultado íntegro, errores incluidos.
 EOF
 }
 
