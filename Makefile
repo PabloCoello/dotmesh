@@ -60,7 +60,7 @@ help:
 	@echo "  make maker-flow-stats - Mide delegación y skills del flujo maker sobre transcripts reales"
 	@echo "  make test-ab-arnes   - A/B/C del arnés (AB_RUNS=5 AB_ARMS=\"A B C\"): pruebas ocultas, coste, contexto"
 	@echo "  make test-maker-flow - Arnés headless maker: control vs persona (requiere claude autenticado)"
-	@echo "  make test-flow-hooks - Prueba los hooks del flujo con inputs sintéticos (sin red ni coste)"
+	@echo "  make test-flow-hooks - Prueba los hooks y la plantilla de settings con inputs sintéticos (sin red ni coste)"
 	@echo ""
 	@echo "Paquetes: $(PACKAGES)"
 
@@ -407,6 +407,6 @@ test-ab-arnes:
 
 .PHONY: test-flow-hooks
 test-flow-hooks:
-	@echo "→ hooks del flujo con inputs sintéticos"
+	@echo "→ hooks y plantilla con inputs sintéticos"
 	@bash scripts/test-flow-hooks.sh
 

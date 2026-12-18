@@ -39,7 +39,6 @@
     }
   },
   "model": "opus[1m]",
-  "outputStyle": "maker",
   "hooks": {
     "PreToolUse": [
       {
@@ -48,23 +47,6 @@
           {
             "type": "command",
             "command": "~/.claude/hooks/block-dangerous-git.sh"
-          },
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/remind-review-gate.sh"
-          },
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/remind-load-skills.sh"
-          }
-        ]
-      },
-      {
-        "matcher": "Write|Edit|MultiEdit|NotebookEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/remind-load-skills.sh"
           }
         ]
       },
@@ -86,23 +68,6 @@
             "type": "command",
             "command": "~/.claude/hooks/explain-sandbox-failure.sh",
             "timeout": 5
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "matcher": "*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/close-review-gate.sh",
-            "timeout": 15
-          },
-          {
-            "type": "command",
-            "command": "~/.claude/hooks/verify-slice-commit.sh",
-            "timeout": 15
           }
         ]
       }
