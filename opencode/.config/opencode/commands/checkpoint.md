@@ -1,6 +1,6 @@
 ---
 description: Snapshot estructurado del estado de trabajo.
-agent: build
+agent: maker
 ---
 
 Escribe o actualiza un checkpoint bajo el directorio de tarea activo:

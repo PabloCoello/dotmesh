@@ -11,25 +11,14 @@ const mcpServers = ["notion", "github", "tavily", "openalex", "zotero"]
 const expected = {
   maker: {
     mode: "primary",
-    allows: [["edit", "src/example.txt"], ["task", "build"], ["skill", "source-driven-development"]],
+    allows: [["edit", "src/example.txt"], ["task", "review"], ["skill", "source-driven-development"]],
     asks: [["bash", "git reset --hard"], ["bash", "git push --force-with-lease"]],
-  },
-  build: {
-    mode: "subagent",
-    allows: [["edit", "src/example.txt"], ["skill", "test-driven-development"]],
-    denies: [["task", "review"], ["task", "maths"], ["task", "security"], ["task", "plan"], ["task", "editor"]],
-    asks: [["bash", "git reset --hard"], ["bash", "git push --force"]],
   },
   scribe: {
     mode: "primary",
     allows: [["edit", "draft.md"], ["edit", ".ai/review/docs/file.md/new-event.json"], ["task", "reviser"], ["task", "security"], ["skill", "doc-review"], ["skill", "plan-documento"], ["skill", "redaccion-explicativa"], ["edit", ".ai/tasks/2026-10-27-manual/plan-documento.md"], ["bash", "git diff"], ["bash", "git status --short"]],
     asks: [["bash", "pandoc draft.md"], ["bash", "git diff -- README.md"], ["bash", "git log --oneline -5"]],
-    denies: [["edit", "src/code.ts"], ["bash", "npm test"], ["bash", "pandoc draft.md -o out.pdf"], ["bash", "git diff --output=/tmp/diff"], ["bash", "git diff --ext-diff"], ["task", "build"]],
-  },
-  plan: {
-    mode: "subagent",
-    allows: [["edit", ".ai/tasks/2026-08-19-opencode-slim/plan.md"], ["skill", "planning-and-task-breakdown"], ["webfetch", "https://opencode.ai/docs/agents"]],
-    denies: [["edit", "README.md"], ["bash", "git status"], ["task", "build"]],
+    denies: [["edit", "src/code.ts"], ["bash", "npm test"], ["bash", "pandoc draft.md -o out.pdf"], ["bash", "git diff --output=/tmp/diff"], ["bash", "git diff --ext-diff"]],
   },
   review: {
     mode: "subagent",
@@ -153,10 +142,10 @@ for (const [agent, checks] of Object.entries(expected)) {
   }
   for (const server of mcpServers) {
     const action = resolve(permission, `${server}_search`, `${server}_search`)
-    const shouldDeny = !["maker", "build"].includes(agent)
+    const shouldDeny = !agent === "maker"
     if (shouldDeny && action !== "deny") failures.push(`${agent}: expected MCP ${server}_* => deny, got ${action}`)
   }
-  if (!["maker", "build"].includes(agent)) {
+  if (!agent === "maker") {
     const futureMcpAction = resolve(permission, "futuremcp_search", "futuremcp_search")
     if (futureMcpAction !== "deny") failures.push(`${agent}: expected unknown MCP tool => deny, got ${futureMcpAction}`)
   }

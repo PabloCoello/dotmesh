@@ -15,7 +15,7 @@ CONFIG_FILE="$OPENCODE_DIR/opencode.json"
 SKILLS_DIR="$REPO_ROOT/agents/.agents/skills"
 
 EXPECTED_PRIMARY_AGENTS=(maker scribe)
-EXPECTED_SUBAGENTS=(build editor maths plan review reviser security)
+EXPECTED_SUBAGENTS=(editor maths review reviser security)
 # Closed inventories: an entry missing from the repository is a failure, an
 # extra file is a failure too. Adding an agent or a command means editing
 # these lists in the same change.

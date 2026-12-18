@@ -107,8 +107,6 @@ check_runtime_question_permissions() {
     BEGIN {
       expected["maker"] = "allow"
       expected["scribe"] = "allow"
-      expected["build"] = "deny"
-      expected["plan"] = "deny"
       expected["review"] = "deny"
       expected["security"] = "deny"
       expected["editor"] = "deny"
@@ -158,23 +156,18 @@ require_text "opencode/.config/opencode/commands/check-last.md" 'agent: maker'
 require_text "opencode/.config/opencode/commands/check-last.md" 'ask one closed native `question` because this command runs with `maker`'
 require_text "opencode/.config/opencode/commands/check-last.md" 'WAIT_FOR_USER: choose whether to fix the blocking review/security issues now or stop before committing'
 require_text "opencode/.config/opencode/commands/check-last.md" 'Do not loop, rerun the gates, or call more tools after asking until the user answers.'
-require_text "opencode/.config/opencode/agents/plan.md" 'As a subagent, do not call a native question tool.'
-require_text "opencode/.config/opencode/agents/build.md" 'As a subagent, never call a native question tool.'
-require_text "claude/.claude/agents/plan.md" 'As a subagent, do not call a native question tool.'
-require_text "claude/.claude/agents/build.md" 'As a subagent, never call a native question tool.'
 require_text "opencode/.config/opencode/README.md" '/wait-for-user'
 require_text "opencode/.config/opencode/README.md" 'Solo los agentes `primary` (`maker` y `scribe`) tienen `question: allow`.'
 require_text "agents/.agents/skills/README.md" '`wait-for-user`'
 require_text "agents/.agents/skills/README.md" 'Estas skills forman el conjunto base de ingeniería:'
 require_text "README.md" 'El core pack diario incluye estas skills de ingeniería:'
 require_text "README.md" '- `wait-for-user`'
-require_text "README.md" '2 personas (`maker`, `scribe`) + 7 subagentes en `~/.config/opencode/agents/`'
+require_text "README.md" '2 agentes principales (`maker`, `scribe`) + 5 subagentes en `~/.config/opencode/agents/`'
 require_text "README.md" '5 comandos: `/setup`, `/super-git`, `/checkpoint`, `/check-last`, `/wait-for-user`'
-require_text "AGENTS.md" '**Seven subagents**'
-require_text "AGENTS.md" 'Keep this 2 + 7 shape in sync'
-require_text "AGENTS.md" '5 commands: `/setup`, `/super-git`, `/checkpoint`, `/check-last`, `/wait-for-user`'
-require_text "docs/INSTALL.md" 'opencode agent list                         # debe listar 2 primary + 7 subagentes'
-require_text "docs/INSTALL.md" 'ls ~/.claude/agents/                        # debe listar 7 subagentes de Claude Code'
+require_text "AGENTS.md" '(5: review, security, editor, maths, reviser)'
+require_text "AGENTS.md" '`/setup`, `/super-git`, `/checkpoint`, `/check-last`, `/wait-for-user`'
+require_text "docs/INSTALL.md" 'opencode agent list                         # debe listar 2 primary + 5 subagentes'
+require_text "docs/INSTALL.md" 'ls ~/.claude/agents/                        # debe listar 5 subagentes de Claude Code'
 require_text "AGENTS.md" 'WAIT_FOR_USER: <decisión concreta>'
 require_text "opencode/.config/opencode/AGENTS.md" 'WAIT_FOR_USER: <decisión concreta>'
 require_text "claude/.claude/AGENTS.md" 'WAIT_FOR_USER: <decisión concreta>'

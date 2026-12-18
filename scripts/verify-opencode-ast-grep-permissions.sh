@@ -12,7 +12,6 @@ from pathlib import Path
 
 AGENTS = {
     "maker": "opencode/.config/opencode/agents/maker.md",
-    "build": "opencode/.config/opencode/agents/build.md",
     "review": "opencode/.config/opencode/agents/review.md",
     "security": "opencode/.config/opencode/agents/security.md",
 }
@@ -117,7 +116,7 @@ ast_grep_commands = [
     "/opt/homebrew/bin/ast-grep run -U=true -p foo -l js .",
 ]
 
-for agent in ("maker", "build"):
+for agent in ("maker",):
     for command in ast_grep_commands:
         assert_permission(agent, command, "ask")
     assert_permission(agent, "sg", "ask")

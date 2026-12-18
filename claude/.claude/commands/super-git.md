@@ -28,11 +28,11 @@ Recovery mode is available when `/super-git` is invoked after changes already ex
 
 ## Context budget and multi-phase work
 
-`/super-git` shares the commit-per-slice spine with `incremental-implementation` and the long-implementation context loop in `AGENTS.md`. Honour that loop here:
+`/super-git` shares the commit-per-slice spine with `incremental-implementation`. Honour it here:
 
-- **Per-slice commits happen wherever the slice is written; sync, push, and PR are a single finalization.** Normally that is the main session, committing each green slice as it lands. On the exception where a phase runs in a `build` subagent, that subagent verifies and commits its own slice. Either way, run the sync, `git push`, and `gh pr create` once at the end, from the main session. PR creation is idempotent: if a PR already exists for the branch, report it instead of opening a duplicate.
-- **Keep the live context lean.** The per-commit inspection below (`git diff`, `git diff --staged`, the full `git diff --cached`, the secret scan) costs tokens on every slice, and in a long run those diffs accumulate. Inspect the slice you are committing, not the history you already committed. Delegating each phase does not fix this — measured, an orchestrator peaks at the same context as the inline arm — so when the session really is full, close the slice and hand off.
-- **Watch the context counter.** When the statusline enters the gold zone (~90k tokens), close the current slice with a commit and stop expanding the session — delegate the next phase or run `handoff` — rather than pushing through to the rose zone (~160k). A clean commit is the cheapest re-orientation point a fresh session or subagent can read.
+- **Per-slice commits happen wherever the slice is written; sync, push, and PR are a single finalization.** The main session commits each green slice as it lands. Run the sync, `git push`, and `gh pr create` once at the end, from the main session. PR creation is idempotent: if a PR already exists for the branch, report it instead of opening a duplicate.
+- **Keep the live context lean.** The per-commit inspection below (`git diff`, `git diff --staged`, the full `git diff --cached`, the secret scan) costs tokens on every slice, and in a long run those diffs accumulate. Inspect the slice you are committing, not the history you already committed. When the session really is full, close the slice and hand off.
+- **Watch the context counter.** When the statusline enters the gold zone (~90k tokens), close the current slice with a commit and stop expanding the session — run `handoff` — rather than pushing through to the rose zone (~160k). A clean commit is the cheapest re-orientation point a fresh session can read.
 
 ## Lifecycle
 

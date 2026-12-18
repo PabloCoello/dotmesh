@@ -1,5 +1,5 @@
 ---
-description: Security audit over diff, dependencies, or code fragment. Returns CLEAR or issues. Use proactively as a commit gate before committing security-sensitive changes, not per-slice.
+description: Security audit over diff, dependencies, or code fragment. Returns CLEAR or issues. Use when asked for a security audit of a change.
 mode: subagent
 model: openai/gpt-5.5
 temperature: 0.1

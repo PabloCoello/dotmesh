@@ -1,16 +1,14 @@
 # OpenCode — Configuración del sistema de agentes
 
-Configuración global para opencode con dos agentes principales (personas), siete subagentes, cinco comandos y skills compartidas.
+Configuración global para opencode con dos agentes principales (`maker`, ligero, y `scribe`), cinco subagentes, cinco comandos y skills compartidas.
 
 ## Estructura
 
 ```
 ~/.config/opencode/
 ├── agents/
-│   ├── maker.md          # primary · github-copilot/claude-sonnet-4.5 (temp 0.2), persona de código: orquesta y delega
+│   ├── maker.md          # primary · github-copilot/claude-sonnet-4.5 (temp 0.2), agente principal ligero para código, sin flujo obligatorio (ADR 0005)
 │   ├── scribe.md         # primary · openai/gpt-5.5 (temp 0.5), persona de prosa/research (.md/.qmd/.tex/.bib)
-│   ├── build.md          # subagent · github-copilot/claude-sonnet-4.5, implementación con acceso completo
-│   ├── plan.md           # subagent · github-copilot/claude-sonnet-4.5, escribe spec.md y plan.md
 │   ├── review.md         # subagent · github-copilot/claude-haiku-4.5, revisa diffs
 │   ├── editor.md         # subagent · github-copilot/claude-haiku-4.5, revisa drafts (formato MD + claridad + voz)
 │   ├── security.md       # subagent · openai/gpt-5.5, auditoría de seguridad (gate de commit)
@@ -27,7 +25,7 @@ Configuración global para opencode con dos agentes principales (personas), siet
 # (paquete `agents/` del repo dotmesh)
 ```
 
-Las dos personas son agentes `primary`: se alternan con el selector nativo de opencode. `maker` para código, `scribe` para prosa. El resto son `subagent`: no se eligen a mano, se disparan por delegación cuando la situación encaja con su `description`.
+Los dos agentes principales son `primary`: se alternan con el selector nativo de opencode. `maker` para código, `scribe` para prosa. El resto son `subagent`: no se eligen a mano, se disparan por delegación cuando la situación encaja con su `description`.
 
 ## Instalación
 
@@ -37,7 +35,7 @@ Para verificar identificadores de modelo: `opencode models`. Ajusta el campo `mo
 
 Las skills compartidas viven en `~/.agents/skills/`. No crees una segunda fuente como `.opencode/skills/` salvo que el proyecto lo requiera explícitamente y quede documentado cómo se sincroniza.
 
-`ast-grep` está contemplado como herramienta opcional de búsqueda estructural para `maker` y `build`. Cualquier invocación reconocible de `ast-grep` queda en `ask`; la confirmación humana es el límite operativo. Estas reglas son guardarraíles, no un sandbox para agentes con shell y escritura. El alias `sg` queda en `ask` para evitar ambigüedad con Linux. `review` y `security` no reciben permiso especial para ejecutar `ast-grep`. Antes de usarlo, consulta `docs/AST-GREP.md` en el repo de dotmesh.
+`ast-grep` está contemplado como herramienta opcional de búsqueda estructural para `maker`. Cualquier invocación reconocible de `ast-grep` queda en `ask`; la confirmación humana es el límite operativo. Estas reglas son guardarraíles, no un sandbox para agentes con shell y escritura. El alias `sg` queda en `ask` para evitar ambigüedad con Linux. `review` y `security` no reciben permiso especial para ejecutar `ast-grep`. Antes de usarlo, consulta `docs/AST-GREP.md` en el repo de dotmesh.
 
 ## Verificación
 
@@ -72,9 +70,7 @@ En OpenCode 1.18.15, `permission.edit` autoriza todas las herramientas de modifi
 | Agente | Lectura/búsqueda | Edición | Bash | Task | Skill | Web | MCP |
 |---|---|---|---|---|---|---|---|
 | `maker` | Permitida | Permitida por `edit: allow` | Permitido, con operaciones destructivas de Git en `ask` por reglas posteriores | Cualquier subagente | Permitida | `webfetch` y `websearch` permitidos | Sin restricción adicional |
-| `build` | Permitida | Permitida por `edit: allow` | Permitido, con operaciones destructivas de Git en `ask` por reglas posteriores | Denegado | Permitida | `webfetch` y `websearch` permitidos | Sin restricción adicional |
 | `scribe` | Permitida | Permitida por `edit` solo en `.md`, `.qmd`, `.tex`, `.bib`, `.ai/review/**` y `.ai/backlog/**` | `pandoc*` pide aprobación; Git exacto seguro permitido; variantes amplias en `ask`; `--output` y `--ext-diff` denegados | Solo `editor`, `reviser`, `maths` y `security` | Solo `anti-ai-style`, `castellano-peninsular` y `doc-review` | `webfetch` permitido | Denegado por wildcard; patrones explícitos para servidores actuales |
-| `plan` | Permitida | Permitida por `edit` solo en `.ai/tasks/**` | Denegado | Denegado | Solo planificación, source-driven y skills de castellano | `webfetch` permitido | Denegado por wildcard; patrones explícitos para servidores actuales |
 | `review` | Permitida | Denegada | Denegado | Denegado | Solo `code-review-and-quality` | Denegado | Denegado para los servidores configurados |
 | `editor` | Permitida | Denegada | Denegado | Denegado | Solo `anti-ai-style` y `castellano-peninsular` | Denegado | Denegado para los servidores configurados |
 | `security` | Permitida | Denegada | Comandos exactos seguros permitidos; variantes amplias en `ask`; `npm audit fix`, `pip-audit --fix`, `--output` y `--ext-diff` denegados | Denegado | Solo `security-and-hardening` | `webfetch` permitido | Denegado por wildcard; patrones explícitos para servidores actuales |
@@ -101,12 +97,9 @@ Los permisos de comandos no son un sandbox de shell: las reglas de `scribe` y `s
 ## Flujo de trabajo
 
 ```
-maker (persona de código)
-  ├── plan      (spec + plan, antes de escribir código)
-  ├── build     (una fase por subagente, commit por slice)
-  ├── review    (tras cada slice)
-  ├── maths     (si aplica)
-  └── /check-last → review + security   (gate de commit)
+maker (agente de código, ligero)
+  ├── review / security   (cuando se piden; /check-last los lanza sobre el diff)
+  └── maths               (si aplica)
 
 scribe (persona de prosa)
   ├── editor    (formato MD + claridad + voz, por sección)
@@ -123,7 +116,7 @@ Los agentes siguen una política global para gestionar documentos de planificaci
 - **Scratch temporal** va en `.ai/tmp/`.
 - **Git ignore**: solo `.ai/tmp/` se ignora por defecto. Cada proyecto decide si versiona `.ai/tasks/`.
 
-Esta convención está integrada en las instrucciones de los agentes `plan` y `build`, y en el comando `/setup`.
+Esta convención está integrada en las instrucciones globales y en el comando `/setup`.
 
 ## Skills compartidas
 
@@ -161,4 +154,4 @@ principal u orquestador.
 
 - System prompts y skills técnicas: inglés (más eficiente en tokens).
 - Output dirigido al usuario (specs, planes, docs, checkpoints): idioma del proyecto.
-- Para proyectos en castellano: la skill `castellano-peninsular` (en `~/.agents/skills/`) se carga desde las personas `maker` y `scribe` y desde `plan`.
+- Para proyectos en castellano: la skill `castellano-peninsular` (en `~/.agents/skills/`) se carga desde `maker` y `scribe`.

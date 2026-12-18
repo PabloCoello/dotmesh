@@ -47,7 +47,7 @@ make_fake_home() {
 
   ln -s "$fixture_repo/opencode/.config/opencode/opencode.json" \
     "$fake_home/.config/opencode/opencode.json"
-  for name in maker scribe build editor maths plan review reviser security; do
+  for name in maker scribe editor maths review reviser security; do
     ln -s "$fixture_repo/opencode/.config/opencode/agents/$name.md" \
       "$fake_home/.config/opencode/agents/$name.md"
   done

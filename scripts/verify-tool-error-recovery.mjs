@@ -102,9 +102,6 @@ for (const path of [
 for (const path of [
   'agents/.agents/skills/README.md',
   'opencode/.config/opencode/agents/maker.md',
-  'claude/.claude/output-styles/maker.md',
-  'opencode/.config/opencode/agents/build.md',
-  'claude/.claude/agents/build.md',
 ]) {
   requireIncludes(path, ['tool-error-recovery']);
   requireNotMatches(path, [

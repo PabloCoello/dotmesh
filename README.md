@@ -166,7 +166,7 @@ Los paquetes `claude/` y `codex/` replican el flujo de OpenCode dentro de los lÃ
 |---|---|---|---|
 | Memoria por proyecto | `AGENTS.md` directo | `CLAUDE.md` con `@AGENTS.md` (import) | `~/.codex/AGENTS.md` + `AGENTS.md` del proyecto |
 | Skills | `~/.agents/skills/` | `~/.claude/skills/` â†’ `~/.agents/skills/` | `~/.agents/skills/`, referenciadas desde `codex/.codex/AGENTS.md` |
-| Personas + subagentes | 2 personas (`maker`, `scribe`) + 7 subagentes en `~/.config/opencode/agents/` | 2 output styles en `~/.claude/output-styles/` + 7 subagentes en `~/.claude/agents/` | modos de trabajo en `codex/.codex/AGENTS.md` |
+| Agentes + subagentes | 2 agentes principales (`maker`, `scribe`) + 5 subagentes en `~/.config/opencode/agents/` | estilo `scribe` en `~/.claude/output-styles/` (sin estilo por defecto) + 5 subagentes en `~/.claude/agents/` | modos de trabajo en `codex/.codex/AGENTS.md` |
 | Comandos custom | 5 comandos: `/setup`, `/super-git`, `/checkpoint`, `/check-last`, `/wait-for-user` | `/setup`, `/super-git` | equivalentes en lenguaje natural en `codex/.codex/AGENTS.md` |
 | MCP | `~/.config/opencode/opencode.json` | `claude/.claude/mcp/servers.reference.json` (aplicar con `claude mcp add`, ver [docs/INSTALL.md](docs/INSTALL.md)) | `[mcp_servers.*]` en `codex/.codex/config.toml` |
 
