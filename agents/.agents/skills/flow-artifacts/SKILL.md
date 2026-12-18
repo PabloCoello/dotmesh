@@ -1,6 +1,6 @@
 ---
 name: flow-artifacts
-description: Publish a claude.ai artifact page instead of a wall of terminal text when a maker-flow phase asks the user to read a lot or decide several things at once (grilling three or more independent closed questions, reviewing a spec longer than a screen, reporting measured results, following a long run phase by phase). The page opens with a plain-language summary and folds the detail; the user refines it with anchored comments sent to Claude and answers closed choices with one click. Decide per phase, not for one or two questions, a short spec or ordinary chat replies. Claude Code only, it needs the Artifact tool. Load artifact-design with it.
+description: Publish a claude.ai artifact page instead of a wall of terminal text when a phase of the work asks the user to read a lot or decide several things at once (grilling three or more independent closed questions, reviewing a spec longer than a screen, reporting measured results, following a long run phase by phase). The page opens with a plain-language summary and folds the detail; the user refines it with anchored comments sent to Claude and answers closed choices with one click. Decide per phase, not for one or two questions, a short spec or ordinary chat replies. Claude Code only, it needs the Artifact tool. Load artifact-design with it.
 ---
 
 # Páginas del flujo
