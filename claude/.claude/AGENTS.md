@@ -52,9 +52,10 @@ de stderr sin datos sensibles; si el fallo se repite, para.
 
 ## Intervención humana
 
-Si el siguiente paso seguro depende de una persona, emite una sola línea
-`WAIT_FOR_USER: <decisión concreta>` y detente (un subagente la devuelve al
-principal). No pidas secretos en el chat.
+Si el siguiente paso seguro depende de una persona, pregúntale con
+`AskUserQuestion`: una pregunta cerrada, la opción recomendada primero, y
+detente hasta la respuesta. Un subagente lo explica en su informe final y para.
+No pidas secretos en el chat.
 
 ## Idioma y estilo
 

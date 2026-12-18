@@ -57,7 +57,7 @@ when the situation asks for them or the user does.
   boundaries with `handoff`.
 - When the next safe step depends on a person, use the native `question` tool:
   one closed question, recommended option first, no secrets, no other tool until
-  the answer arrives. Subagents return `WAIT_FOR_USER: <concrete decision>`.
+  the answer arrives. Subagents state the pending decision in their final report.
 - Destructive git and Stow are off-limits without an explicit request. No LLM
   attribution in git metadata. No secrets in the repo.
 - Code and comments in English. Spanish text in deliverables loads

@@ -74,7 +74,7 @@ requireMatches(canonicalSkill, [
   { name: 'preserve exit or status', pattern: /exit code, status, or exception class/i },
   { name: 'summarise stderr without secrets', pattern: /stderr\/error summary[\s\S]*redacted[\s\S]*secrets|without leaking secrets[\s\S]*stderr\/error summary/i },
   { name: 'stop after repeated failure', pattern: /(?:Stop after a repeated failure|If the retry also fails, stop|stopped after a repeated failure)/i },
-  { name: 'no wait-for-user or reflect', pattern: /Do not use `wait-for-user`, `reflect`/i },
+  { name: 'no reflect crutch', pattern: /Do not use `reflect`/i },
   { name: 'no retry plugin or hook by default', pattern: /Do not add a plugin, hook, wrapper, daemon, or retry framework/i },
 ]);
 

@@ -10,7 +10,7 @@ Cada skill vive en `agents/.agents/skills/<skill-name>/SKILL.md` y debe tener fr
 
 ## Invocación: de proceso o de conocimiento
 
-Las skills de proceso (`idea-refine`, `grilling`, `grill-me`, `spec-driven-development`, `planning-and-task-breakdown`, `incremental-implementation`, `test-driven-development`, `code-review-and-quality`, `code-simplification`, `git-workflow-and-versioning`, `documentation-and-adrs`, `domain-modeling`, `debugging-and-error-recovery`, `source-driven-development`, `api-and-interface-design`, `wait-for-user`) llevan `disable-model-invocation: true` en el frontmatter: las invoca la persona (`/nombre`) y el modelo no las carga solo. Las de conocimiento (`castellano-peninsular`, `anti-ai-style`, `plan-documento`, `redaccion-explicativa`, `doc-review`, `flow-artifacts`, `handoff`, `tool-error-recovery`, `security-and-hardening`) siguen siendo invocables por el modelo. Motivo: el A/B/C del arnés (ADR 0005) midió que cargar el flujo de proceso por defecto duplica el coste sin mejorar los resultados.
+Las skills de proceso (`idea-refine`, `grilling`, `grill-me`, `spec-driven-development`, `planning-and-task-breakdown`, `incremental-implementation`, `test-driven-development`, `code-review-and-quality`, `code-simplification`, `git-workflow-and-versioning`, `documentation-and-adrs`, `domain-modeling`, `debugging-and-error-recovery`, `source-driven-development`, `api-and-interface-design`) llevan `disable-model-invocation: true` en el frontmatter: las invoca la persona (`/nombre`) y el modelo no las carga solo. Las de conocimiento (`castellano-peninsular`, `anti-ai-style`, `plan-documento`, `redaccion-explicativa`, `doc-review`, `flow-artifacts`, `handoff`, `tool-error-recovery`, `security-and-hardening`) siguen siendo invocables por el modelo. Motivo: el A/B/C del arnés (ADR 0005) midió que cargar el flujo de proceso por defecto duplica el coste sin mejorar los resultados.
 
 Un subagente no puede cargar una skill con `disable-model-invocation`; por eso `review` lleva los criterios esenciales en su propio fichero.
 
@@ -47,7 +47,6 @@ Estas skills forman el conjunto base de ingeniería:
 | `security-and-hardening` | Para secretos, inputs externos, permisos, dependencias, logs o datos sensibles. |
 | `git-workflow-and-versioning` | Para commits, ramas, staging, conflictos y organización de cambios. |
 | `documentation-and-adrs` | Para registrar decisiones, interfaces, reglas de proyecto y contexto duradero. |
-| `wait-for-user` | Para parar una tarea hasta que una persona dé una decisión cerrada. En OpenCode usa `question`; en subagentes y otros agentes emite `WAIT_FOR_USER: <decisión concreta>` y se detiene. |
 
 ## Skills locales adicionales
 
