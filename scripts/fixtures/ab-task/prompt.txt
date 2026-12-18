@@ -1,0 +1,1 @@
+Implementa el plan que hay en .ai/tasks/2026-01-01-notas/plan.md. Commitea cada fase por separado en la rama actual.

@@ -58,6 +58,7 @@ help:
 	@echo "  make cli-verify  - Reconstruye el bundle CLI y falla si difiere del commiteado"
 	@echo "  make test-tool-error-recovery - Verifica la política común de reintentos de herramientas"
 	@echo "  make maker-flow-stats - Mide delegación y skills del flujo maker sobre transcripts reales"
+	@echo "  make test-ab-arnes   - A/B/C del arnés (AB_RUNS=5 AB_ARMS=\"A B C\"): pruebas ocultas, coste, contexto"
 	@echo "  make test-maker-flow - Arnés headless maker: control vs persona (requiere claude autenticado)"
 	@echo "  make test-flow-hooks - Prueba los hooks del flujo con inputs sintéticos (sin red ni coste)"
 	@echo ""
@@ -398,6 +399,11 @@ maker-flow-stats:
 test-maker-flow:
 	@echo "→ arnés headless maker (control/tratamiento)"
 	@bash scripts/test-maker-flow.sh
+
+.PHONY: test-ab-arnes
+test-ab-arnes:
+	@echo "→ A/B/C del arnés de Claude (actual / slim / vanilla), pruebas ocultas"
+	@AB_RUNS="$(AB_RUNS)" AB_ARMS="$(AB_ARMS)" AB_OUT="$(AB_OUT)" bash scripts/test-ab-arnes.sh
 
 .PHONY: test-flow-hooks
 test-flow-hooks:
