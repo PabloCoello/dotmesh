@@ -132,6 +132,123 @@ Accesibilidad) no se puede scriptear: macOS lo protege con TCC. Qué atajos
 cambia el script y por qué está en [TECLADO.md](TECLADO.md). OmniWM sustituye a
 Rectangle, que ya no hace falta.
 
+## niri en Ubuntu 24.04
+
+niri es el gestor de ventanas de Ubuntu que equivale a OmniWM en macOS: ventanas
+en columnas desplazables, escritorios por pantalla y los mismos atajos del
+Voyager con Super en lugar de Ctrl+Opt+Cmd. Se instala junto a GNOME, no en su
+lugar: en la pantalla de inicio de sesión eliges una sesión u otra, y GNOME
+sigue disponible si algo falla.
+
+Ubuntu 24.04 no trae niri en sus repositorios, y los PPA que cita la
+documentación de niri son para Ubuntu 25.10 y posteriores. Por eso se compila
+desde el código fuente. Los pasos siguen la guía oficial
+([Getting Started](https://niri-wm.github.io/niri/Getting-Started.html)) para
+la versión 26.04, que pide Rust 1.85 o posterior.
+
+### 1. Compilar e instalar niri
+
+Rust se instala con rustup, porque el de apt es anterior a 1.85:
+
+```bash
+curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
+. "$HOME/.cargo/env"
+```
+
+Dependencias de compilación (la lista de la guía oficial para Ubuntu 24.04):
+
+```bash
+sudo apt-get install -y gcc clang libudev-dev libgbm-dev libxkbcommon-dev \
+  libegl1-mesa-dev libwayland-dev libinput-dev libdbus-1-dev libsystemd-dev \
+  libseat-dev libpipewire-0.3-dev libpango1.0-dev libdisplay-info-dev
+```
+
+Compila la versión fijada. No uses `--all-features`, que la guía desaconseja:
+
+```bash
+git clone --branch v26.04 --depth 1 https://github.com/niri-wm/niri.git ~/src/niri
+cd ~/src/niri
+cargo build --release
+```
+
+Copia cada fichero a su sitio. `niri.desktop` hace que la sesión aparezca en la
+pantalla de inicio, y `niri.service` y `niri-shutdown.target` la arrancan como
+servicio de systemd, que es lo que necesitan los portales:
+
+```bash
+sudo install -Dm755 target/release/niri          /usr/local/bin/niri
+sudo install -Dm755 resources/niri-session        /usr/local/bin/niri-session
+sudo install -Dm644 resources/niri.desktop        /usr/local/share/wayland-sessions/niri.desktop
+sudo install -Dm644 resources/niri-portals.conf   /usr/local/share/xdg-desktop-portal/niri-portals.conf
+sudo install -Dm644 resources/niri.service        /etc/systemd/user/niri.service
+sudo install -Dm644 resources/niri-shutdown.target /etc/systemd/user/niri-shutdown.target
+```
+
+Para actualizar, repite el `git clone` con la etiqueta nueva, compila y copia
+de nuevo.
+
+### 2. Las piezas que GNOME daba hechas
+
+niri solo gestiona las ventanas. Lo demás lo pone cada programa:
+
+| Pieza | Programa | Para qué |
+|---|---|---|
+| Lanzador | `fuzzel` | abrir aplicaciones con Super+Espacio |
+| Barra | `waybar` | escritorios, reloj, red y sonido |
+| Notificaciones | `mako-notifier` | muchas aplicaciones fallan sin un servicio de notificaciones |
+| Bloqueo de pantalla | `swaylock` | Super+Alt+L |
+| Agente de polkit | `mate-polkit` | pide la contraseña cuando una aplicación gráfica necesita permisos de administrador |
+| Portales | `xdg-desktop-portal-gnome`, `xdg-desktop-portal-gtk`, `gnome-keyring` | compartir pantalla, diálogos de abrir fichero y llavero de contraseñas |
+| Sonido y multimedia | `wireplumber`, `playerctl` | las teclas de volumen y reproducción de la capa Meta |
+
+```bash
+sudo apt install fuzzel waybar mako-notifier swaylock mate-polkit \
+  xdg-desktop-portal-gnome xdg-desktop-portal-gtk gnome-keyring playerctl
+```
+
+La configuración arranca el agente de polkit desde
+`/usr/libexec/polkit-mate-authentication-agent-1`. Si `make health` no lo
+encuentra, busca la ruta con `dpkg -L mate-polkit | grep agent` y corrígela en
+`niri/.config/niri/config.kdl`.
+
+waybar arranca con su configuración por defecto, pensada para sway: los
+módulos de sway salen vacíos. dotmesh todavía no trae una configuración de
+waybar para niri.
+
+### 3. Aplicaciones X11
+
+Las aplicaciones que solo hablan X11 necesitan `xwayland-satellite`. niri lo
+arranca solo cuando una de ellas lo pide, siempre que esté en el `PATH`. Ubuntu
+24.04 no lo empaqueta; se compila con cargo siguiendo las instrucciones de su
+[repositorio](https://github.com/Supreeeme/xwayland-satellite), que piden
+`xwayland` y las cabeceras de xcb:
+
+```bash
+sudo apt install xwayland libxcb1-dev libxcb-cursor-dev
+git clone --depth 1 https://github.com/Supreeeme/xwayland-satellite.git ~/src/xwayland-satellite
+cd ~/src/xwayland-satellite
+cargo build --release --locked
+install -Dm755 target/release/xwayland-satellite ~/.local/bin/xwayland-satellite
+```
+
+Comprueba los paquetes de apt contra el README del repositorio antes de
+compilar: esta lista no se ha probado en una instalación limpia.
+
+### 4. Enlazar la configuración y entrar
+
+```bash
+make niri-config     # enlaza ~/.config/niri/config.kdl y lo valida con niri validate
+make health          # comprueba niri, su configuración y las piezas del paso 2
+```
+
+Cierra la sesión de GNOME, elige **niri** en la rueda de la pantalla de inicio
+y entra. Dentro, `niri msg outputs` da los nombres de las pantallas, para fijar
+su posición en el bloque `output` de la configuración. Super+Shift+/ muestra los
+atajos principales.
+
+Qué atajos usa la configuración y cómo se corresponden con OmniWM está en
+[TECLADO.md](TECLADO.md).
+
 ## Extensión mesh-review
 
 `mesh-review` es una extensión de VS Code que permite dejar comentarios de revisión
