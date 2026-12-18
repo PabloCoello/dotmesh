@@ -59,13 +59,13 @@ OmniWM guarda sus atajos en `~/.config/omniwm/settings.luau`, junto con las
 reglas de aplicaciones y los identificadores de pantallas y escritorios de cada
 máquina, y la propia aplicación reescribe el fichero. Por eso dotmesh no lo
 versiona entero: `make macos-omniwm` reescribe solo el campo `binding` de los
-atajos que lista, deja una copia del fichero anterior en `~/dotfiles-backup/` y
+atajos que lista y dos opciones del bloque `focus`, deja una copia del fichero anterior en `~/dotfiles-backup/` y
 no hace nada si ya está al día.
 
 | Acción | Atajo |
 |---|---|
-| Foco entre ventanas | Ctrl+Opt+Cmd+flechas |
-| Mover la ventana | Ctrl+Opt+Shift+Cmd+flechas |
+| Foco entre ventanas y pantallas | Ctrl+Opt+Cmd+flechas |
+| Mover la ventana, también a otra pantalla | Ctrl+Opt+Shift+Cmd+flechas |
 | Escritorio anterior / siguiente | Ctrl+Opt+Cmd+PgUp / PgDn |
 | Ir al escritorio N / llevar la ventana | Ctrl+Opt+Cmd+N / Ctrl+Opt+Shift+Cmd+N |
 | Vista general | Ctrl+Opt+Cmd+O |
@@ -82,9 +82,11 @@ tabla no existe en la versión instalada o si el cambio deja dos atajos con la
 misma combinación. Tras ejecutarlo, comprueba en OmniWM que ha cargado la
 configuración.
 
-Sin verificar: si «mover la ventana» salta a la otra pantalla al llegar al
-borde. Si no lo hace, OmniWM tiene `moveWindowToMonitor.left/right` para
-asignarlo aparte.
+Las opciones `focus.crossesMonitorAtEdge` y `focus.moveCrossesMonitorAtEdge`
+quedan en `true`: en la ventana del borde, la flecha hacia fuera pasa el foco
+(o, con Shift, la ventana) a la pantalla de al lado, como
+`focus-column-or-monitor-*` en niri. Sin ellas, cambiar de pantalla exige
+`focusMonitorNext` (Ctrl+Cmd+Tab).
 
 ### niri
 

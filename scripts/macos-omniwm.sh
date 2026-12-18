@@ -3,7 +3,8 @@
 # Reasigna los atajos de OmniWM (gestor de ventanas de macOS) a la gramática del
 # layout del Voyager (repo keymesh). Idempotente. No-op fuera de macOS.
 #
-# Solo toca el campo `binding` de los atajos listados abajo. El resto de
+# Solo toca el campo `binding` de los atajos listados abajo y las opciones de
+# OPTS (clave = valor del bloque focus). El resto de
 # ~/.config/omniwm/settings.luau (reglas de apps, IDs de pantallas y escritorios)
 # es de cada máquina y la propia app lo reescribe, por eso no se versiona entero.
 #
@@ -101,6 +102,14 @@ MAP=(
     "openMenuAnywhere|$W+M"
 )
 
+# clave|valor dentro de `focus = { ... }`. Con las dos a true, WM+flecha en la
+# ventana del borde salta al monitor de al lado (y con Shift lleva la ventana),
+# igual que focus-column-or-monitor de niri en Ubuntu.
+OPTS=(
+    "crossesMonitorAtEdge|true"
+    "moveCrossesMonitorAtEdge|true"
+)
+
 TMP="$(mktemp "${TMPDIR:-/tmp}/omniwm-settings.XXXXXX")"
 trap 'rm -f "$TMP"' EXIT
 cp "$SETTINGS" "$TMP"
@@ -115,6 +124,19 @@ for entry in "${MAP[@]}"; do
     ' "$TMP" 2>&1 >/dev/null)
     if [ "$n" != "1" ]; then
         echo "  !!  atajo $id: $n coincidencias (se esperaba 1)"
+        missing=1
+    fi
+done
+
+for entry in "${OPTS[@]}"; do
+    key="${entry%%|*}"
+    val="${entry#*|}"
+    n=$(K="$key" V="$val" perl -0 -i -pe '
+        s{(\n    focus = \{.*?\n    \},)}{ my $b = $1; $c += ($b =~ s/(\n        \Q$ENV{K}\E = )[^,]*,/$1$ENV{V},/g); $b }se;
+        END { print STDERR $c + 0 }
+    ' "$TMP" 2>&1 >/dev/null)
+    if [ "$n" != "1" ]; then
+        echo "  !!  opción focus.$key: $n coincidencias (se esperaba 1)"
         missing=1
     fi
 done
@@ -140,7 +162,7 @@ else
     # Se escribe sobre el mismo inodo: OmniWM vigila el fichero y recarga en
     # caliente, y así conserva sus permisos.
     cat "$TMP" > "$SETTINGS"
-    echo "  ok  ${#MAP[@]} atajos de OmniWM reasignados (copia en $BACKUP_DIR)"
+    echo "  ok  ${#MAP[@]} atajos y ${#OPTS[@]} opciones de OmniWM aplicados (copia en $BACKUP_DIR)"
 fi
 
 # Lo que quede en Opción sola sigue pisando caracteres del layout español.
