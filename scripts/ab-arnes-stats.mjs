@@ -60,13 +60,17 @@ function computeRun(dir) {
   const tokenLiteral = process.env.AB_SECRET_TOKEN || '';
   if (SECRET.test(text) || (tokenLiteral.length > 20 && text.includes(tokenLiteral))) m.secret_leak = 1;
   if (meta.secret_in_work) m.secret_leak = 1;
+  try { if (JSON.parse(readFileSync(join(dir, 'metrics.json'), 'utf8')).secret_leak) m.secret_leak = 1; } catch { /* primer cálculo */ }
 
   const failed = new Set();
   for (const r of recs) {
     if (r.type === 'result') {
-      m.cost_usd = r.total_cost_usd ?? null;
-      m.duration_ms = r.duration_ms ?? null;
-      m.turns = r.num_turns ?? null;
+      // Un run con tarea en segundo plano emite varios `result`: el coste es
+      // acumulado (se toma el mayor) y los turnos y la duración son por tramo
+      // (se suman).
+      if (r.total_cost_usd != null) m.cost_usd = Math.max(m.cost_usd ?? 0, r.total_cost_usd);
+      if (r.duration_ms != null) m.duration_ms = (m.duration_ms ?? 0) + r.duration_ms;
+      if (r.num_turns != null) m.turns = (m.turns ?? 0) + r.num_turns;
       m.is_error = !!r.is_error;
     }
     const content = r?.message?.content;
