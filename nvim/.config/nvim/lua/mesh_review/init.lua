@@ -7,15 +7,15 @@
 ---   <leader>rp (n)  → abrir panel del fichero actual
 ---   <leader>ro (v)  → selector de tipo (leyenda en una línea + una tecla)
 ---   <leader>re (v)  → hilo tipo edita
----   <leader>rs (v)  → hilo tipo sugerencia  [modo distinto de <leader>rs normal]
+---   <leader>rs (v)  → hilo tipo sugerencia
 ---   <leader>rp (v)  → hilo tipo pregunta     [modo distinto de <leader>rp normal]
 ---   <leader>rv (v)  → hilo tipo verifica (segunda tecla: confianza)
 ---   <leader>rn (v)  → hilo tipo nota
 ---   <leader>rr (v)  → hilo tipo referencia
 ---   <leader>ru (v)  → hilo tipo supuesto (segunda tecla: confianza)
 ---
---- Nota sobre conflictos aparentes: <leader>rs y <leader>rp existen tanto en
---- modo normal como visual, pero con acciones distintas. Neovim distingue los
+--- Nota sobre conflictos aparentes: <leader>rp existe tanto en modo normal
+--- como visual, pero con acciones distintas. Neovim distingue los
 --- modos con precisión, así que no hay conflicto real. Se documenta aquí para
 --- que no sorprenda al leer los keymaps.
 ---
@@ -344,8 +344,8 @@ function M.setup(opts)
   vim.keymap.set("v", "<leader>ro", M.open_thread_selector, { desc = "Selector de tipo (leyenda)" })
 
   -- Atajos directos por tipo en modo visual: una tecla, sin leyenda.
-  -- Nota: <leader>rs (v) = sugerencia; <leader>rp (v) = pregunta. No
-  -- colisionan con sus homólogos de modo normal porque Neovim distingue modos.
+  -- Nota: <leader>rp (v) = pregunta; no colisiona con su homólogo de modo
+  -- normal porque Neovim distingue modos.
   for _, t in ipairs(types.list) do
     local tipo = t  -- captura local para el closure
     vim.keymap.set("v", "<leader>r" .. tipo.letter, function()

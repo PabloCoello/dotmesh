@@ -726,7 +726,7 @@ do
   local cubierta = {}
   for _, tecla in ipairs(panel._TECLAS_EDICION) do cubierta[tecla] = true end
   local faltan = {}
-  for _, tecla in ipairs({ "i", "I", "A", "o", "O", "C", "s", "S", "p", "P",
+  for _, tecla in ipairs({ "i", "I", "a", "A", "o", "O", "C", "s", "S", "p", "P",
                            "X", "D", "R", "J", "~", "u", "<C-r>" }) do
     if not cubierta[tecla] then table.insert(faltan, tecla) end
   end

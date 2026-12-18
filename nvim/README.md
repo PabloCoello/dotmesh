@@ -108,8 +108,8 @@ que `5j` siguen siendo cinco líneas reales.
 | `<Espacio>rr` | referencia | no |
 | `<Espacio>ru` | supuesto | sí (segunda tecla: `a` alta · `m` media · `b` baja) |
 
-`<Espacio>rs` y `<Espacio>rp` existen en modo normal y visual con acciones
-distintas. Neovim distingue los modos con precisión; no hay conflicto real.
+`<Espacio>rp` existe en modo normal y visual con acciones distintas. Neovim
+distingue los modos con precisión; no hay conflicto real.
 
 **Keymaps locales del panel** (buffer `mesh-review://…`):
 
@@ -122,9 +122,9 @@ distintas. Neovim distingue los modos con precisión; no hay conflicto real.
 | `Y` | Copiar el `thread_id` del hilo bajo el cursor |
 | `q` / `<Esc>` | Cerrar el panel |
 
-Los cinco primeros se anuncian en el pie de cada caja, porque actúan sobre ese
-hilo y no sobre el panel. `Y` se queda fuera del pie: con seis atajos ya no cabe
-en una línea a 60 columnas, y es el único que no actúa sobre el hilo.
+Los cuatro primeros se anuncian en el pie de cada caja, porque actúan sobre ese
+hilo y no sobre el panel. `Y` se queda fuera del pie porque es el único que no
+actúa sobre el hilo: se lleva su id fuera.
 
 El panel es de solo lectura. Las teclas que editarían (`i`, `o`, `p`, `C`, `D`,
 `~`, `u`, `<C-r>`…) no dan el `E21: Cannot make changes` de Neovim: avisan con la
@@ -143,9 +143,6 @@ documento no tiene ninguna ventana abierta, avisa y no mueve nada.
 «borrar un hilo», y hace falta el cursor puesto sobre el autor o el cuerpo del
 mensaje concreto. Sobre la cabecera o el pie avisa y no borra nada, que es lo
 prudente cuando la alternativa es retractar un mensaje que no se está mirando.
-
-`a` es el mismo puente que `<Espacio>rs`, con el hilo concreto en el prompt en
-vez del documento entero.
 
 `Y` y no `y` porque `y` es el operador de copia: remapearlo dejaría el panel sin
 `yy` ni `yiw`, y llevarse el texto de un comentario es justo lo que se quiere

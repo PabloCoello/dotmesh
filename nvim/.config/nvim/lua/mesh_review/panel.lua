@@ -388,10 +388,9 @@ end
 ---
 --- Es la misma tabla que registra los keymaps: si se añade una acción aquí y no
 --- allí (o al revés), la caja anuncia algo que no existe. Ver _register_keymaps.
---- El pie NO lista `Y` (copiar el thread_id): los seis juntos miden 61 celdas y
---- se irían a dos líneas en el ancho por defecto, con «Y id» solo en la segunda.
---- Es el único atajo que no actúa sobre el hilo, sino que se lleva su id fuera,
---- así que es el que menos pierde por vivir solo en el README.
+--- El pie NO lista `Y` (copiar el thread_id): es el único atajo que no actúa
+--- sobre el hilo, sino que se lleva su id fuera, así que es el que menos pierde
+--- por vivir solo en el README.
 M.ATAJOS = {
   -- El campo key es la ETIQUETA que se dibuja, no siempre la notación del
   -- keymap: «⏎» se registra como <CR>. U+23CE es de ancho Neutral en Unicode,
@@ -414,7 +413,7 @@ M.ATAJOS_EXTRA = {
 --- off»: un error de Neovim que no dice que estás en un panel ni qué puedes
 --- hacer en él. Se cambian por el aviso con los atajos que sí existen.
 ---
---- No están las que ya son acciones del panel (a, d, r, x): con nowait, las de
+--- No están las que ya son acciones del panel (d, r, x): con nowait, las de
 --- dos pulsaciones —cc, dd— no llegan a dispararse.
 M._TECLAS_EDICION = {
   "i", "I", "a", "A", "o", "O", "c", "C", "s", "S", "p", "P",
