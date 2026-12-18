@@ -403,7 +403,7 @@ test-maker-flow:
 .PHONY: test-ab-arnes
 test-ab-arnes:
 	@echo "→ A/B/C del arnés de Claude (actual / slim / vanilla), pruebas ocultas"
-	@AB_RUNS="$(AB_RUNS)" AB_ARMS="$(AB_ARMS)" AB_OUT="$(AB_OUT)" bash scripts/test-ab-arnes.sh
+	@AB_RUNS="$(AB_RUNS)" AB_ARMS="$(AB_ARMS)" AB_OUT="$(AB_OUT)" AB_PRIOR_USD="$(AB_PRIOR_USD)" AB_PROBE="$(AB_PROBE)" bash scripts/test-ab-arnes.sh
 
 .PHONY: test-flow-hooks
 test-flow-hooks:
