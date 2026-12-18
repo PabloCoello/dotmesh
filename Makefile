@@ -57,9 +57,7 @@ help:
 	@echo "  make test-scribe-flow - Arnés headless scribe (requiere sesión de claude autenticada (keychain o ANTHROPIC_API_KEY))"
 	@echo "  make cli-verify  - Reconstruye el bundle CLI y falla si difiere del commiteado"
 	@echo "  make test-tool-error-recovery - Verifica la política común de reintentos de herramientas"
-	@echo "  make maker-flow-stats - Mide delegación y skills del flujo maker sobre transcripts reales"
 	@echo "  make test-ab-arnes   - A/B/C del arnés (AB_RUNS=5 AB_ARMS=\"A B C\"): pruebas ocultas, coste, contexto"
-	@echo "  make test-maker-flow - Arnés headless maker: control vs persona (requiere claude autenticado)"
 	@echo "  make test-flow-hooks - Prueba los hooks y la plantilla de settings con inputs sintéticos (sin red ni coste)"
 	@echo ""
 	@echo "Paquetes: $(PACKAGES)"
@@ -390,15 +388,6 @@ clean:
 .PHONY: test-wait-for-user
 test-wait-for-user:
 	@bash scripts/check-wait-for-user.sh
-
-.PHONY: maker-flow-stats
-maker-flow-stats:
-	@node scripts/maker-flow-stats.mjs --project "$(subst /,-,$(CURDIR))"
-
-.PHONY: test-maker-flow
-test-maker-flow:
-	@echo "→ arnés headless maker (control/tratamiento)"
-	@bash scripts/test-maker-flow.sh
 
 .PHONY: test-ab-arnes
 test-ab-arnes:

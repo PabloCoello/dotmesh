@@ -1,6 +1,6 @@
 ---
 name: reviser
-description: Reads a review thread and the surrounding document context, then proposes a reply or edit as a message.posted event with commit:null. Never edits the document body and never commits — the principal applies the proposal and creates the git commit. Use proactively when the principal fans out thread review tasks in parallel.
+description: Reads a review thread and the surrounding document context, then proposes a reply or edit as a message.posted event with commit:null. Never edits the document body and never commits — the principal applies the proposal and creates the git commit. Use when the principal fans out thread review tasks in parallel.
 model: claude-haiku-4-5
 tools: [Read, Grep, Glob, Write, Skill]
 ---
