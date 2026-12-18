@@ -28,6 +28,10 @@ backup_file "$HOME/.zprofile"             "zprofile"
 backup_file "$HOME/.config/shell"         "config/shell"
 backup_file "$HOME/.config/starship.toml" "config/starship.toml"
 
+# Terminal
+backup_file "$HOME/.config/ghostty/config" "config/ghostty/config"
+backup_file "$HOME/.config/rex/init.lua"   "config/rex/init.lua"
+
 # Git
 backup_file "$HOME/.gitconfig"        "gitconfig"
 backup_file "$HOME/.gitignore_global" "gitignore_global"

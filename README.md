@@ -1,13 +1,13 @@
 # dotmesh
 
-Dotfiles personales para macOS y Linux. Gestiona la configuración del terminal (Ghostty en Ubuntu; en macOS el terminal es Rex), shell, Git, Starship, VS Code, OpenCode, Codex, Claude y skills globales de agentes.
+Dotfiles personales para macOS y Linux. Gestiona la configuración del terminal (Rex, y Ghostty en Ubuntu), los atajos que asume el teclado, shell, Git, Starship, VS Code, OpenCode, Codex, Claude y skills globales de agentes.
 
 ## Quick start
 
 ```bash
 # macOS
 brew install stow
-brew install --cask rectangle       # gestor de ventanas; lo asume el layout del Voyager
+# OmniWM: gestor de ventanas que asume el layout del Voyager (docs/TECLADO.md)
 
 # Linux (Ubuntu/Debian)
 sudo apt install stow
@@ -25,16 +25,16 @@ make vscode-install
 make gnome-rice                     # opcional; solo si usas GNOME
 ```
 
-En macOS, `make install` incluye `make macos-rectangle`, que fija las prefs de
-Rectangle que el layout del Voyager da por supuestas. Ábrelo una vez antes para
-concederle Accesibilidad: ver [docs/INSTALL.md](docs/INSTALL.md#rectangle-macos).
+En macOS, `make install` incluye `make macos-omniwm`, que pasa los atajos de
+OmniWM a la gramática del layout del Voyager. Abre OmniWM una vez antes para que
+cree su configuración: ver [docs/TECLADO.md](docs/TECLADO.md).
 
 ## Stack
 
 | Componente | Herramienta | Paquete Stow |
 |---|---|---|
 | Shell | Zsh + Oh-My-Zsh | [shell/](shell/) |
-| Terminal | Rex en macOS · Ghostty en Ubuntu (hasta que Rex tenga cliente Linux) | [ghostty/](ghostty/) |
+| Terminal | Rex en macOS · Ghostty en Ubuntu (hasta que Rex tenga cliente Linux) | [rex/](rex/) · [ghostty/](ghostty/) |
 | Prompt | Starship | [starship/](starship/) |
 | Editor | VS Code | [vscode/](vscode/) |
 | VCS | Git + delta | [git/](git/) |
@@ -52,7 +52,8 @@ dotmesh/
 ├── shell/      .zshrc + .config/shell/{env,path,functions,aliases,ai}.zsh
 ├── git/        .gitconfig, .gitignore_global, .gitmessage
 ├── starship/   .config/starship.toml
-├── ghostty/    .config/ghostty/{config,themes/dotmesh}   (terminal)
+├── ghostty/    .config/ghostty/{config,themes/dotmesh}   (terminal de Ubuntu)
+├── rex/        .config/rex/init.lua   (multiplexor de terminal)
 ├── vscode/     Library/.../Code/User/{settings.json,keybindings*.json} · themes/ · extensions/ · scripts/
 ├── opencode/   .config/opencode/{agents,commands,opencode.json,README.md}
 ├── codex/      .codex/{config.toml,AGENTS.md}
@@ -262,7 +263,7 @@ make sync-claude-settings # lleva hooks, permissions.deny y sandbox de la planti
 make vendor-check # comprueba metadatos upstream de componentes vendorizados
 make health         # comprueba binarios
 make opencode-doctor # diagnóstico estático de OpenCode
-make macos-rectangle # fija las prefs de Rectangle (solo macOS)
+make macos-omniwm   # pasa los atajos de OmniWM a la gramática del Voyager (solo macOS)
 make wsl-terminal   # instala el esquema dotmesh en Windows Terminal (solo WSL)
 make clean          # vacía ~/dotfiles-backup
 ```

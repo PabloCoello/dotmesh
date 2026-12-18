@@ -41,7 +41,8 @@ This repo is a **Stow farm**. Each top-level directory is a Stow "package" whose
 | `shell/` | `~/.zshrc`, `~/.config/shell/` | Zsh + Oh-My-Zsh entrypoint and modular `env/path/functions/aliases/ai.zsh` |
 | `git/` | `~/.gitconfig`, `~/.gitignore_global`, `~/.gitmessage` | Git config + delta pager |
 | `starship/` | `~/.config/starship.toml` | Prompt |
-| `ghostty/` | `~/.config/ghostty/config`, `~/.config/ghostty/themes/dotmesh` | Ghostty terminal config + **dotmesh** theme (Ink + syntax; see `docs/DESIGN.md`). Terminal on Ubuntu; on macOS the terminal is Rex, which this repo does not configure |
+| `ghostty/` | `~/.config/ghostty/config`, `~/.config/ghostty/themes/dotmesh` | Ghostty terminal config + **dotmesh** theme (Ink + syntax; see `docs/DESIGN.md`). Terminal on Ubuntu; on macOS the terminal is Rex. Its pane and tab keybinds mirror Rex's `ctrl+alt` chords |
+| `rex/` | `~/.config/rex/init.lua` | Rex multiplexer key bindings: the `ctrl+b` prefix and the `ctrl+alt` chords of the Voyager's Meta layer (repo keymesh). `docs/TECLADO.md` maps the keyboard to Rex, Ghostty, OmniWM (`make macos-omniwm`, which rewrites only the hotkey bindings in `~/.config/omniwm/settings.luau`) and niri |
 | `vscode/` | `~/Library/Application Support/Code/User/` (macOS, via Stow) · `~/.config/Code/User/` (Linux, via `make vscode-install`) | VS Code settings, keybindings (`keybindings.json` cmd+ on macOS · `keybindings.linux.json` ctrl+ on Linux), extensions list, custom themes (active: **dotmesh**), and the **mesh-review** extension (`review-extension/`, installed via `make review-install`, not stowed): line-anchored review comments on any document, stored in `.ai/review/` sidecars that the `doc-review` skill consumes |
 | `opencode/` | `~/.config/opencode/` | OpenCode `agents/`, `commands/`, `opencode.json` |
 | `codex/` | `~/.codex/` | `config.toml`, `AGENTS.md` (Codex global instructions) |
