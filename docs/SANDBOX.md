@@ -53,7 +53,7 @@ freno real que queda, así que no lo esquives por comodidad.
   exclusión no entra en un bucle ni en un `$( )`: un `gh` llamado así corre
   dentro y vuelve anónimo, que parece un 401 y no un problema de la caja.
 - **La escotilla se queda abierta a propósito**, con una semana de uso medida
-  detrás (el recuento y las causas están en el `AGENTS.md` del repo). Cerrarla
+  detrás (el recuento y las causas están en la segunda parte de este fichero). Cerrarla
   obligaría a excluir más comandos, y una exclusión es peor aunque ya no
   arrastre la cadena: vale para siempre y para todo uso de ese comando, sin
   dejar rastro, mientras que la escotilla va comando a comando y queda en la
@@ -99,8 +99,8 @@ freno real que queda, así que no lo esquives por comodidad.
   `<sandbox_violations>` con `host:puerto`. Si no lo hay, es otro problema y no
   se arregla dando de alta un dominio.
 - **La plantilla llega por `make sync-claude-settings`, no por `make stow`.** Este
-  fichero sí se stowa, así que puede describir una postura que la máquina todavía
-  no tiene. Si la lista de arriba importa para lo que vas a hacer, compruébalo con
+  fichero puede describir una postura que la máquina todavía no tiene. Si la
+  lista de arriba importa para lo que vas a hacer, compruébalo con
   `jq '.sandbox.network' ~/.claude/settings.json`.
 - **Un `.mcp.json` o un `settings.json` vacío lo ha dejado el sandbox.** Mientras
   corre cada comando, la caja pone un fichero de 0 bytes y solo lectura en cada

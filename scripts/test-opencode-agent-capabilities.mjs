@@ -142,10 +142,10 @@ for (const [agent, checks] of Object.entries(expected)) {
   }
   for (const server of mcpServers) {
     const action = resolve(permission, `${server}_search`, `${server}_search`)
-    const shouldDeny = !agent === "maker"
+    const shouldDeny = agent !== "maker"
     if (shouldDeny && action !== "deny") failures.push(`${agent}: expected MCP ${server}_* => deny, got ${action}`)
   }
-  if (!agent === "maker") {
+  if (agent !== "maker") {
     const futureMcpAction = resolve(permission, "futuremcp_search", "futuremcp_search")
     if (futureMcpAction !== "deny") failures.push(`${agent}: expected unknown MCP tool => deny, got ${futureMcpAction}`)
   }

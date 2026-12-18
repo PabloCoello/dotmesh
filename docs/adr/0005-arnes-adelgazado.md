@@ -1,6 +1,6 @@
 # 0005. El arnés se adelgaza: sin flujo obligatorio
 
-- **Estado:** aceptada el 19-12-2026. Sustituye a la
+- **Estado:** aceptada el 18-12-2026. Sustituye a la
   [0002](0002-flujo-de-fases-obligatorio.md).
 - **Medición:** A/B/C del arnés, `.ai/tasks/2026-12-19-ab-arnes/results.md` (no
   versionado, como todo `.ai/`). Las cifras que importan están copiadas abajo.
@@ -12,8 +12,8 @@ que compararlo. Ese brazo ya existe. Rama `feat/ab-arnes`, modelo `sonnet`, n=5
 por brazo, runs intercalados, una tarea (CLI de notas en bash en cinco fases
 dependientes) y 49 pruebas ocultas copiadas después del run:
 
-- **A «actual»**: el arnés completo (AGENTS.md, estilo `maker`, 12 agentes,
-  hooks, 45 skills).
+- **A «actual»**: el arnés completo (AGENTS.md, estilo `maker`, subagentes,
+  hooks y todas las skills).
 - **B «slim»**: un CLAUDE.md de 1,1 KB, los agentes `review` y `security`, dos
   hooks (`block-dangerous-git`, `explain-sandbox-failure`) y seis skills
   (`scripts/fixtures/ab-slim/`).
@@ -37,7 +37,7 @@ nunca `build`, y eso explica casi todo su sobrecoste.
 
 Se retira el flujo obligatorio, y con él lo que solo existía para imponerlo:
 
-- Las instrucciones globales de Claude pasan de unos 14,7 KB a unos 3,5 KB, con
+- Las instrucciones globales de Claude pasan de unos 14,7 KB a unos 3,7 KB, con
   solo reglas que cambian el comportamiento (Git, secretos, sandbox, errores,
   idioma, Terminal Browser). La narrativa del sandbox y sus mediciones van a
   `docs/SANDBOX.md`.

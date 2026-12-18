@@ -7,7 +7,7 @@
 # (nunca push). Al salir, si está limpio se borra; si tiene trabajo, lo
 # conserva.
 #
-# Con `claude --style <persona>` (p. ej. maker, scribe) la instancia arranca
+# Con `claude --style <persona>` (p. ej. scribe) la instancia arranca
 # con ese output style vía `--settings '{"outputStyle":…}'`, sin persistir
 # nada: el settings.json compartido no se toca y las demás instancias no se
 # ven afectadas. Combinable con --isolate.

@@ -7,8 +7,8 @@
 #      make test-ab-arnes AB_PROBE=1 comprueba el aislamiento (ver más abajo).
 #
 # Tres brazos, mismo modelo, misma tarea, mismo prompt:
-#   A  actual   la config del repo: AGENTS.md global, persona maker, los siete
-#               subagentes, todos los hooks de settings.json y todas las skills.
+#   A  actual   la config del repo tal como esté en el checkout (desde la ADR 0005,
+#               el arnés adelgazado; la medición de la ADR usó el anterior).
 #   B  slim     scripts/fixtures/ab-slim/CLAUDE.md (<3 KB), sin persona, solo
 #               los subagentes review y security, solo los hooks
 #               block-dangerous-git y explain-sandbox-failure, y solo estas seis

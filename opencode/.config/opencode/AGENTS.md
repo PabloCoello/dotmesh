@@ -71,7 +71,8 @@ sobre este archivo.
 
 ## Esperar intervención humana
 
-- Si el siguiente paso seguro depende de una persona, carga `wait-for-user`.
+- Si el siguiente paso seguro depende de una persona, para y pregunta (la skill
+  `wait-for-user` lo detalla si está disponible).
 - En OpenCode, solo los agentes `primary` usan la herramienta nativa `question`:
   pregunta cerrada, opción recomendada primero, sin pedir secretos. Tras llamar a
   `question`, no uses más herramientas hasta recibir respuesta.

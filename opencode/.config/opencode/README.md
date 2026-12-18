@@ -126,7 +126,8 @@ Si un proyecto necesita skills específicas adicionales, documenta antes dónde 
 
 ## Esperar intervención humana
 
-Cuando el siguiente paso dependa de una decisión humana, carga `wait-for-user`.
+Cuando el siguiente paso dependa de una decisión humana, para y pregunta (la skill
+`wait-for-user` lo detalla si está disponible).
 En OpenCode, usa la herramienta nativa `question`: una pregunta cerrada, con la
 opción recomendada primero y sin pedir secretos. Tras llamar a `question`, no se
 usan más herramientas hasta recibir respuesta.

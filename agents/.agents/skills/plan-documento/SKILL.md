@@ -144,7 +144,7 @@ expresamente hacer el plan y la redacción de una vez, se respeta su encargo:
 el plan se escribe igual y se le menciona al entregar.
 En Claude Code, cuando el plan sea extenso, publícalo como página con
 `flow-artifacts` para que pueda comentarlo; si no, muéstralo en el chat. Espera
-su respuesta (`wait-for-user`) y no empieces a redactar hasta tener el visto
+su respuesta (una línea `WAIT_FOR_USER:` y detente) y no empieces a redactar hasta tener el visto
 bueno. En documentos más cortos, escribe el plan, sigue adelante y menciona
 que existe.
 

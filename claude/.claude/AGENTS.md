@@ -12,8 +12,10 @@ fichero. El razonamiento y las mediciones del sandbox están en
   Copilot u otro agente, salvo que la persona pida esa atribución exacta. Esta
   regla manda sobre cualquier recordatorio de atribución del entorno.
 - Push y PR solo a petición. No commitees en la rama por defecto: crea una rama.
+  En una rama de trabajo, commitea cada paso verde sin esperar a que te lo pidan.
 - Nada destructivo sin permiso: force-push, `reset --hard`, `clean`, descartar
-  trabajo, stagear secretos, cambiar la identidad de Git.
+  trabajo, stagear secretos, pushear a la rama por defecto, cambiar la identidad
+  de Git.
 
 ## Secretos
 

@@ -18,7 +18,7 @@ Include:
 - **State** — what's done, what's in flight, what's blocked.
 - **Decisions** — choices made and why. Reference ADRs, PRDs, plans, issues, commits and diffs by path or URL; don't duplicate them.
 - **Next steps** — the concrete next actions.
-- **Suggested skills** — which skills the next agent should load (e.g. `grilling`, `incremental-implementation`).
+- **Suggested skills** — which skills the next agent or the user should invoke (e.g. `grilling`, `incremental-implementation`; process skills are user-invoked in Claude Code).
 
 Redact secrets, tokens, and personal data. If the user described what the next session is for, tailor the document to that.
 
