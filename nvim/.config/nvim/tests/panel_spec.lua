@@ -558,12 +558,12 @@ local function contiene(lines, texto)
 end
 
 do
-  -- Con sitio de sobra los cinco atajos caben en una línea.
+  -- Con sitio de sobra los cuatro atajos caben en una línea.
   local hints = panel._hint_lines(panel.ATAJOS, 90)
   assert_eq("con ancho de sobra, una sola línea", #hints, 1)
   assert_eq("la línea nombra todos los atajos",
     hints[1].texto,
-    "⏎ ancla · r responder · d borrar · a → IA · x resolver")
+    "⏎ ancla · r responder · d borrar · x resolver")
   assert_eq("hay una posición de tecla por atajo", #hints[1].teclas, #panel.ATAJOS)
 end
 
@@ -634,7 +634,6 @@ do
   assert_eq("la caja anuncia el salto al ancla",    contiene(lines, "⏎ ancla"),      true)
   assert_eq("la caja anuncia el atajo de responder", contiene(lines, "r responder"), true)
   assert_eq("la caja anuncia el atajo de borrar",    contiene(lines, "d borrar"),    true)
-  assert_eq("la caja anuncia el envío a la IA",      contiene(lines, "a → IA"),      true)
 end
 
 do
@@ -681,7 +680,7 @@ do
   -- un atajo rompe el test y obliga a decidir si el aviso debe cambiar.
   assert_eq("el aviso lista todos los atajos del panel, en orden",
     panel._texto_atajos(),
-    "⏎ ancla · r responder · d borrar · a → IA · x resolver · Y id · q cerrar")
+    "⏎ ancla · r responder · d borrar · x resolver · Y id · q cerrar")
 end
 
 do
@@ -699,7 +698,7 @@ end
 do
   -- Ninguna tecla de edición puede pisar una acción del panel: el aviso tomaría
   -- el sitio de la acción y el atajo anunciado en el pie dejaría de funcionar.
-  local acciones = { ["r"] = true, ["d"] = true, ["a"] = true, ["x"] = true,
+  local acciones = { ["r"] = true, ["d"] = true, ["x"] = true,
                      ["Y"] = true, ["q"] = true, ["<CR>"] = true, ["<Esc>"] = true }
   local pisadas = {}
   for _, tecla in ipairs(panel._TECLAS_EDICION) do

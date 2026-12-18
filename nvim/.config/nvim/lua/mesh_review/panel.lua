@@ -15,7 +15,7 @@
 ---   │  claude-opus-5                           │
 ---   │  Respuesta del agente.                   │
 ---   │                                          │
----   │ ⏎ ancla · r responder · d borrar · a → IA │
+---   │ ⏎ ancla · r responder · d borrar │
 ---   └──────────────────────────────────────────┘
 ---
 --- El pie de cada caja lleva los atajos que operan sobre ESE hilo. Va dentro del
@@ -399,7 +399,6 @@ M.ATAJOS = {
   { key = "⏎", label = "ancla"     },
   { key = "r", label = "responder" },
   { key = "d", label = "borrar"    },
-  { key = "a", label = "→ IA"      },
   { key = "x", label = "resolver"  },
 }
 
@@ -418,7 +417,7 @@ M.ATAJOS_EXTRA = {
 --- No están las que ya son acciones del panel (a, d, r, x): con nowait, las de
 --- dos pulsaciones —cc, dd— no llegan a dispararse.
 M._TECLAS_EDICION = {
-  "i", "I", "A", "o", "O", "c", "C", "s", "S", "p", "P",
+  "i", "I", "a", "A", "o", "O", "c", "C", "s", "S", "p", "P",
   "X", "D", "R", "J", "~", "gJ", "u", "<C-r>", "<BS>", "<Del>",
 }
 
@@ -809,33 +808,6 @@ local function _register_keymaps(panel_bufnr, source_bufnr, doc)
       refrescar()
     end)
   end, vim.tbl_extend("force", opts, { desc = "Retractar el mensaje bajo el cursor" }))
-
-  -- a → mandar este hilo a la IA (sesión scribe de herdr).
-  --
-  -- El mismo puente que <líder>rs, pero con el hilo concreto en el prompt en vez
-  -- del documento entero: desde el panel se está mirando un hilo, no la lista.
-  -- Tipo y línea salen del hilo renderizado, con el mismo rótulo que la tarjeta
-  -- de la extensión VS Code («L12» 1-based, o «(desanclado)» sin ancla).
-  vim.keymap.set("n", "a", function()
-    local tid = hilo_o_aviso()
-    if not tid then return end
-    if vim.env.HERDR_ENV ~= "1" then
-      vim.notify("[mesh-review] HERDR_ENV no está activo", vim.log.levels.WARN)
-      return
-    end
-    local type_label, line_label = "comentario", "(desanclado)"
-    for _, t in ipairs(_state.threads or {}) do
-      if t.thread_id == tid then
-        type_label = t.commentType or type_label
-        if t.anchor and t.anchor.line_hint ~= nil then
-          line_label = "L" .. (t.anchor.line_hint + 1)
-        end
-        break
-      end
-    end
-    local scribe = require("mesh_review.scribe")
-    scribe.ensure_and_prompt_thread(doc, tid, type_label, line_label)
-  end, vim.tbl_extend("force", opts, { desc = "Mandar el hilo a la IA" }))
 
   -- Y → copiar el thread_id del hilo bajo el cursor.
   --

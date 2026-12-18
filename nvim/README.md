@@ -94,7 +94,6 @@ que `5j` siguen siendo cinco líneas reales.
 | Atajo | Acción |
 |---|---|
 | `<Espacio>rp` | Abrir panel de revisión del fichero actual |
-| `<Espacio>rs` | Levantar la sesión scribe (si no existe) y enviarle los hilos pendientes del documento actual |
 
 **Modo visual** (sobre una selección de texto):
 
@@ -119,7 +118,6 @@ distintas. Neovim distingue los modos con precisión; no hay conflicto real.
 | `<CR>` | Saltar al fragmento anclado, en la ventana del documento |
 | `r` | Responder al hilo bajo el cursor |
 | `d` | Retractar el mensaje bajo el cursor (pide la razón; `<Esc>` cancela) |
-| `a` | Mandar el hilo a la IA (sesión scribe; requiere `HERDR_ENV=1`) |
 | `x` | Resolver el hilo bajo el cursor |
 | `Y` | Copiar el `thread_id` del hilo bajo el cursor |
 | `q` / `<Esc>` | Cerrar el panel |
@@ -184,7 +182,7 @@ tipo, con la cabecera embebida en el borde superior:
 │  claude-opus-5                                           │
 │  Confirmado en el transcript.                            │
 │                                                          │
-│ ⏎ ancla · r responder · d borrar · a → IA · x resolver   │
+│ ⏎ ancla · r responder · d borrar · x resolver            │
 └──────────────────────────────────────────────────────────┘
 ```
 
@@ -221,51 +219,10 @@ defecto avisando al arrancar.
 | `:MeshPanel` | Igual que `<Espacio>rp` |
 | `:MeshRetract <thread_id> <msg_id> [reason]` | Retractar un mensaje |
 | `:MeshAssign <thread_id> [agente]` | Sin agente: abre selector interactivo. Con agente: asigna directo sin diálogo. |
-| `:MeshFocusThread <thread_id> [tipo] [linea]` | Enviar un hilo concreto a scribe |
 
 El plugin resuelve el CLI de mesh-review en este orden: opción `cli` de `setup()`,
 variable de entorno `MESH_REVIEW_CLI`, ruta `~/.claude/skills/doc-review/bin/mesh-review.mjs`.
 Si no se encuentra el CLI, los keymaps no se registran y aparece una advertencia.
-
-#### Puente con scribe (`<Espacio>rs` en modo normal)
-
-`<Espacio>rs` envía los hilos pendientes del documento actual a la persona
-`scribe` de Claude Code, que los procesa de forma autónoma en un pane lateral
-de herdr. El flujo es:
-
-1. Comprueba que `HERDR_ENV=1` (el atajo no hace nada fuera de herdr).
-2. Consulta `herdr agent get scribe`:
-   - Si la sesión existe, envía el prompt directamente.
-   - Si no existe (`agent_not_found`), abre un pane a la derecha del actual
-     (sin robar el foco), arranca `claude --settings '{"outputStyle":"scribe"}'`
-     en él como agente llamado `scribe`, espera a que esté listo (hasta 60 s)
-     y envía el prompt.
-3. El texto del prompt es el mismo que el botón «enviar pendientes» de la
-   extensión de VS Code:
-   ```
-   Procesa los hilos pendientes del documento '<ruta>'. Ejecuta: mesh-review project --pending '<ruta>'
-   ```
-   La ruta viaja entrecomillada (POSIX) y colapsada a una sola línea.
-
-Requisitos: `HERDR_ENV=1` (dentro de un pane herdr), `herdr` y `claude` en el
-`PATH`. La sesión se registra en herdr con el nombre `scribe`; si quieres
-reutilizarla desde otro pane, ya estará disponible como target de
-`herdr agent prompt scribe …`.
-
-**Primera vez en una carpeta nueva:** Claude Code pide confirmación de confianza
-antes de trabajar en un directorio que no ha visto antes. Si eso ocurre, el pane
-scribe muestra el diálogo con las opciones «No, exit» / «Yes, I trust this folder»
-y el plugin detecta ese estado leyendo la pantalla. En ese caso:
-
-- El plugin enfoca el pane automáticamente para que veas el diálogo.
-- Aparece una notificación WARN en Neovim explicando que hay que aceptar.
-- El prompt **no se envía**: el plugin espera a que lo hagas tú.
-
-Acepta la confianza en el pane scribe («Yes, I trust this folder» + Enter) y vuelve
-a pulsar `<líder>rs`. El prompt se enviará en ese segundo intento, con la sesión
-ya en marcha.
-
-Todo el flujo es asíncrono: el editor no se congela mientras Claude arranca.
 
 #### Asignación de hilos (`:MeshAssign`)
 
@@ -279,24 +236,6 @@ no se muestra y el evento se escribe sin interacción.
 
 La función `M.assign_thread(thread_id, doc)` está disponible para llamarla desde
 otros plugins o desde el panel.
-
-#### Puente por hilo a scribe (`:MeshFocusThread`)
-
-`:MeshFocusThread <thread_id> [tipo] [linea]` envía a la sesión scribe un prompt
-que la dirige a centrarse únicamente en ese hilo. Equivale al botón de foco de hilo
-de la extensión de VS Code.
-
-El prompt que llega a scribe incluye el identificador del hilo, el tipo de
-comentario y la etiqueta de línea, y pide a scribe que ejecute
-`mesh-review project '<ruta>'` para el contexto completo. No usa `--pending` ni
-`--thread`: la instrucción explícita al agente lo enfoca en el hilo pedido, pero
-scribe tiene el contexto de los demás para decidir si hay dependencias.
-
-Solo actúa si `HERDR_ENV=1`. Si la sesión scribe no existe, la crea siguiendo el
-mismo flujo que `<Espacio>rs`.
-
-La función `M.focus_scribe_thread(thread_id, doc, type_label, line_label)` está
-disponible para llamarla desde otros plugins o desde el panel.
 
 ### Terminal
 

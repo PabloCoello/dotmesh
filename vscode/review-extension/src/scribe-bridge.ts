@@ -220,8 +220,8 @@ const _enqueue = createPromiseQueue();
  * Best-effort: `Terminal.processId` es el PID del proceso del terminal host
  * (generalmente la shell). Detects terminales que VS Code todavía no ha
  * marcado como cerrados. No detecta el caso «shell viva pero claude ya
- * salió» — ese caso requeriría leer la pantalla del terminal (como hace
- * scribe.lua vía herdr pane read), lo que no está disponible en VS Code.
+ * salió» — ese caso requeriría leer la pantalla del terminal, lo que no
+ * está disponible en VS Code.
  *
  * Semántica de retorno:
  *   - `true`      → PID existe.
@@ -244,7 +244,7 @@ async function _doSend(terminal: vscode.Terminal, text: string): Promise<void> {
   if (terminal.exitStatus !== undefined) return;
 
   // Alive-check (best-effort): abortar si el proceso ya no existe.
-  // Misma filosofía que scribe.lua:372-384 en Neovim: ante la duda, no enviar.
+  // Ante la duda, no enviar.
   const alive = await _getScribeAlive(terminal);
   if (alive === false) {
     vscode.window.showWarningMessage(

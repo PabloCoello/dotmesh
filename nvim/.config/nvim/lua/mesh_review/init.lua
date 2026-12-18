@@ -5,7 +5,6 @@
 ---
 --- Keymaps registrados:
 ---   <leader>rp (n)  → abrir panel del fichero actual
----   <leader>rs (n)  → enviar prompt a scribe (solo si HERDR_ENV=1)
 ---   <leader>ro (v)  → selector de tipo (leyenda en una línea + una tecla)
 ---   <leader>re (v)  → hilo tipo edita
 ---   <leader>rs (v)  → hilo tipo sugerencia  [modo distinto de <leader>rs normal]
@@ -32,7 +31,6 @@ local hl     = require("mesh_review.hl")
 local panel  = require("mesh_review.panel")
 local utf    = require("mesh_review.utf")
 local types  = require("mesh_review.types")
-local scribe = require("mesh_review.scribe")
 
 --- Evita registrar los keymaps y comandos más de una vez.
 local _setup_done = false
@@ -254,27 +252,6 @@ function M.open_thread_selector()
   _open_with_type(tipo, bufnr, doc, offset, end_offset)
 end
 
---- Asegura que existe una sesión scribe y le envía los hilos pendientes.
----
---- Solo actúa si HERDR_ENV=1; en caso contrario avisa. Delega en
---- mesh_review.scribe.ensure_and_prompt para el flujo completo asíncrono:
---- herdr agent get → (si no existe) split + start + wait → agent prompt.
-function M.prompt_scribe()
-  if vim.env.HERDR_ENV ~= "1" then
-    vim.notify("[mesh-review] HERDR_ENV no está activo", vim.log.levels.WARN)
-    return
-  end
-  -- Sin documento no hay nada que pedirle a scribe: un buffer sin nombre
-  -- generaría el prompt absurdo «los hilos pendientes del documento ''» y
-  -- levantaría una sesión para nada.
-  local doc = _current_doc()
-  if not doc or doc == "" then
-    vim.notify("[mesh-review] El buffer no tiene nombre de fichero", vim.log.levels.WARN)
-    return
-  end
-  scribe.ensure_and_prompt(doc)
-end
-
 --- Muestra un selector de agente y asigna el hilo actual a él.
 ---
 --- Equivalente al QuickPick «Asignar hilo a subagente» de la extensión VS Code:
@@ -317,40 +294,6 @@ function M.assign_thread(thread_id, doc)
         vim.log.levels.INFO)
     end
   end)
-end
-
---- Envía un hilo concreto a la sesión scribe (puente por hilo).
----
---- Equivalente a la acción «scribe-focus» de la extensión VS Code: le pide a
---- scribe que se centre única y exclusivamente en el hilo indicado. Solo actúa
---- si HERDR_ENV=1; en caso contrario avisa.
----
---- El prompt usa «mesh-review project <doc>» (sin --pending ni --thread) para
---- que scribe tenga el contexto completo del documento —la misma decisión que
---- buildFocusPrompt en scribe-bridge-utils.ts de la extensión VS Code—, pero
---- la instrucción explícita al agente lo dirige únicamente al hilo pedido.
----
---- @param thread_id  string      UUID del hilo.
---- @param doc        string|nil  Ruta al documento (si es nil usa el buffer activo).
---- @param type_label string|nil  Tipo de comentario; si es nil se usa «comentario».
---- @param line_label string|nil  Etiqueta de línea; si es nil se usa «(desanclado)».
-function M.focus_scribe_thread(thread_id, doc, type_label, line_label)
-  if vim.env.HERDR_ENV ~= "1" then
-    vim.notify("[mesh-review] HERDR_ENV no está activo", vim.log.levels.WARN)
-    return
-  end
-  doc = doc or _current_doc()
-  if not doc or doc == "" then
-    vim.notify("[mesh-review] El buffer no tiene nombre de fichero", vim.log.levels.WARN)
-    return
-  end
-  if not thread_id or thread_id == "" then
-    vim.notify("[mesh-review] focus_scribe_thread: thread_id requerido", vim.log.levels.WARN)
-    return
-  end
-  type_label = type_label or "comentario"
-  line_label = line_label or "(desanclado)"
-  scribe.ensure_and_prompt_thread(doc, thread_id, type_label, line_label)
 end
 
 --- Inicializa el plugin.
@@ -396,7 +339,6 @@ function M.setup(opts)
 
   -- Keymaps en modo normal (sin cambio respecto a versiones anteriores).
   vim.keymap.set("n", "<leader>rp", M.show_panel,           { desc = "Panel mesh-review" })
-  vim.keymap.set("n", "<leader>rs", M.prompt_scribe,        { desc = "Prompt a scribe" })
 
   -- Selector de tipo interactivo en modo visual (leyenda + una tecla).
   vim.keymap.set("v", "<leader>ro", M.open_thread_selector, { desc = "Selector de tipo (leyenda)" })
@@ -482,21 +424,6 @@ function M.setup(opts)
   end, {
     nargs = "+",
     desc  = "Asignar un hilo a un subagente (interactivo si no se pasa agente)",
-  })
-
-  vim.api.nvim_create_user_command("MeshFocusThread", function(cmd_opts)
-    local args = vim.split(cmd_opts.args, "%s+", { trimempty = true })
-    if #args < 1 then
-      vim.notify(":MeshFocusThread <thread_id> [type] [line_label]", vim.log.levels.ERROR)
-      return
-    end
-    local thread_id  = args[1]
-    local type_label = args[2]   -- opcional
-    local line_label = args[3]   -- opcional
-    M.focus_scribe_thread(thread_id, nil, type_label, line_label)
-  end, {
-    nargs = "+",
-    desc  = "Enviar un hilo concreto a la sesión scribe",
   })
 
   -- Grupos de highlight del plugin (fondo tintado por tipo, signo y etiqueta).

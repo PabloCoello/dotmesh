@@ -144,8 +144,8 @@ export function buildSendAllPrompt(docRelPath: string): string {
  * la shell ha salido, pero no distingue el caso «shell viva, claude ya
  * terminó». Si claude sale pero el terminal sigue abierto, `checkProcessAlive`
  * devuelve `true` y el texto se envía igualmente a la shell. Detectar si
- * claude sigue activo requeriría leer la pantalla del terminal (como hace
- * scribe.lua vía herdr pane read), lo que no está disponible en VS Code.
+ * claude sigue activo requeriría leer la pantalla del terminal, lo que no
+ * está disponible en VS Code.
  *
  * @param pid  PID del proceso a comprobar.
  */
