@@ -91,7 +91,6 @@ MAP=(
     "balanceSizes|$WS+B"
     "raiseAllFloatingWindows|$WS+R"
     "toggleWorkspaceLayout|$WS+L"
-    "toggleQuakeTerminal|$W+Grave"
     "undo|$W+Z"
     "redo|$WS+Z"
 
@@ -100,6 +99,18 @@ MAP=(
     "resetWindowSecondarySpan|$W+R"
     "openCommandPalette|$W+Space"
     "openMenuAnywhere|$W+M"
+
+    # Flotantes, scratchpad y terminal flotante. La tecla ` del Quake por
+    # defecto no existe en el Voyager; Esc sí, en la esquina de la capa base.
+    "toggleQuakeTerminal|$W+Escape"
+    "toggleFocusedWindowFloating|$W+V"
+    "toggleFloatingFocus|$WS+V"
+    "toggleScratchpad.1|$W+S"
+    "assignFocusedWindowToScratchpad.1|$WS+S"
+    "toggleScratchpad.2|$W+D"
+    "assignFocusedWindowToScratchpad.2|$WS+D"
+    "toggleScratchpad.3|$W+G"
+    "assignFocusedWindowToScratchpad.3|$WS+G"
 )
 
 # clave|valor dentro de `focus = { ... }`. Con las dos a true, WM+flecha en la

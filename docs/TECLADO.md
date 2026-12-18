@@ -70,6 +70,9 @@ no hace nada si ya está al día.
 | Ir al escritorio N / llevar la ventana | Ctrl+Opt+Cmd+N / Ctrl+Opt+Shift+Cmd+N |
 | Vista general | Ctrl+Opt+Cmd+O |
 | Paleta de comandos | Ctrl+Opt+Cmd+Espacio |
+| Terminal flotante (Quake, Ghostty) | Ctrl+Opt+Cmd+Esc |
+| Ventana flotante ↔ mosaico / saltar el foco entre ellas | Ctrl+Opt+Cmd+V / Ctrl+Opt+Shift+Cmd+V |
+| Mostrar el scratchpad 1, 2, 3 / guardar la ventana en él | Ctrl+Opt+Cmd+S, D, G / con Shift |
 
 El resto de atajos que OmniWM traía en Opción o en Ctrl+Opción+letra pasan a
 Ctrl+Opt+Cmd con la misma letra; la tabla completa está en el script. Quedan en
