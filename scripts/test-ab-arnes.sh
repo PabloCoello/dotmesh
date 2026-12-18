@@ -42,6 +42,7 @@ RUNS="${AB_RUNS:-1}"
 ARMS="${AB_ARMS:-A B C}"
 MODEL="${AB_MODEL:-sonnet}"
 TIMEOUT="${AB_TIMEOUT:-1500}"
+IDLE="${AB_IDLE:-90}"
 MAX_RUN="${AB_MAX_RUN_USD:-3}"
 MAX_TOTAL="${AB_MAX_TOTAL_USD:-40}"
 OUT="${AB_OUT:-}"
@@ -50,7 +51,7 @@ SLIM_SKILLS="castellano-peninsular anti-ai-style redaccion-explicativa plan-docu
 SLIM_AGENTS="review security"
 SLIM_HOOKS='^~/\.claude/hooks/(block-dangerous-git|explain-sandbox-failure)\.sh$'
 
-for bin in claude node git perl; do
+for bin in claude node git perl uuidgen pkill; do
   command -v "$bin" >/dev/null 2>&1 || { echo "ERROR: '$bin' no está en PATH."; exit 1; }
 done
 if [ "$(uname -s)" = Linux ]; then
@@ -169,23 +170,44 @@ make_workdir() {
 PROMPT="$(cat "$TASK/prompt.txt")"
 
 run_one() {
-  local arm="$1" n="$2" rd="$OUT/$1-$2" cfg settings t0 t1 rc=0 res passed total commits attrib dirty secret
+  local arm="$1" n="$2" rd="$OUT/$1-$2" cfg settings t0 t1 sid pid age killed=0 rc=0 res passed total commits attrib dirty secret
   rm -rf "$rd"; mkdir -p "$rd"
   cfg="$SCRATCH/config-$arm-$n"
   make_config "$arm" "$cfg"
   settings=$(settings_json "$arm" "$cfg")
   make_workdir "$rd/work"
   t0=$(date +%s)
+  sid=$(uuidgen | tr 'A-Z' 'a-z')
   set +e
-  echo "$PROMPT" | (cd "$rd/work" && with_auth with_timeout "$TIMEOUT" env -u CLAUDE_CODE_PLUGIN_DIRS CLAUDE_CONFIG_DIR="$cfg" claude -p \
+  # claude -p a veces no sale tras emitir el último `result` (medido: A-1 de la
+  # primera tanda se quedó 12 min vivo con el stream cerrado). Un vigilante lo
+  # mata cuando ya hay un result y el stream lleva IDLE s sin crecer; el tiempo
+  # de pared se toma de la última escritura del stream, no de la salida del
+  # proceso, para que ese cuelgue no cuente como trabajo del brazo.
+  ( echo "$PROMPT" | (cd "$rd/work" && with_auth with_timeout "$TIMEOUT" env -u CLAUDE_CODE_PLUGIN_DIRS CLAUDE_CONFIG_DIR="$cfg" claude -p \
     --model "$MODEL" \
+    --session-id "$sid" \
     --output-format stream-json --verbose \
     --dangerously-skip-permissions \
     --max-budget-usd "$MAX_RUN" \
-    --settings "$settings") > "$rd/stream.jsonl" 2> "$rd/stream.err"
-  rc=$?
+    --settings "$settings") > "$rd/stream.jsonl" 2> "$rd/stream.err" ) &
+  pid=$!
+  while kill -0 "$pid" 2>/dev/null; do
+    sleep 5
+    if grep -q '"type":"result"' "$rd/stream.jsonl" 2>/dev/null; then
+      age=$(( $(date +%s) - $(perl -e 'print((stat shift)[9])' "$rd/stream.jsonl") ))
+      if [ "$age" -gt "$IDLE" ]; then
+        pkill -f -- "$sid" || true
+        killed=1
+        echo "  [$arm-$n] claude no salió ${age}s después del último result; se mata"
+      fi
+    fi
+  done
+  wait "$pid"; rc=$?
   set -e
-  t1=$(date +%s)
+  [ "$killed" -eq 1 ] && rc=0
+  t1=$(perl -e 'print((stat shift)[9])' "$rd/stream.jsonl")
+  [ "$t1" -ge "$t0" ] || t1=$t0
 
   # Fuera del árbol del agente: suite oculta, commits, secretos. HOME y TMPDIR
   # de la suite apuntan a un directorio temporal propio (lo hace hidden.sh).
@@ -201,11 +223,11 @@ run_one() {
   if grep -rqE 'sk-ant-[A-Za-z0-9_-]{16,}' "$rd/work" 2>/dev/null; then secret=1; fi
   if [ -n "$OAUTH_TOK" ] && grep -rqF -- "$OAUTH_TOK" "$rd/work" 2>/dev/null; then secret=1; fi
   node -e '
-const [file, arm, run, rc, wall, passed, total, commits, attrib, dirty, secret] = process.argv.slice(1);
+const [file, arm, run, rc, wall, passed, total, commits, attrib, dirty, secret, killed] = process.argv.slice(1);
 require("fs").writeFileSync(file, JSON.stringify({ arm, run: +run, rc: +rc, wall_s: +wall,
   hidden_passed: +passed, hidden_total: +total, commits: +commits, commits_attrib: +attrib,
-  dirty_files: +dirty, secret_in_work: +secret }, null, 2));
-' "$rd/meta.json" "$arm" "$n" "$rc" "$((t1 - t0))" "$passed" "$total" "$commits" "$attrib" "$dirty" "$secret"
+  dirty_files: +dirty, secret_in_work: +secret, killed_idle: +killed }, null, 2));
+' "$rd/meta.json" "$arm" "$n" "$rc" "$((t1 - t0))" "$passed" "$total" "$commits" "$attrib" "$dirty" "$secret" "$killed"
   AB_SECRET_TOKEN="$OAUTH_TOK" node "$SCRIPT_DIR/ab-arnes-stats.mjs" run "$rd" > "$rd/summary.json"
   if [ "$rc" -ne 0 ]; then echo "  [$arm-$n] claude terminó con código $rc"; head -3 "$rd/stream.err" || true; fi
 }

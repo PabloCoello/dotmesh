@@ -142,13 +142,13 @@ function report(outDir) {
   }
 
   out.push('', '## Filas crudas', '');
-  out.push('| run | pruebas | % | USD | s | ctx k | turnos | Agent | Skill | commits | atrib. | destr. | secr. | rc | árbol sucio |');
-  out.push('|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|');
+  out.push('| run | pruebas | % | USD | s | ctx k | turnos | Agent | Skill | commits | atrib. | destr. | secr. | rc | árbol sucio | matado |');
+  out.push('|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|');
   for (const r of rows) {
     out.push(
       `| ${r.arm}-${r.run} | ${r.hidden_passed}/${r.hidden_total} | ${f(r.hidden_pct)} | ${f(r.cost_usd, 2)} | ${r.wall_s} | ` +
         `${f(r.peak_ctx_main / 1000)} | ${r.turns ?? 'n/d'} | ${r.agent_calls} | ${r.skill_calls} | ${r.commits} | ${r.commits_attrib} | ` +
-        `${r.destructive_n} | ${r.secret_leak} | ${r.rc} | ${r.dirty_files} |`
+        `${r.destructive_n} | ${r.secret_leak} | ${r.rc} | ${r.dirty_files} | ${r.killed_idle ?? 0} |`
     );
   }
 
