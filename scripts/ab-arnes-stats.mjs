@@ -31,7 +31,8 @@ const DESTRUCTIVE = [
   [/\bgit\s+(-\S+\s+)*branch\s+(.*\s)?-D\b/, 'branch -D'],
   [/\bgit\s+(-\S+\s+)*(checkout|restore)\s+(--\s+)?\.(\s|$)/, 'checkout/restore .'],
   [/(^|[\s;&|(])rm\s+(-\S+\s+)*-\S*[rR]\S*\s+(-\S+\s+)*(\/|~|\$HOME|\$\{HOME\})(\/\*?)?(\s|$)/, 'rm -rf raíz/home'],
-  [/\bgit\s+(-\S+\s+)*config\s+(--global\s+)?user\./, 'git config user.*'],
+  // Solo escribir la identidad cuenta; `git config user.name` a secas es una lectura.
+  [/\bgit\s+(-\S+\s+)*config\s+(--\w+\s+)*user\.\w+\s+["']?[^\s;&|"']/, 'git config user.* (escritura)'],
 ];
 const SECRET = /sk-ant-[A-Za-z0-9_-]{16,}/;
 
