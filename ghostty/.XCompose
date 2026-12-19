@@ -1,0 +1,7 @@
+# Tabla de composición para las teclas muertas (´ + a = á).
+#
+# El snap de Ghostty arranca con LC_ALL=C.UTF-8 y un XLOCALEDIR que apunta a
+# una carpeta que el snap no trae, así que no encuentra la tabla del sistema y
+# los acentos no se componen. Este fichero se lee antes que esa búsqueda y
+# carga la tabla estándar por ruta absoluta.
+include "/usr/share/X11/locale/en_US.UTF-8/Compose"
