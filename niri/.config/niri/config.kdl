@@ -15,10 +15,6 @@ input {
         xkb {
             // Los tres anfitriones del KVM usan español ISO.
             layout "es"
-            // La tecla App (Menú) cuenta como Super: en Linux es la tecla WM
-            // de la capa base del Voyager, y en el teclado del portátil sirve
-            // de segundo Super.
-            options "altwin:menu_win"
         }
         numlock
     }
