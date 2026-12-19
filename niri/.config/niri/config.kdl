@@ -131,6 +131,13 @@ screenshot-path "~/Imágenes/Capturas/%Y-%m-%d %H-%M-%S.png"
 
 prefer-no-csd
 
+// Teclas muertas en GTK: sin esto, el snap de Ghostty elige un método de
+// entrada que pierde el acento (´ + a escribe «a»). El método simple compone
+// con la tabla del sistema. Quitar si algún día se usa ibus o fcitx.
+environment {
+    GTK_IM_MODULE "gtk-im-context-simple"
+}
+
 // Barra, notificaciones y agente de polkit. Ver docs/INSTALL.md, «niri en
 // Ubuntu 24.04». xwayland-satellite no va aquí: niri lo arranca solo cuando
 // una aplicación X11 lo necesita, si está en el PATH.
