@@ -32,8 +32,8 @@ input {
 //
 // Mesa de trabajo, de izquierda a derecha: Samsung Odyssey 4K y portátil. El
 // Samsung ocupa 3072x1728 lógicos con escala 1.25; el portátil va con los
-// bordes inferiores alineados (y = 1728 - 1080). La pantalla «LCD» de DP-3
-// queda a la derecha del todo.
+// bordes inferiores alineados (y = 1728 - 1080). La «LCD» de DP-3 no es una
+// pantalla de la mesa, así que queda apagada.
 output "Samsung Electric Company Odyssey G80HS HNAL500017" {
     scale 1.25
     position x=0 y=0
@@ -44,7 +44,7 @@ output "eDP-1" {
 }
 
 output "PNP(LTM) LCD 0x01010101" {
-    position x=4992 y=648
+    off
 }
 
 layout {
