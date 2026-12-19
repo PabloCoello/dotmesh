@@ -26,12 +26,25 @@ input {
 }
 
 // Las pantallas se nombran con `niri msg outputs` dentro de una sesión de
-// niri. Sin bloque `output`, niri las coloca de izquierda a derecha y elige el
-// modo de mayor resolución. Ejemplo para el LG DualUp (2560x2880):
-/-output "DP-1" {
-    mode "2560x2880"
+// niri. Las externas van por marca, modelo y serie, no por conector, para que
+// sigan en su sitio aunque cambien de puerto o de dock. Sin bloque `output`,
+// niri las coloca de izquierda a derecha según las detecta.
+//
+// Mesa de trabajo, de izquierda a derecha: Samsung Odyssey 4K y portátil. El
+// Samsung ocupa 3072x1728 lógicos con escala 1.25; el portátil va con los
+// bordes inferiores alineados (y = 1728 - 1080). La pantalla «LCD» de DP-3
+// queda a la derecha del todo.
+output "Samsung Electric Company Odyssey G80HS HNAL500017" {
     scale 1.25
     position x=0 y=0
+}
+
+output "eDP-1" {
+    position x=3072 y=648
+}
+
+output "PNP(LTM) LCD 0x01010101" {
+    position x=4992 y=648
 }
 
 layout {
