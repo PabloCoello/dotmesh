@@ -3,13 +3,14 @@ description: Snapshot estructurado del estado de trabajo.
 agent: maker
 ---
 
-Escribe o actualiza un checkpoint bajo el directorio de tarea activo:
+Escribe o actualiza un checkpoint bajo el directorio de tarea activo, en la bitácora:
 
 ```
-.ai/tasks/YYYY-MM-DD-<slug>/checkpoint.md
+$BITACORA_DIR/proyectos/<repo>/tareas/AAAA-MM-DD-<slug>/checkpoint.md
 ```
 
-Si no hay tarea activa, usa `.ai/tasks/session-<fecha>/checkpoint.md`.
+`$BITACORA_DIR` vale por defecto `~/Documents/GitHub/bitacora`. Si no hay tarea
+activa, usa `.../tareas/AAAA-MM-DD-sesion/checkpoint.md`.
 **No crees nunca `CHECKPOINT.md` en la raíz del proyecto** — va contra la política
 de artefactos del repo.
 

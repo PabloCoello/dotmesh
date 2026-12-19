@@ -2,7 +2,7 @@
 
 ## AI workspace artifacts policy
 
-Do not create `SPEC.md`, `PLAN.md`, `TODO.md`, `NOTES.md`, `CHECKPOINT.md` or similar at the repository root unless explicitly requested. Default to working in conversation; persist artifacts only when the user asks, the task is long, or context loss is a real risk. Planning goes in `.ai/tasks/YYYY-MM-DD-slug/{spec.md,plan.md}`, scratch in `.ai/tmp/`. Projects ignore `.ai/tmp/` by default; each decides whether to version `.ai/tasks/`. When finishing a planned implementation, state what was verified, what remains pending and which artifacts remain in `.ai/tasks/`; never delete them automatically.
+Do not create `SPEC.md`, `PLAN.md`, `TODO.md`, `NOTES.md`, `CHECKPOINT.md` or similar at the repository root unless explicitly requested. Default to working in conversation; persist artifacts only when the user asks, the task is long, or context loss is a real risk. Planning, handoffs and checkpoints go in the bitácora, `$BITACORA_DIR/proyectos/<repo>/tareas/YYYY-MM-DD-slug/` (default `~/Documents/GitHub/bitacora`, a private repo shared by every project); scratch in the repo's `.ai/tmp/`. When finishing a planned implementation, state what was verified, what remains pending and which artifacts remain in the bitácora; never delete them automatically.
 
 ## Communication
 
@@ -74,7 +74,7 @@ Helper passes — invoked when needed, not a stance you switch into:
 |---|---|
 | `review` | Review diffs or fragments. Lead with findings by severity, cite file and line, and avoid rewriting unless asked. Apply `code-review-and-quality`. |
 | `security` | Audit secrets, permissions, dependencies, external input, auth, storage and logs. Apply `security-and-hardening`; return `CLEAR` only when no issue is found.  |
-| `editor` | Review a prose draft for markdown format, clarity, structure, readability for its target reader (against `.ai/tasks/<slug>/plan-documento.md` when it exists, loading `redaccion-explicativa`) and voice. Flag by severity; do not rewrite. |
+| `editor` | Review a prose draft for markdown format, clarity, structure, readability for its target reader (against the task's `plan-documento.md` in the bitácora when it exists, loading `redaccion-explicativa`) and voice. Flag by severity; do not rewrite. |
 | `maths` | Verify formulas or symbolic reasoning with a suitable local tool. Persist nothing unless the user asks. |
 | `reviser` | Read a review thread (all events for a `thread_id`) and the surrounding document context around the anchor; propose a reply and/or a concrete edit as a `message.posted` event in `.ai/review/<doc-path>/`. Write scoped to `.ai/review/` only — never edit the document body. Coordinated by the principal in parallel fan-out. Load the `doc-review` skill. The `confidence` field (`alta|media|baja`) is optional in the `message.posted` event; include it for `verifica` and `supuesto` types. Use the inline extract provided by the principal as the primary source; re-read disk only if the context is insufficient. |
 
@@ -106,8 +106,8 @@ same names in natural language as follows:
   uncommitted diff. If either pass blocks, ask whether to fix the blocking
   review/security issues now or stop before committing, and stop. Do not commit.
 - `/checkpoint`: because root `CHECKPOINT.md` is forbidden by default, write a
-  checkpoint only when requested, preferably under the active `.ai/tasks/.../`
-  directory.
+  checkpoint only when requested, under the active task directory in the
+  bitácora (`$BITACORA_DIR/proyectos/<repo>/tareas/.../`).
 
 ### Boundaries
 

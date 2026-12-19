@@ -34,7 +34,9 @@
     },
     "filesystem": {
       "allowWrite": [
-        "~/.npm"
+        "~/.npm",
+        "~/Documents/GitHub/bitacora/proyectos",
+        "~/Documents/GitHub/bitacora/diario"
       ]
     }
   },

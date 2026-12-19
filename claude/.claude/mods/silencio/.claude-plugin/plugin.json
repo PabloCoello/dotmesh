@@ -1,0 +1,6 @@
+{
+  "name": "silencio",
+  "version": "0.1.0",
+  "description": "Quita de la salida de Bash el ruido conocido: telemetría bloqueada por el sandbox y avisos de actualización de npm",
+  "author": { "name": "PabloCoello" }
+}

@@ -53,7 +53,8 @@ when the situation asks for them or the user does.
 - Failed tool call: load `tool-error-recovery` before any retry.
 - Commit each green slice on a work branch; push, PR and the default branch only
   on request. `/super-git` runs the whole Git lifecycle.
-- Keep long plans on disk in `.ai/tasks/<slug>/plan.md`; cross session
+- Keep long plans in the bitácora,
+  `$BITACORA_DIR/proyectos/<repo>/tareas/<slug>/plan.md`; cross session
   boundaries with `handoff`.
 - When the next safe step depends on a person, use the native `question` tool:
   one closed question, recommended option first, no secrets, no other tool until

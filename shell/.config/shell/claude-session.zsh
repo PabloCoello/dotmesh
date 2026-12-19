@@ -393,10 +393,10 @@ function claude-session-cleanup() {
 # directory, so the path handed over is the checkout's, not the stowed one.
 function __claude_mod_dirs() {
     local mod real
-    for mod in "$HOME/.claude/mods/formulas"; do
-        real=$(readlink -f "$mod/hooks/register.js" 2>/dev/null) || continue
+    for mod in formulas contexto silencio diario; do
+        real=$(readlink -f "$HOME/.claude/mods/$mod/.claude-plugin/plugin.json" 2>/dev/null) || continue
         [ -f "$real" ] || continue
-        mod=${real%/hooks/register.js}
+        mod=${real%/.claude-plugin/plugin.json}
         case ":${CLAUDE_CODE_PLUGIN_DIRS:-}:" in *":$mod:"*) continue ;; esac
         export CLAUDE_CODE_PLUGIN_DIRS="${CLAUDE_CODE_PLUGIN_DIRS:+${CLAUDE_CODE_PLUGIN_DIRS}:}$mod"
     done

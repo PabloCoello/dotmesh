@@ -1,6 +1,6 @@
 # Plantilla del plan
 
-Copia esta estructura en `.ai/tasks/<slug>/plan-documento.md` y rellénala. Las
+Copia esta estructura en `$BITACORA_DIR/proyectos/<repo>/tareas/<slug>/plan-documento.md` y rellénala. Las
 partes entre corchetes se sustituyen; las líneas que empiezan por `>` son ayuda
 y se borran al rellenar. Al final hay una ficha de ejemplo ya rellena.
 

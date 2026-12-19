@@ -195,9 +195,8 @@ Los agentes siguen una política global para gestionar documentos de planificaci
 
 - No crear `SPEC.md`, `PLAN.md`, `TODO.md`, `NOTES.md`, `CHECKPOINT.md` en la raíz salvo petición explícita.
 - Por defecto, trabajar en conversación. Solo crear archivos persistentes si el usuario lo pide, si la tarea es larga o si hay riesgo de perder contexto.
-- Artefactos persistentes van en `.ai/tasks/YYYY-MM-DD-slug/{spec.md,plan.md}`.
-- Scratch temporal va en `.ai/tmp/`.
-- Git ignore: solo `.ai/tmp/` se ignora por defecto. Cada proyecto decide si versiona `.ai/tasks/`.
+- Artefactos persistentes (planes, handoffs, checkpoints) van a la bitácora, `$BITACORA_DIR/proyectos/<repo>/tareas/AAAA-MM-DD-slug/`. Por defecto `~/Documents/GitHub/bitacora`, un repositorio privado común a todos los proyectos que guarda además el registro de sesiones del mod `diario`.
+- Scratch temporal va en `.ai/tmp/` del repo, ignorado por el gitignore global.
 
 Esta convención está integrada en las instrucciones globales de los tres agentes: OpenCode y Codex la leen de su `AGENTS.md`, y Claude Code desde `~/.claude/AGENTS.md` (que stowea el paquete `claude/`, importado por `~/.claude/CLAUDE.md` mediante `@AGENTS.md`).
 

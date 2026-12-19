@@ -37,10 +37,10 @@ sobre este archivo.
   salvo petición explícita.
 - Por defecto, trabaja en conversación. Solo persiste artefactos si el usuario lo
   pide, si la tarea es larga o si hay riesgo real de perder contexto.
-- Planificación persistente en `.ai/tasks/YYYY-MM-DD-slug/{spec.md,plan.md}`.
-- Scratch temporal en `.ai/tmp/`.
-- Por defecto solo se ignora `.ai/tmp/`. Cada proyecto decide si versiona
-  `.ai/tasks/`.
+- Planificación persistente, handoffs y checkpoints en la bitácora:
+  `$BITACORA_DIR/proyectos/<repo>/tareas/AAAA-MM-DD-slug/` (por defecto
+  `~/Documents/GitHub/bitacora`, un repositorio privado común a todos los proyectos).
+- Scratch temporal en `.ai/tmp/` del repo, ignorado globalmente.
 
 ## Secretos
 

@@ -1,0 +1,7 @@
+{
+  "name": "contexto",
+  "version": "0.1.0",
+  "description": "Franja sobre el prompt con repo, rama, ticket de Jira, cambios sin commitear y worktree",
+  "author": { "name": "PabloCoello" },
+  "types": "./types/index.d.ts"
+}

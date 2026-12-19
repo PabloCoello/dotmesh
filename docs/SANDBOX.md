@@ -64,6 +64,11 @@ freno real que queda, así que no lo esquives por comodidad.
   entornos de proyecto e intérpretes que luego corren sin confinar. Lo que
   necesiten esos comandos sale por la escotilla. Y en Linux la caja monta rutas
   concretas y descarta en silencio cualquier entrada con comodín.
+- **La bitácora entra solo por sus carpetas de datos.** `proyectos/` (planes,
+  handoffs y checkpoints de cada repo) y `diario/` son texto que nadie ejecuta.
+  Su `scripts/` y su `.git/` quedan fuera: un comando confinado podría dejar ahí
+  código que luego corre sin caja. `registro/` tampoco hace falta, porque lo
+  escribe el mod `diario`, que ya corre fuera del sandbox.
 - **Desde dentro de la caja solo se sale a ocho dominios**
   (`sandbox.network.allowedDomains`): `api.anthropic.com`,
   `registry.npmjs.org`, `github.com`, `api.github.com`, `codeload.github.com`,
