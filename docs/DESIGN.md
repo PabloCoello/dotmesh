@@ -179,7 +179,7 @@ esta paleta. `make niri-config` los enlaza desde el paquete `niri/`.
 | Lanzador | `niri/.config/fuzzel/fuzzel.ini` | panel Ink-1, prompt y coincidencias en teal, selección Ink-3 |
 | Notificaciones | `niri/.config/mako/config` | tarjeta Ink-1 con filo grafito; las críticas, con filo rose y sin caducidad |
 | Bloqueo | `niri/.config/swaylock/config` | malla Ink de fondo; anillo grafito, teal al teclear, blue al verificar, rose si falla y gold con Bloq Mayús |
-| Fondo | `gnome/.local/share/backgrounds/dotmesh-mesh-ink.png` | la malla Ink, pintada por `swaybg` si está instalado |
+| Fondo | `niri/.local/share/backgrounds/dotmesh-contornos.png` | contornos ondulados `#1b1b1b` sobre `#0f0f0f`, visibles solo en los huecos entre ventanas; los pinta `swaybg` si está instalado |
 
 El radio de 12 px se repite en ventanas, barra, lanzador y notificaciones para
 que el escritorio tenga una sola forma. Los cambios de waybar se ven al

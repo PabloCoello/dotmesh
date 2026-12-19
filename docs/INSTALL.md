@@ -197,7 +197,7 @@ niri solo gestiona las ventanas. Lo demás lo pone cada programa:
 | Barra | `waybar` | escritorios, reloj, red y sonido |
 | Notificaciones | `mako-notifier` | muchas aplicaciones fallan sin un servicio de notificaciones |
 | Bloqueo de pantalla | `swaylock` | Super+Alt+L |
-| Fondo de pantalla | `swaybg` | la malla Ink; sin él queda el lienzo liso |
+| Fondo de pantalla | `swaybg` | el fondo de contornos; sin él queda el lienzo liso |
 | Agente de polkit | `mate-polkit` | pide la contraseña cuando una aplicación gráfica necesita permisos de administrador |
 | Portales | `xdg-desktop-portal-gnome`, `xdg-desktop-portal-gtk`, `gnome-keyring` | compartir pantalla, diálogos de abrir fichero y llavero de contraseñas |
 | Sonido y multimedia | `wireplumber`, `playerctl` | las teclas de volumen y reproducción de la capa Meta |
