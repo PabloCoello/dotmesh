@@ -46,7 +46,8 @@ echo "  ok  niri, waybar, mako, fuzzel y swaylock enlazados a dotmesh"
 
 if [ -e "$WALLPAPER_SRC" ] && [ ! -e "$WALLPAPER" ]; then
     mkdir -p "$(dirname "$WALLPAPER")"
-    ln -s "$WALLPAPER_SRC" "$WALLPAPER"
+    # Relativo, como los de stow: así make gnome-rice lo reconoce como suyo.
+    ln -sr "$WALLPAPER_SRC" "$WALLPAPER"
     echo "  ok  fondo de malla Ink enlazado en $WALLPAPER"
 fi
 

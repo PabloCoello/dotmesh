@@ -108,7 +108,7 @@ window-rule {
 }
 
 cursor {
-    xcursor-theme "Adwaita"
+    xcursor-theme "Yaru"  // el mismo que fija make gnome-rice
     xcursor-size 24
     hide-when-typing
     hide-after-inactive-ms 3000
