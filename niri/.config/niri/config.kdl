@@ -153,9 +153,11 @@ environment {
 // Barra, notificaciones y agente de polkit. Ver docs/INSTALL.md, «niri en
 // Ubuntu 24.04». xwayland-satellite no va aquí: niri lo arranca solo cuando
 // una aplicación X11 lo necesita, si está en el PATH.
-// Fondo: la malla Ink de docs/DESIGN.md. swaybg es opcional; sin él queda el
-// lienzo liso de layout.background-color.
-spawn-sh-at-startup "command -v swaybg >/dev/null && exec swaybg -m fill -i ~/.local/share/backgrounds/dotmesh-mesh-ink.png"
+// Fondo: contornos ondulados casi negros (#1b1b1b sobre #0f0f0f), pensados
+// para verse solo en los huecos entre ventanas. swaybg es opcional; sin él
+// queda el lienzo liso de layout.background-color. La malla Ink sigue siendo
+// el fondo del bloqueo (swaylock).
+spawn-sh-at-startup "command -v swaybg >/dev/null && exec swaybg -m fill -i ~/.local/share/backgrounds/dotmesh-contornos.png"
 // waybar no va aquí: el paquete de Ubuntu activa waybar.service en
 // graphical-session.target y arrancarlo también desde niri duplica la barra.
 spawn-at-startup "mako"
