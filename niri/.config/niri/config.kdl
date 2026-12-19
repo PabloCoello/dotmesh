@@ -85,6 +85,10 @@ layout {
         inactive-color "#00000050"
     }
 
+    // El trazo teal que aparece sobre el borde superior de Ghostty no sale de
+    // aquí ni de insert-hint: es la barra de progreso del propio Ghostty
+    // (secuencia OSC 9;4, que Claude Code emite mientras trabaja). Se quita,
+    // si se quiere, con `progress-style = false` en la configuración de Ghostty.
     tab-indicator {
         hide-when-single-tab
         place-within-column
@@ -118,6 +122,14 @@ layer-rule {
 window-rule {
     geometry-corner-radius 12
     clip-to-geometry true
+}
+
+// La ventana sin foco baja un punto de opacidad: el foco se lee de un vistazo
+// sin engrosar el anillo. Va en regla aparte para que el radio de arriba se
+// aplique a todas las ventanas y no solo a las que no tienen foco.
+window-rule {
+    match is-focused=false
+    opacity 0.90
 }
 
 cursor {
