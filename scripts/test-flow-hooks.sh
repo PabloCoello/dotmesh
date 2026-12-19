@@ -380,10 +380,11 @@ _excl_real=$(jq -r '.sandbox.excludedCommands // [] | .[]' "$_tpl" | sort)
 
 # allowWrite es la lista corta de excepciones a la caja, así que se fija entera:
 # una entrada nueva tiene que pasar por aquí y por el motivo que la justifica.
-_aw_esperado="~/.npm"
+# Las dos de la bitácora son datos (planes y notas), no su scripts/ ni su .git.
+_aw_esperado=$(printf '%s\n' "~/.npm" "~/Documents/GitHub/bitacora/diario" "~/Documents/GitHub/bitacora/proyectos" | sort)
 _aw_real=$(jq -r '.sandbox.filesystem.allowWrite // [] | .[]' "$_tpl" | sort)
 [ "$_aw_real" = "$_aw_esperado" ] \
-  && pass "allowWrite es solo la caché de npm" \
+  && pass "allowWrite es la caché de npm y los datos de la bitácora" \
   || fail "allowWrite cambió: $(printf '%s' "$_aw_real" | tr '\n' ' ')"
 
 # Y el motivo, escrito como reglas, para la entrada que venga detrás. Conceder

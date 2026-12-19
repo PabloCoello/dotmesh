@@ -17,22 +17,20 @@ Steps:
 
    - **Pin the project language.** The global `~/.claude/AGENTS.md` defaults user-facing prose to peninsular Spanish for the whole machine. Determine this project's prose language — match the existing docs; if the repo is clearly English (or has no Spanish prose), treat it as English — and write an explicit line in the local `AGENTS.md` (e.g. `Idioma del proyecto: inglés` or `Idioma del proyecto: español peninsular`). Without it, the global default leaks into a project that should be in another language.
 
-4. **No mandatory flow.** Do not add a "skill flow is the default" section: dotmesh dropped the mandatory flow (ADR 0005). If the user wants it, add at most two lines: commit each green slice on a work branch, and keep long plans in `.ai/tasks/<slug>/plan.md`.
+4. **No mandatory flow.** Do not add a "skill flow is the default" section: dotmesh dropped the mandatory flow (ADR 0005). If the user wants it, add at most two lines: commit each green slice on a work branch, and keep long plans in the bitácora (`$BITACORA_DIR/proyectos/<repo>/tareas/<slug>/plan.md`).
 
 5. **Skills source**.
    - Verify `~/.claude/skills` exists and is a symlink to `~/.agents/skills`. If not, instruct the user to run `make link-skills` from the dotmesh repo and stop.
    - Do **not** create `.claude/skills/` inside the project unless the user explicitly asks for project-specific skills and the sync story is documented.
 
 6. **Workspace artifacts policy**.
-   - Recommend adding `.ai/tmp/` to `.gitignore` if not already present.
-   - Do **not** add `.ai/tasks/` to `.gitignore` automatically — each project decides whether to version task artifacts.
-   - Do **not** create `.ai/tasks/` or any persistent planning files unless the user explicitly requests them.
+   - `.ai/tmp/` is ignored by the global gitignore; recommend adding it to the project's `.gitignore` only if the project is shared with people who lack that global file.
+   - Task artifacts live in the bitácora, not in the repo: do **not** create `.ai/tasks/` or any persistent planning files in the project.
 
 7. **Final structure check**. The workspace should end up with:
 
    - `AGENTS.md` at root (canonical instructions).
    - `CLAUDE.md` at root containing only `@AGENTS.md`.
-   - `.ai/tmp/` in `.gitignore`.
    - Shared skills referenced from `~/.claude/skills/` (no local duplicate).
 
 8. **Report**: list what was done, what was skipped, and any remaining manual step.

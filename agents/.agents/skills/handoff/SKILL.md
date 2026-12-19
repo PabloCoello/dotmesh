@@ -7,7 +7,7 @@ Write a handoff document summarising the current conversation so a fresh agent c
 
 Where to save it:
 
-- **Long, multi-session implementation** tied to a task → `.ai/tasks/<slug>/handoff.md` (durable, versionable, the next session knows where to look).
+- **Long, multi-session implementation** tied to a task → the bitácora, `$BITACORA_DIR/proyectos/<repo>/tareas/<YYYY-MM-DD-slug>/handoff.md` (default `~/Documents/GitHub/bitacora`; durable, versioned in a private repo, the next session knows where to look). `<repo>` is the main checkout's directory name, also from a worktree.
 - **Short, throwaway** continuation → the OS temporary directory (or `.ai/tmp/`).
 
 Never the workspace root.

@@ -72,7 +72,7 @@ Process skills (spec, plan, TDD, review, git, ADRs, grilling…) carry `disable-
 
 The harness is deliberately thin: global instructions of a few KB, no mandatory flow, no phase hooks. Match effort to scope and use the skills when they help or when the user names one. Spanish text in deliverables loads `castellano-peninsular` and `anti-ai-style`; a long document adds `plan-documento` and `redaccion-explicativa`. When the next safe action depends on a human, ask one closed question with the native tool (`AskUserQuestion` in Claude Code, `question` in OpenCode primary agents; plain text in Codex) and stop; a subagent states the pending decision in its final report.
 
-Commits per green slice on a work branch do not need the user to ask; push, PR and anything on the default branch do. Keep long plans on disk in `.ai/tasks/<slug>/plan.md` and cross session boundaries with `handoff`.
+Commits per green slice on a work branch do not need the user to ask; push, PR and anything on the default branch do. Keep long plans on disk in the bitácora (`$BITACORA_DIR`, default `~/Documents/GitHub/bitacora`, a private repo shared by every project and machine), under `$BITACORA_DIR/proyectos/<repo>/tareas/YYYY-MM-DD-slug/`, and cross session boundaries with `handoff`.
 
 ## Subagents, hooks and mods
 
@@ -80,10 +80,11 @@ Commits per green slice on a work branch do not need the user to ask; push, PR a
 - **Output style `scribe`** (Claude Code) and the `scribe` primary agent (OpenCode) drive conversational review of mesh-review comments. There is no default style; the statusline prints the style only when one is set.
 - **Hooks** registered in the template: `block-dangerous-git` (`PreToolUse` on Bash), `explain-sandbox-failure` (`PostToolUseFailure` on Bash) and `handoff-signal` (`PreToolUse` on Skill, injects recent handoff documents as data when a BAIT day-close or day-open skill runs). None blocks except the git guardrail. `make test-flow-hooks` covers them and the template.
 - **Mods**: `formulas` (`claude/.claude/mods/formulas/`) shows LaTeX in assistant messages as Unicode on `classic.MessageDisplay`; only the terminal changes. `claude-session.zsh` adds it to `CLAUDE_CODE_PLUGIN_DIRS` by name (a mod runs outside the Bash sandbox) and hands over the checkout's path, not `~/.claude/mods/`, because Claude Code refuses a module that resolves outside the plugin directory. It does not run in a session signed in to a Team organization. Tests: `node --test scripts/test-mod-formulas.mjs`.
+  `contexto` draws a band above the prompt with repo, branch, ticket key from the branch name, uncommitted files and a worktree mark. `silencio` strips known noise from Bash output (sandbox refusals for telemetry hosts, npm update notices) and keeps every other refusal. `diario` writes one JSON per session to `$BITACORA_DIR/registro/` (machine, start, end, active minutes, turns and a slice per repo and branch; no prompt text) and does nothing where the bitácora is not cloned. `claude-session.zsh` loads all four by name. Tests: `claude plugin test claude/.claude/mods/<mod>`.
 
 ## The Bash sandbox
 
-`sandbox.enabled` is on in the template and is the guardrail that matters, because `permissions.defaultMode` is `bypassPermissions`. Writable: the working directory, the session temp dir and `~/.npm`. `stow`, `make` and `gh` are excluded and run outside, only when called bare. The rules the agent follows are in `claude/.claude/AGENTS.md`; the reasoning, the allowed domains and every measurement are in [`docs/SANDBOX.md`](docs/SANDBOX.md). The template reaches a machine only through `make sync-claude-settings`.
+`sandbox.enabled` is on in the template and is the guardrail that matters, because `permissions.defaultMode` is `bypassPermissions`. Writable: the working directory, the session temp dir, `~/.npm` and the bitácora's data folders. `stow`, `make` and `gh` are excluded and run outside, only when called bare. The rules the agent follows are in `claude/.claude/AGENTS.md`; the reasoning, the allowed domains and every measurement are in [`docs/SANDBOX.md`](docs/SANDBOX.md). The template reaches a machine only through `make sync-claude-settings`.
 
 ### Continuous review with scribe
 
@@ -117,9 +118,9 @@ OpenCode, Claude Code and Codex stay functionally equivalent so the user can swi
 
 ## AI workspace artifacts policy
 
-dotmesh ignores its entire `.ai/` tree; the policy below is what `/setup` seeds into *other* repos.
+Task artifacts live outside the repos, in the bitácora: `$BITACORA_DIR` (default `~/Documents/GitHub/bitacora`), a private Git repo that also holds the work log the `diario` mod writes. Its README describes the layout and the reports.
 
 - Do **not** create `SPEC.md`, `PLAN.md`, `TODO.md`, `NOTES.md`, `CHECKPOINT.md` at the repo root unless asked.
 - Default: work in conversation. Persist artifacts only when asked, when the task is long, or when context loss is a real risk.
-- Persistent planning goes in `.ai/tasks/YYYY-MM-DD-slug/{spec.md,plan.md}`; scratch in `.ai/tmp/`.
-- `.ai/tmp/` is ignored by default; each project decides whether to version `.ai/tasks/`.
+- Persistent planning, handoffs and checkpoints go in `$BITACORA_DIR/proyectos/<repo>/tareas/YYYY-MM-DD-slug/`, where `<repo>` is the main checkout's directory name. Scratch stays in the repo's `.ai/tmp/` (ignored globally), and mesh-review sidecars in `.ai/review/`, because they anchor to the repo's documents.
+- The sandbox template allows writes to the bitácora's data folders only, `proyectos/` and `diario/` under `~/Documents/GitHub/bitacora` (not its `scripts/` or `.git/`, see `docs/SANDBOX.md`); a different `$BITACORA_DIR` needs its own entries.

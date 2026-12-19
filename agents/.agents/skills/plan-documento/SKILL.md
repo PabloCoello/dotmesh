@@ -150,7 +150,8 @@ que existe.
 
 ## Dónde se guarda
 
-En un repositorio, el plan va a `.ai/tasks/<slug>/plan-documento.md`, junto al
+En un repositorio, el plan va a la bitácora,
+`$BITACORA_DIR/proyectos/<repo>/tareas/<slug>/plan-documento.md`, junto al
 resto de artefactos del flujo. Ahí lo leen la redacción, que lo usa como guion,
 y la revisión, que comprueba que el texto cumple lo que el plan prometía. Fuera
 de un repositorio, guárdalo junto al documento o, si no hay sistema de

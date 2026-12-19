@@ -236,7 +236,7 @@ ese estado: dile a la persona qué ha fallado y para.
    publicar:
 
    ```bash
-   python3 <skill>/leer-estado.py leer "$VIVO" .ai/tasks/<slug>/<nombre>.publicado.html
+   python3 <skill>/leer-estado.py leer "$VIVO" $BITACORA_DIR/proyectos/<repo>/tareas/<slug>/<nombre>.publicado.html
    ```
 
    Comprueba que la versión viva tiene un solo bloque `estado`; que `app` y
@@ -260,7 +260,7 @@ ese estado: dile a la persona qué ha fallado y para.
    false`, las respuestas que se conservan y lo que añada el tipo) y vuélcalo:
 
    ```bash
-   python3 <skill>/leer-estado.py volcar .ai/tasks/<slug>/<nombre>.html "$NUEVO"
+   python3 <skill>/leer-estado.py volcar $BITACORA_DIR/proyectos/<repo>/tareas/<slug>/<nombre>.html "$NUEVO"
    ```
 
    `ronda` sube en uno solo si el estado leído traía `pendiente: true`. Una
@@ -278,7 +278,7 @@ ese estado: dile a la persona qué ha fallado y para.
    falla.
 
    ```bash
-   python3 <skill>/leer-estado.py publicado .ai/tasks/<slug>/<nombre>.html
+   python3 <skill>/leer-estado.py publicado $BITACORA_DIR/proyectos/<repo>/tareas/<slug>/<nombre>.html
    ```
 
    Si la herramienta rechaza la publicación porque hay una versión más nueva,

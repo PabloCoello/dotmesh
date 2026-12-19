@@ -110,9 +110,8 @@ Los agentes siguen una política global para gestionar documentos de planificaci
 
 - **No crear `SPEC.md`, `PLAN.md`, `TODO.md`, `NOTES.md`, `CHECKPOINT.md` en la raíz** salvo petición explícita.
 - **Por defecto, trabajar en conversación**. Solo crear archivos persistentes si el usuario lo pide, si la tarea es larga o si hay riesgo de perder contexto.
-- **Artefactos persistentes** van en `.ai/tasks/YYYY-MM-DD-slug/{spec.md,plan.md}`.
-- **Scratch temporal** va en `.ai/tmp/`.
-- **Git ignore**: solo `.ai/tmp/` se ignora por defecto. Cada proyecto decide si versiona `.ai/tasks/`.
+- **Artefactos persistentes** van a la bitácora, en `$BITACORA_DIR/proyectos/<repo>/tareas/AAAA-MM-DD-slug/`.
+- **Scratch temporal** va en `.ai/tmp/` del repo, ignorado globalmente.
 
 Esta convención está integrada en las instrucciones globales y en el comando `/setup`.
 

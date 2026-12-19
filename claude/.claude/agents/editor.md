@@ -36,7 +36,7 @@ You receive a markdown draft or fragment. You flag, you do not rewrite. Four pas
 
 Load `redaccion-explicativa`. Read the draft as its target reader: someone who knows the field but was not in the conversation and does not know the material.
 
-- If `.ai/tasks/<slug>/plan-documento.md` exists, read it first and check each section against its brief: the stated purpose is met, the planned concepts appear where and at the depth the plan says, the example is there, the transitions in and out are written, and long sections close with a recap. Flag any drift from the plan.
+- If the task's `plan-documento.md` exists in the bitácora (`$BITACORA_DIR/proyectos/<repo>/tareas/<slug>/`), read it first and check each section against its brief: the stated purpose is met, the planned concepts appear where and at the depth the plan says, the example is there, the transitions in and out are written, and long sections close with a recap. Flag any drift from the plan.
 - No term is used before it is introduced. Hard ideas get more than one sentence and an example.
 - Each sentence links to the previous one; no sequence, cause, verb or alternative is left for the reader to reconstruct.
 - Each section opens by saying what it is for and how it connects to the previous one.

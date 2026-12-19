@@ -1,0 +1,6 @@
+{
+  "name": "diario",
+  "version": "0.1.0",
+  "description": "Registra cada sesión en la bitácora: máquina, inicio, fin, minutos activos y tramos por repo y rama",
+  "author": { "name": "PabloCoello" }
+}

@@ -61,7 +61,8 @@ principal.
 3. Lee `estilo.md` y el fichero del tipo, si lo hay. Si esperas respuesta, lee
    también `circuito.md`: los comentarios valen para cualquier página; la
    autopublicación, solo para la que lleva controles.
-4. Escribe la página en `.ai/tasks/<slug>/<nombre>.html`. La ruta es lo que
+4. Escribe la página en la bitácora,
+   `$BITACORA_DIR/proyectos/<repo>/tareas/<slug>/<nombre>.html`. La ruta es lo que
    mantiene la URL entre publicaciones: no la cambies.
 5. Antes de publicar, `grep -nE '/(home|Users)/[^/ ]+' <fichero>` no debe
    devolver nada. Publica. La primera vez con `favicon`; en las siguientes, sin

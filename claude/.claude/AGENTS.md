@@ -27,7 +27,8 @@ los reciben por variables de entorno.
 El sandbox es el único freno real (`defaultMode: bypassPermissions`). No lo
 esquives por comodidad.
 
-- Solo se escribe en el directorio de trabajo, el temporal de sesión y `~/.npm`.
+- Solo se escribe en el directorio de trabajo, el temporal de sesión, `~/.npm` y
+  las carpetas de datos de la bitácora (`proyectos/` y `diario/`).
   Para temporales, `$TMPDIR`, nunca `/tmp`.
 - Corren fuera de la caja `stow`, `make` y `gh`, y solo si van **desnudos**: una
   redirección, una tubería, un bucle o un `$( )` los mete dentro. Lanza `make`
@@ -66,8 +67,10 @@ No pidas secretos en el chat.
 - Al reportar, concisión extrema. Las explicaciones, en lenguaje de negocio: qué
   hace, qué implica y qué cambia; el detalle técnico acompaña.
 - Scripts de shell defensivos e idempotentes: `set -e`, `mkdir -p`, `[ -e ]`.
-- No crees `SPEC.md`, `PLAN.md`, `TODO.md` ni `NOTES.md` en la raíz. Planes
-  persistentes en `.ai/tasks/YYYY-MM-DD-slug/`, scratch en `.ai/tmp/`.
+- No crees `SPEC.md`, `PLAN.md`, `TODO.md` ni `NOTES.md` en la raíz. Planes,
+  handoffs y checkpoints van a la bitácora (`$BITACORA_DIR`, por defecto
+  `~/Documents/GitHub/bitacora`), en `proyectos/<repo>/tareas/AAAA-MM-DD-slug/`;
+  el scratch, en `.ai/tmp/` del repo.
 
 ## Terminal Browser
 
