@@ -122,29 +122,35 @@ async function situar($: Api) {
   contador.at(repo, rama)
 }
 
+async function iniciar($: Api) {
+  if (contador !== null) return
+  const home = (await $.env.get('HOME')) ?? ''
+  const dir = (await $.env.get('BITACORA_DIR')) ?? `${home}/Documents/GitHub/bitacora`
+  const existe = await $.fs.stat(`${dir}/registro`).then(() => true, () => false)
+  if (!existe) return
+
+  const info = await $.session.info()
+  const sesion = (info.transcriptPath ?? '').split('/').pop()?.replace(/\.jsonl$/, '') || crypto.randomUUID()
+  const maquina = (await run($, ['hostname', '-s'])) ?? 'desconocida'
+  const sistema = (await $.session.machine()).sysname
+  const now = Date.now()
+
+  contador = new Contador(now)
+  base = { sesion, maquina, sistema }
+  ruta = rutaRegistro(dir, now, maquina, sesion)
+  await situar($)
+  contador.tick(now)
+}
+
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     const result = await next(e)
-    const home = (await $.env.get('HOME')) ?? ''
-    const dir = (await $.env.get('BITACORA_DIR')) ?? `${home}/Documents/GitHub/bitacora`
-    const existe = await $.fs.stat(`${dir}/registro`).then(() => true, () => false)
-    if (!existe) return result
-
-    const info = await $.session.info()
-    const sesion = (info.transcriptPath ?? '').split('/').pop()?.replace(/\.jsonl$/, '') || crypto.randomUUID()
-    const maquina = (await run($, ['hostname', '-s'])) ?? 'desconocida'
-    const sistema = (await $.session.machine()).sysname
-    const now = Date.now()
-
-    contador = new Contador(now)
-    base = { sesion, maquina, sistema }
-    ruta = rutaRegistro(dir, now, maquina, sesion)
-    await situar($)
-    contador.tick(now)
+    await iniciar($)
     return result
   })
 
   on('prompt.submit', async ($, e, next) => {
+    await iniciar($)
     contador?.start(Date.now())
     return next(e)
   })
@@ -160,6 +166,7 @@ export const register: Register = on => {
 
   on('turn.complete', async ($, e, next) => {
     const result = await next(e)
+    await iniciar($)
     contador?.end(Date.now())
     await situar($)
     await guardar($)
