@@ -141,6 +141,20 @@ spawn-at-startup "waybar"
 spawn-at-startup "mako"
 spawn-at-startup "/usr/libexec/polkit-mate-authentication-agent-1"
 
+// Conmutador de ventanas recientes. La tecla «Ventana→» del Voyager manda
+// Alt+º (ventanas de la misma aplicación); el atajo por defecto de niri
+// espera la tecla «`» del teclado inglés, que en el español es «º». Declarar
+// binds quita los de serie, así que Alt+Tab se repite aquí. Mod+Tab sigue
+// siendo «ventana anterior» en los binds generales.
+recent-windows {
+    binds {
+        Alt+Tab             { next-window; }
+        Alt+Shift+Tab       { previous-window; }
+        Alt+masculine       { next-window filter="app-id"; }
+        Alt+Shift+masculine { previous-window filter="app-id"; }
+    }
+}
+
 hotkey-overlay {
     skip-at-startup
 }
@@ -161,13 +175,18 @@ window-rule {
 }
 
 binds {
-    Mod+Shift+Slash { show-hotkey-overlay; }
+    // Las teclas de los atajos tienen que existir sin AltGr ni Shift en el
+    // teclado español: «/», «[» y «]» no existen, así que la ayuda va en H y
+    // meter o sacar ventanas de una columna, en Shift+coma y Shift+punto.
+    Mod+H { show-hotkey-overlay; }
 
     // Lanzadores. Mod+Espacio hace de paleta, como en OmniWM.
     Mod+Space hotkey-overlay-title="Lanzador: fuzzel" { spawn "fuzzel"; }
     Mod+Shift+T hotkey-overlay-title="Terminal: Ghostty" { spawn "ghostty"; }
     Mod+Escape hotkey-overlay-title="Terminal flotante" { spawn "ghostty" "--gtk-single-instance=false" "--class=com.dotmesh.dropdown"; }
-    Super+Alt+L hotkey-overlay-title="Bloquear: swaylock" { spawn "swaylock"; }
+    // Mod+L es el de diario; Alt no está en la capa base del Voyager.
+    Mod+L       hotkey-overlay-title="Bloquear: swaylock" { spawn "swaylock"; }
+    Super+Alt+L hotkey-overlay-title=null { spawn "swaylock"; }
 
     // Foco y movimiento. Al llegar al borde pasan a la otra pantalla, como
     // crossesMonitorAtEdge en OmniWM.
@@ -227,8 +246,8 @@ binds {
     Mod+R            { reset-window-height; }
     Mod+Return       { fullscreen-window; }
     Mod+T            { toggle-column-tabbed-display; }
-    Mod+BracketLeft  { consume-or-expel-window-left; }
-    Mod+BracketRight { consume-or-expel-window-right; }
+    Mod+Shift+Comma  { consume-or-expel-window-left; }
+    Mod+Shift+Period { consume-or-expel-window-right; }
 
     // Flotantes.
     Mod+V       { toggle-window-floating; }
