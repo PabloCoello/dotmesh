@@ -6,8 +6,11 @@
 
 font=JetBrainsMono Nerd Font 10
 anchor=top-right
-outer-margin=6,12
-margin=6
+# Sin margen propio: niri dibuja la sombra y el desenfoque detrás de toda la
+# superficie, y un margen invisible los descuadraría. La separación del borde
+# la pone outer-margin; entre avisos, el margen inferior.
+outer-margin=12
+margin=0,0,8,0
 width=380
 height=160
 padding=14,16
@@ -22,7 +25,7 @@ default-timeout=6000
 max-visible=4
 layer=overlay
 
-background-color=#181818f0
+background-color=#181818cc
 text-color=#cecece
 border-color=#2e2e2e
 progress-color=over #2a2a2a

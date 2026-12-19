@@ -51,8 +51,10 @@ layout {
     // Huecos de 12 px, los mismos que los márgenes de la barra flotante.
     gaps 12
     center-focused-column "never"
-    // Lienzo Ink-0 si no hay fondo de pantalla (swaybg).
-    background-color "#121212"
+    // Escritorios transparentes: el fondo vive en el telón (regla de capa de
+    // abajo), así que se queda quieto al cambiar de escritorio y asoma por
+    // los huecos. Sin swaybg se ve el backdrop-color de overview.
+    background-color "transparent"
 
     preset-column-widths {
         proportion 0.33333
@@ -115,6 +117,55 @@ overview {
 layer-rule {
     match namespace="^wallpaper$"
     place-within-backdrop true
+}
+
+// Barra, lanzador y avisos: la misma sombra y el mismo radio que las
+// ventanas, y desenfoque del fondo detrás. El desenfoque va en modo xray (el
+// predeterminado): niri desenfoca el fondo una sola vez y lo reutiliza. Para
+// que se note, las tres piezas son translúcidas (0,80) en su propia
+// configuración. Los nombres de capa salen de `niri msg layers`.
+layer-rule {
+    match namespace="^waybar$"
+    match namespace="^launcher$"
+    match namespace="^notifications$"
+
+    geometry-corner-radius 12
+
+    // Las sombras de capa no heredan las de layout: se repiten los valores.
+    shadow {
+        on
+        softness 28
+        spread 4
+        offset x=0 y=6
+        color "#00000080"
+    }
+
+    background-effect {
+        blur true
+    }
+}
+
+// Animaciones algo más firmes que las de fábrica: muelles sin rebote y más
+// rígidos para el movimiento, y apertura y cierre cortos. Sin shaders propios,
+// que no tienen garantía de compatibilidad entre versiones de niri.
+animations {
+    workspace-switch {
+        spring damping-ratio=1.0 stiffness=1200 epsilon=0.0001
+    }
+    horizontal-view-movement {
+        spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
+    }
+    window-movement {
+        spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
+    }
+    window-open {
+        duration-ms 180
+        curve "ease-out-expo"
+    }
+    window-close {
+        duration-ms 140
+        curve "ease-out-quad"
+    }
 }
 
 // Esquinas redondeadas (12 px, las mismas que la barra, fuzzel y mako) y

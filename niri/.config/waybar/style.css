@@ -25,7 +25,8 @@
 }
 
 window#waybar {
-    background: alpha(@ink1, 0.94);
+    /* Translúcida para que se note el desenfoque de niri (regla de capa). */
+    background: alpha(@ink1, 0.80);
     color: @text2;
     border: 1px solid @line;
     border-radius: 12px;
