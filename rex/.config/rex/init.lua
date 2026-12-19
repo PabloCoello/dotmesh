@@ -46,3 +46,9 @@ rex.bind("ctrl+b>w", "session.switch")
 rex.bind("ctrl+alt+w", "session.switch")
 rex.bind("ctrl+b>g", "session.switch")
 rex.bind("ctrl+alt+g", "session.switch")
+
+-- Modo copia: recorre el historial del panel con movimientos de vim (hjkl,
+-- w/b/e, v/V para seleccionar, y para copiar, / y ? para buscar).
+-- ctrl+b [ como en tmux; ctrl+alt+v desde la tecla «Copia» de Meta.
+rex.bind("ctrl+b>[", "pane.copy_mode.enter")
+rex.bind("ctrl+alt+v", "pane.copy_mode.enter")
