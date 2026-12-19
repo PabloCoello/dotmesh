@@ -124,6 +124,7 @@ del prompt. Cualquier ajuste de color empieza aquí.
 | Prompt | [`starship/.config/starship.toml`](../starship/.config/starship.toml) | paleta `dotmesh`: segmentos grafito + iconos de sintaxis |
 | VCS | [`git/.gitconfig`](../git/.gitconfig) | colores de delta y de Git (sage/rose/gold/blue) |
 | Escritorio | [`gnome/`](../gnome/) | retint GNOME sobre Yaru: superficies Ink en apps (gtk.css), tipografía y tinte Ink del dock. El PNG de malla Ink (teal · sage · rose como señales) se enlaza, pero el rice no fija el fondo |
+| Escritorio | [`niri/`](../niri/) | escritorio niri (Ubuntu): anillo de foco teal de 2 px, esquinas de 12 px, sombra neutra, barra waybar flotante en Ink-1, lanzador fuzzel, notificaciones mako y bloqueo swaylock con los mismos tokens. Detalle en «Escritorio niri» |
 | Esfera | [`../dotmesh-watch`](../../dotmesh-watch) | esfera Connect IQ (Epix Pro): hora-prompt blanca, powerline grafito, sintaxis como señal (peach = Claude) |
 
 El cromo es monocromo en todas: en VS Code los bordes duros desaparecen y los
@@ -165,6 +166,24 @@ Tras editar cualquier paquete, aplica con `make restow <paquete>` y recarga
 (`exec zsh` para el prompt; recargar ventana en VS Code). El tema de VS Code es
 la excepción: como es una extensión empaquetada, recargar no basta; hay que
 volver a ejecutar `vscode/scripts/install.sh` (ver «Activar y revertir»).
+
+## Escritorio niri
+
+En Ubuntu con niri, el escritorio lo forman cinco programas y todos beben de
+esta paleta. `make niri-config` los enlaza desde el paquete `niri/`.
+
+| Pieza | Fichero | Qué aplica |
+|---|---|---|
+| Compositor | `niri/.config/niri/config.kdl` | huecos de 12 px, anillo de foco teal de 2 px (rose si la ventana pide atención), sin bordes, sombra neutra en lugar de filos, esquinas de 12 px, lienzo Ink-0 y vista general sobre `#0c0c0c` |
+| Barra | `niri/.config/waybar/` | barra flotante Ink-1 con filo `#2e2e2e` y esquinas de 12 px, JetBrains Mono; escritorios como puntos (el enfocado en teal), hora al centro y estado en grafito. Color solo de señal: carga sage, batería baja gold o rose, sin red rose |
+| Lanzador | `niri/.config/fuzzel/fuzzel.ini` | panel Ink-1, prompt y coincidencias en teal, selección Ink-3 |
+| Notificaciones | `niri/.config/mako/config` | tarjeta Ink-1 con filo grafito; las críticas, con filo rose y sin caducidad |
+| Bloqueo | `niri/.config/swaylock/config` | malla Ink de fondo; anillo grafito, teal al teclear, blue al verificar, rose si falla y gold con Bloq Mayús |
+| Fondo | `gnome/.local/share/backgrounds/dotmesh-mesh-ink.png` | la malla Ink, pintada por `swaybg` si está instalado |
+
+El radio de 12 px se repite en ventanas, barra, lanzador y notificaciones para
+que el escritorio tenga una sola forma. Los cambios de waybar se ven al
+guardar; mako se recarga con `makoctl reload` y niri relee su fichero solo.
 
 ## Iconografía
 

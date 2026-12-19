@@ -335,7 +335,7 @@ health:
 		else \
 			echo "  --  configuración de niri sin enlazar (corre 'make niri-config')"; \
 		fi; \
-		for t in fuzzel waybar mako swaylock xwayland-satellite; do \
+		for t in fuzzel waybar mako swaylock swaybg xwayland-satellite; do \
 			command -v $$t >/dev/null && echo "  ok  $$t (niri)" || echo "  --  $$t (niri; ver docs/INSTALL.md)"; \
 		done; \
 		[ -x /usr/libexec/polkit-mate-authentication-agent-1 ] \

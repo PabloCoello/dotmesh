@@ -197,12 +197,13 @@ niri solo gestiona las ventanas. Lo demás lo pone cada programa:
 | Barra | `waybar` | escritorios, reloj, red y sonido |
 | Notificaciones | `mako-notifier` | muchas aplicaciones fallan sin un servicio de notificaciones |
 | Bloqueo de pantalla | `swaylock` | Super+Alt+L |
+| Fondo de pantalla | `swaybg` | la malla Ink; sin él queda el lienzo liso |
 | Agente de polkit | `mate-polkit` | pide la contraseña cuando una aplicación gráfica necesita permisos de administrador |
 | Portales | `xdg-desktop-portal-gnome`, `xdg-desktop-portal-gtk`, `gnome-keyring` | compartir pantalla, diálogos de abrir fichero y llavero de contraseñas |
 | Sonido y multimedia | `wireplumber`, `playerctl` | las teclas de volumen y reproducción de la capa Meta |
 
 ```bash
-sudo apt install fuzzel waybar mako-notifier swaylock mate-polkit \
+sudo apt install fuzzel waybar mako-notifier swaylock swaybg mate-polkit \
   xdg-desktop-portal-gnome xdg-desktop-portal-gtk gnome-keyring playerctl
 ```
 
@@ -211,9 +212,9 @@ La configuración arranca el agente de polkit desde
 encuentra, busca la ruta con `dpkg -L mate-polkit | grep agent` y corrígela en
 `niri/.config/niri/config.kdl`.
 
-waybar arranca con su configuración por defecto, pensada para sway: los
-módulos de sway salen vacíos. dotmesh todavía no trae una configuración de
-waybar para niri.
+El paquete `niri/` trae también la configuración de waybar, mako, fuzzel y
+swaylock con el tema dotmesh; `make niri-config` la enlaza junto a la de niri.
+El detalle está en [DESIGN.md](DESIGN.md), «Escritorio niri».
 
 ### 3. Aplicaciones X11
 
@@ -237,7 +238,7 @@ compilar: esta lista no se ha probado en una instalación limpia.
 ### 4. Enlazar la configuración y entrar
 
 ```bash
-make niri-config     # enlaza ~/.config/niri/config.kdl y lo valida con niri validate
+make niri-config     # enlaza niri, waybar, mako, fuzzel y swaylock, y valida niri
 make health          # comprueba niri, su configuración y las piezas del paso 2
 ```
 

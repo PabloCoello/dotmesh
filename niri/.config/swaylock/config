@@ -1,0 +1,48 @@
+# Bloqueo de pantalla (Super+Alt+L) con el tema dotmesh (docs/DESIGN.md):
+# fondo de malla Ink, anillo grafito, teal al teclear, blue al verificar y
+# rose si la contraseña falla.
+
+image=~/.local/share/backgrounds/dotmesh-mesh-ink.png
+scaling=fill
+color=121212
+
+font=JetBrainsMono Nerd Font
+font-size=16
+indicator-radius=96
+indicator-thickness=4
+indicator-caps-lock
+show-failed-attempts
+ignore-empty-password
+
+inside-color=181818e6
+inside-clear-color=181818e6
+inside-caps-lock-color=181818e6
+inside-ver-color=181818e6
+inside-wrong-color=181818e6
+
+ring-color=2e2e2e
+ring-clear-color=9e9e9e
+ring-caps-lock-color=E3C58A
+ring-ver-color=8FB4E3
+ring-wrong-color=E59A9A
+
+key-hl-color=6CB6B0
+bs-hl-color=E59A9A
+caps-lock-key-hl-color=E3C58A
+caps-lock-bs-hl-color=E59A9A
+
+line-color=00000000
+line-clear-color=00000000
+line-caps-lock-color=00000000
+line-ver-color=00000000
+line-wrong-color=00000000
+separator-color=00000000
+
+text-color=cecece
+text-clear-color=9e9e9e
+text-caps-lock-color=E3C58A
+text-ver-color=8FB4E3
+text-wrong-color=E59A9A
+layout-bg-color=00000000
+layout-border-color=00000000
+layout-text-color=9e9e9e

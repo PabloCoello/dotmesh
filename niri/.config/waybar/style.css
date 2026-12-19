@@ -1,0 +1,125 @@
+/* Barra dotmesh: cromo monocromo sobre Ink, el color solo como señal.
+   Tokens de docs/DESIGN.md. */
+
+@define-color ink0 #121212;
+@define-color ink1 #181818;
+@define-color ink2 #202020;
+@define-color ink3 #2a2a2a;
+@define-color line #2e2e2e;
+@define-color text #cecece;
+@define-color text2 #9e9e9e;
+@define-color dim #6e6e6e;
+@define-color teal #6CB6B0;
+@define-color sage #A8CBA0;
+@define-color gold #E3C58A;
+@define-color rose #E59A9A;
+
+* {
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 13px;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: alpha(@ink1, 0.94);
+    color: @text2;
+    border: 1px solid @line;
+    border-radius: 12px;
+}
+
+tooltip {
+    background: @ink1;
+    border: 1px solid @line;
+    border-radius: 10px;
+}
+
+tooltip label {
+    color: @text;
+    padding: 4px 6px;
+}
+
+/* Escritorios: puntos grafito; el enfocado, teal como el anillo de foco. */
+#workspaces {
+    margin-left: 8px;
+}
+
+#workspaces button {
+    padding: 0 6px;
+    color: @dim;
+    background: transparent;
+    font-size: 11px;
+    transition: color 120ms ease-in-out;
+}
+
+#workspaces button.active {
+    color: @text2;
+}
+
+#workspaces button.focused {
+    color: @teal;
+}
+
+#workspaces button.urgent {
+    color: @rose;
+}
+
+#workspaces button:hover {
+    color: @text;
+    background: @ink2;
+    border-radius: 8px;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+#window {
+    margin-left: 10px;
+    color: @text2;
+}
+
+window#waybar.empty #window {
+    background: transparent;
+}
+
+#clock {
+    color: @text;
+    font-weight: bold;
+}
+
+#tray,
+#pulseaudio,
+#network,
+#battery {
+    padding: 0 10px;
+    color: @text2;
+}
+
+#battery {
+    margin-right: 6px;
+}
+
+#pulseaudio.muted {
+    color: @dim;
+}
+
+#network.disconnected {
+    color: @rose;
+}
+
+#battery.charging,
+#battery.plugged {
+    color: @sage;
+}
+
+#battery.warning:not(.charging) {
+    color: @gold;
+}
+
+#battery.critical:not(.charging) {
+    color: @rose;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}

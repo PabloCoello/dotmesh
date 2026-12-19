@@ -1,0 +1,37 @@
+# Notificaciones de niri con el tema dotmesh (docs/DESIGN.md): tarjeta Ink-1
+# con filo grafito; el color entra solo como señal (rose en las críticas).
+# Aplica los cambios con `makoctl reload`.
+
+font=JetBrainsMono Nerd Font 10
+anchor=top-right
+outer-margin=6,12
+margin=6
+width=380
+height=160
+padding=14,16
+border-size=1
+border-radius=12
+icons=1
+max-icon-size=40
+icon-location=left
+markup=1
+format=<b>%s</b>\n%b
+default-timeout=6000
+max-visible=4
+layer=overlay
+
+background-color=#181818f5
+text-color=#cecece
+border-color=#2e2e2e
+progress-color=over #2a2a2a
+
+[urgency=low]
+text-color=#9e9e9e
+default-timeout=4000
+
+[urgency=critical]
+border-color=#E59A9A
+default-timeout=0
+
+[mode=do-not-disturb]
+invisible=1

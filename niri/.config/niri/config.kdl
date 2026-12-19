@@ -35,8 +35,11 @@ input {
 }
 
 layout {
-    gaps 16
+    // Huecos de 12 px, los mismos que los márgenes de la barra flotante.
+    gaps 12
     center-focused-column "never"
+    // Lienzo Ink-0 si no hay fondo de pantalla (swaybg).
+    background-color "#121212"
 
     preset-column-widths {
         proportion 0.33333
@@ -45,23 +48,82 @@ layout {
     }
     default-column-width { proportion 0.5; }
 
-    // Colores de docs/DESIGN.md: teal para el foco, grafito para el resto.
+    // Colores de docs/DESIGN.md: teal para el foco y grafito para el resto.
+    // El anillo es fino para que el foco se lea sin que el cromo grite.
     focus-ring {
-        width 3
+        width 2
         active-color "#6CB6B0"
         inactive-color "#424242"
+        urgent-color "#E59A9A"
     }
 
     border {
         off
     }
+
+    // Sombra suave y neutra: separa las ventanas del fondo por profundidad,
+    // no por bordes, como los paneles de VS Code se separan por tono.
+    shadow {
+        on
+        softness 28
+        spread 4
+        offset x=0 y=6
+        color "#00000080"
+        inactive-color "#00000050"
+    }
+
+    tab-indicator {
+        hide-when-single-tab
+        place-within-column
+        gap 6
+        width 4
+        corner-radius 2
+        active-color "#6CB6B0"
+        inactive-color "#424242"
+        urgent-color "#E59A9A"
+    }
+
+    insert-hint {
+        color "#6CB6B040"
+    }
 }
+
+// Vista general (Mod+O): fondo un paso más oscuro que el lienzo, y el fondo
+// de pantalla dentro de él (regla de capa de abajo).
+overview {
+    zoom 0.45
+    backdrop-color "#0c0c0c"
+}
+
+layer-rule {
+    match namespace="^wallpaper$"
+    place-within-backdrop true
+}
+
+// Esquinas redondeadas (12 px, las mismas que la barra, fuzzel y mako) y
+// recorte del contenido a ese contorno.
+window-rule {
+    geometry-corner-radius 12
+    clip-to-geometry true
+}
+
+cursor {
+    xcursor-theme "Adwaita"
+    xcursor-size 24
+    hide-when-typing
+    hide-after-inactive-ms 3000
+}
+
+screenshot-path "~/Imágenes/Capturas/%Y-%m-%d %H-%M-%S.png"
 
 prefer-no-csd
 
 // Barra, notificaciones y agente de polkit. Ver docs/INSTALL.md, «niri en
 // Ubuntu 24.04». xwayland-satellite no va aquí: niri lo arranca solo cuando
 // una aplicación X11 lo necesita, si está en el PATH.
+// Fondo: la malla Ink de docs/DESIGN.md. swaybg es opcional; sin él queda el
+// lienzo liso de layout.background-color.
+spawn-sh-at-startup "command -v swaybg >/dev/null && exec swaybg -m fill -i ~/.local/share/backgrounds/dotmesh-mesh-ink.png"
 spawn-at-startup "waybar"
 spawn-at-startup "mako"
 spawn-at-startup "/usr/libexec/polkit-mate-authentication-agent-1"
