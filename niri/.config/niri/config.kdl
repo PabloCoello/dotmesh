@@ -137,7 +137,8 @@ prefer-no-csd
 // Fondo: la malla Ink de docs/DESIGN.md. swaybg es opcional; sin él queda el
 // lienzo liso de layout.background-color.
 spawn-sh-at-startup "command -v swaybg >/dev/null && exec swaybg -m fill -i ~/.local/share/backgrounds/dotmesh-mesh-ink.png"
-spawn-at-startup "waybar"
+// waybar no va aquí: el paquete de Ubuntu activa waybar.service en
+// graphical-session.target y arrancarlo también desde niri duplica la barra.
 spawn-at-startup "mako"
 spawn-at-startup "/usr/libexec/polkit-mate-authentication-agent-1"
 
