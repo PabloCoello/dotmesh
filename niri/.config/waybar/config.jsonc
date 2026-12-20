@@ -16,12 +16,12 @@
 
     "modules-left": ["niri/workspaces", "custom/sep", "niri/window"],
     "modules-center": ["clock"],
-    "modules-right": ["tray", "group/estado"],
+    "modules-right": ["mpris", "privacy", "tray", "group/estado"],
 
     // Cápsula de estado: un solo fondo Ink-3 para CPU, red, sonido y batería.
     "group/estado": {
         "orientation": "inherit",
-        "modules": ["custom/cpu", "network", "pulseaudio", "battery"]
+        "modules": ["custom/cpu", "network", "pulseaudio", "niri/language", "battery"]
     },
 
     // Filo vertical de un píxel entre los escritorios y la ventana.
@@ -72,6 +72,33 @@
                 "today": "<span color='#6CB6B0'><b>{}</b></span>"
             }
         }
+    },
+
+    // Lo que suena, en gris; desaparece en pausa y sin reproductor.
+    "mpris": {
+        "format": "󰎆  {title} · {artist}",
+        "format-paused": "",
+        "format-stopped": "",
+        "title-len": 36,
+        "artist-len": 24,
+        "tooltip-format": "{player}: {title} · {artist} · {album}"
+    },
+
+    // Aparece solo mientras algo usa el micrófono o comparte la pantalla.
+    // waybar no vigila la cámara.
+    "privacy": {
+        "icon-size": 14,
+        "icon-spacing": 6,
+        "transition-duration": 200,
+        "modules": [
+            { "type": "screenshare", "tooltip": true, "tooltip-icon-size": 16 },
+            { "type": "audio-in", "tooltip": true, "tooltip-icon-size": 16 }
+        ]
+    },
+
+    // Distribución de teclado activa (código corto: «es»).
+    "niri/language": {
+        "format": "󰌌  {short}"
     },
 
     "tray": {
