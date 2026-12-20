@@ -196,7 +196,7 @@ niri solo gestiona las ventanas. Lo demás lo pone cada programa:
 | Lanzador | `fuzzel` | abrir aplicaciones con Super+Espacio |
 | Barra | `waybar` | escritorios, reloj, red y sonido |
 | Notificaciones | `mako-notifier` | muchas aplicaciones fallan sin un servicio de notificaciones |
-| Bloqueo de pantalla | `swaylock` | Super+Alt+L |
+| Bloqueo de pantalla | `swaylock` | Super+L |
 | Fondo de pantalla | `swaybg` | el fondo de contornos; sin él queda el lienzo liso |
 | Agente de polkit | `mate-polkit` | pide la contraseña cuando una aplicación gráfica necesita permisos de administrador |
 | Portales | `xdg-desktop-portal-gnome`, `xdg-desktop-portal-gtk`, `gnome-keyring` | compartir pantalla, diálogos de abrir fichero y llavero de contraseñas |
@@ -244,7 +244,7 @@ make health          # comprueba niri, su configuración y las piezas del paso 2
 
 Cierra la sesión de GNOME, elige **niri** en la rueda de la pantalla de inicio
 y entra. Dentro, `niri msg outputs` da los nombres de las pantallas, para fijar
-su posición en el bloque `output` de la configuración. Super+Shift+/ muestra los
+su posición en el bloque `output` de la configuración. Super+H muestra los
 atajos principales.
 
 Qué atajos usa la configuración y cómo se corresponden con OmniWM está en
