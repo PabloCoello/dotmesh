@@ -48,7 +48,14 @@ rex.bind("ctrl+b>g", "session.switch")
 rex.bind("ctrl+alt+g", "session.switch")
 
 -- Modo copia: recorre el historial del panel con movimientos de vim (hjkl,
--- w/b/e, v/V para seleccionar, y para copiar, / y ? para buscar).
--- ctrl+b [ como en tmux; ctrl+alt+v desde la tecla «Copia» de Meta.
-rex.bind("ctrl+b>[", "pane.copy_mode.enter")
+-- w/b/e, v/V para seleccionar, y para copiar, / y ? para buscar, n/N para la
+-- siguiente coincidencia). ctrl+b [ como en tmux; ctrl+alt+v desde la tecla
+-- «Copia» de Meta.
+-- Rex casa las teclas por el carácter que escriben sin Mayúsculas. En el
+-- layout español ninguna tecla escribe / ni [ sin modificador, así que los
+-- atajos de Rex (/ y shift+/) no llegan: / es shift+7, ? es shift+' y el
+-- corchete va por la tecla física de EE. UU. ([BracketLeft], la ` española).
+rex.bind("ctrl+b>[BracketLeft]", "pane.copy_mode.enter")
 rex.bind("ctrl+alt+v", "pane.copy_mode.enter")
+rex.bind("shift+7", "pane.copy_mode.search", { direction = "forward" })
+rex.bind("shift+'", "pane.copy_mode.search", { direction = "backward" })
