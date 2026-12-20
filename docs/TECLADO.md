@@ -38,7 +38,8 @@ porque Opt+←/→ es el salto de palabra.
 Los dos usan los chords `ctrl+alt` de la capa Meta del Voyager: h/j/k/l y las
 flechas para el foco de panel, `z` para ampliar, `d` y `shift+d` para dividir,
 `x` para cerrar, y `c`, `n`, `p` para las pestañas. Rex añade el prefijo `ctrl+b`
-y el cambio de sesión (`w`, `g`), que Ghostty no tiene.
+y el cambio de sesión (`w`, `g`), que Ghostty no tiene, y el modo copia (`v`, o
+`ctrl+b [`), que recorre el historial del panel con movimientos de vim.
 
 En Ghostty, Ctrl+C copia si hay texto seleccionado y, si no, llega al programa
 como interrupción (`performable:ctrl+c=copy_to_clipboard`).
