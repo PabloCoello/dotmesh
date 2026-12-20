@@ -207,6 +207,22 @@ sudo apt install fuzzel waybar mako-notifier swaylock swaybg mate-polkit \
   xdg-desktop-portal-gnome xdg-desktop-portal-gtk gnome-keyring playerctl
 ```
 
+La barra, el lanzador y los avisos piden la fuente `JetBrainsMono Nerd Font`,
+que Ubuntu no empaqueta. Sin ella se ven con la monoespaciada del sistema y sin
+iconos. Se instala para el usuario desde la publicación de Nerd Fonts:
+
+```bash
+mkdir -p ~/.local/share/fonts/JetBrainsMonoNerd
+curl -fL https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz \
+  | tar -xJ -C ~/.local/share/fonts/JetBrainsMonoNerd
+fc-cache -f
+```
+
+La configuración de niri no arranca waybar: el paquete de Ubuntu deja activado
+`waybar.service` para la sesión gráfica. Si la barra no aparece al entrar,
+compruébalo con `systemctl --user is-enabled waybar.service` y actívalo con
+`systemctl --user enable --now waybar.service`.
+
 La configuración arranca el agente de polkit desde
 `/usr/libexec/polkit-mate-authentication-agent-1`. Si `make health` no lo
 encuentra, busca la ruta con `dpkg -L mate-polkit | grep agent` y corrígela en
