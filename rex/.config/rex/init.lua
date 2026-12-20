@@ -52,10 +52,31 @@ rex.bind("ctrl+alt+g", "session.switch")
 -- siguiente coincidencia). ctrl+b [ como en tmux; ctrl+alt+v desde la tecla
 -- «Copia» de Meta.
 -- Rex casa las teclas por el carácter que escriben sin Mayúsculas. En el
--- layout español ninguna tecla escribe / ni [ sin modificador, así que los
--- atajos de Rex (/ y shift+/) no llegan: / es shift+7, ? es shift+' y el
--- corchete va por la tecla física de EE. UU. ([BracketLeft], la ` española).
-rex.bind("ctrl+b>[BracketLeft]", "pane.copy_mode.enter")
-rex.bind("ctrl+alt+v", "pane.copy_mode.enter")
-rex.bind("shift+7", "pane.copy_mode.search", { direction = "forward" })
-rex.bind("shift+'", "pane.copy_mode.search", { direction = "backward" })
+-- layout español ninguna tecla escribe / ni [ sin modificador, así que sus
+-- atajos de búsqueda (/ y shift+/) no llegan. / es shift+7 y ? es shift+', pero
+-- atarlos sin modo roba esos caracteres al terminal. Por eso entrar en el modo
+-- copia activa también el modo de Rex «copia», que solo existe mientras dura, y
+-- las teclas que salen del modo copia salen también de él.
+local function copia(acciones)
+  return function()
+    for _, a in ipairs(acciones) do rex.client.queue(a[1], a[2] or {}) end
+  end
+end
+rex.action{ name = "copia_entrar", title = "Modo copia (layout español)",
+  run = copia{ { "pane.copy_mode.enter" }, { "client.mode.enter", { name = "copia" } } } }
+rex.action{ name = "copia_salir", title = "Salir del modo copia",
+  run = copia{ { "pane.copy_mode.exit" }, { "client.mode.exit" } } }
+rex.action{ name = "copia_copiar", title = "Copiar y salir del modo copia",
+  run = copia{ { "pane.copy_mode.yank" }, { "client.mode.exit" } } }
+rex.action{ name = "copia_copiar_linea", title = "Copiar hasta fin de línea y salir",
+  run = copia{ { "pane.copy_mode.copy_to_line_end" }, { "client.mode.exit" } } }
+
+rex.bind("ctrl+b>[BracketLeft]", "copia_entrar")
+rex.bind("ctrl+alt+v", "copia_entrar")
+rex.bind("shift+cmd+c", "copia_entrar")
+rex.bind("copia/shift+7", "pane.copy_mode.search", { direction = "forward" })
+rex.bind("copia/shift+'", "pane.copy_mode.search", { direction = "backward" })
+rex.bind("copia/escape", "copia_salir")
+rex.bind("copia/q", "copia_salir")
+rex.bind("copia/y", "copia_copiar")
+rex.bind("copia/shift+y", "copia_copiar_linea")
