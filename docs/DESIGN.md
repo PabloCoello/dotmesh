@@ -178,6 +178,7 @@ esta paleta. `make niri-config` los enlaza desde el paquete `niri/`.
 | Barra | `niri/.config/waybar/` | barra flotante Ink-1 con filo `#2e2e2e` y esquinas de 12 px, JetBrains Mono; escritorios como puntos (el enfocado en teal), hora al centro y estado en grafito. Color solo de señal: carga sage, batería baja gold o rose, sin red rose |
 | Lanzador | `niri/.config/fuzzel/fuzzel.ini` | panel Ink-1, prompt y coincidencias en teal, selección Ink-3 |
 | Notificaciones | `niri/.config/mako/config` | tarjeta Ink-1 con filo grafito; las críticas, con filo rose y sin caducidad |
+| Indicador | `niri/.config/niri/osd.sh` y la regla `[app-name=dotmesh-osd]` de mako | píldora Ink-1 abajo, al centro, al cambiar volumen, micrófono o brillo; el valor se lee en el relleno Ink-3 y dura segundo y medio |
 | Bloqueo | `niri/.config/swaylock/config` | malla Ink de fondo; anillo grafito, teal al teclear, blue al verificar, rose si falla y gold con Bloq Mayús |
 | Fondo | `niri/.local/share/backgrounds/dotmesh-contornos.png` | contornos ondulados `#1b1b1b` sobre `#0f0f0f`, visibles solo en los huecos entre ventanas; los pinta `swaybg` si está instalado |
 

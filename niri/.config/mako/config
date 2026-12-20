@@ -38,5 +38,20 @@ default-timeout=4000
 border-color=#E59A9A
 default-timeout=0
 
+# Indicador de volumen, micrófono y brillo (niri/osd.sh): píldora abajo, al
+# centro, con el valor como relleno Ink-3. No entra en el historial.
+[app-name=dotmesh-osd]
+anchor=bottom-center
+outer-margin=64
+margin=0
+width=260
+height=44
+padding=12,16
+icons=0
+text-alignment=center
+format=<span foreground="#cecece">%s</span>
+default-timeout=1500
+history=0
+
 [mode=do-not-disturb]
 invisible=1

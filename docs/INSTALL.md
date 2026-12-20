@@ -201,10 +201,12 @@ niri solo gestiona las ventanas. Lo demás lo pone cada programa:
 | Agente de polkit | `mate-polkit` | pide la contraseña cuando una aplicación gráfica necesita permisos de administrador |
 | Portales | `xdg-desktop-portal-gnome`, `xdg-desktop-portal-gtk`, `gnome-keyring` | compartir pantalla, diálogos de abrir fichero y llavero de contraseñas |
 | Sonido y multimedia | `wireplumber`, `playerctl` | las teclas de volumen y reproducción de la capa Meta |
+| Indicador de volumen y brillo | `libnotify-bin` | `osd.sh` enseña el valor en un aviso de mako; el brillo se cambia por logind, sin paquetes añadidos |
 
 ```bash
 sudo apt install fuzzel waybar mako-notifier swaylock swaybg mate-polkit \
-  xdg-desktop-portal-gnome xdg-desktop-portal-gtk gnome-keyring playerctl
+  xdg-desktop-portal-gnome xdg-desktop-portal-gtk gnome-keyring playerctl \
+  libnotify-bin
 ```
 
 La barra, el lanzador y los avisos piden la fuente `JetBrainsMono Nerd Font`,
