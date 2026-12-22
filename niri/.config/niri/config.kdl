@@ -34,9 +34,22 @@ input {
 // Samsung ocupa 3072x1728 lógicos con escala 1.25; el portátil va con los
 // bordes inferiores alineados (y = 1728 - 1080). La «LCD» de DP-3 no es una
 // pantalla de la mesa, así que queda apagada.
+//
+// Lo propio de cada máquina va en ~/.config/niri/pantallas-local.kdl, fuera del
+// repo. Gana el primer bloque `output` de cada pantalla, así que se incluye
+// antes que los comunes. Si no existe, niri lo avisa en el registro y sigue.
+include optional=true "pantallas-local.kdl"
+
 output "Samsung Electric Company Odyssey G80HS HNAL500017" {
     scale 1.25
     position x=0 y=0
+}
+
+// LG vertical del PC de oficina: a la izquierda del Samsung, con los bordes
+// inferiores alineados (2048x2304 lógicos; y = 1728 - 2304).
+output "LG Electronics LG SDQHD 204NTVS2F111" {
+    scale 1.25
+    position x=-2048 y=-576
 }
 
 output "eDP-1" {
