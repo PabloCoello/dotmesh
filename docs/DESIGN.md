@@ -200,11 +200,12 @@ en `~/.local/share/backgrounds/fondo.png` sustituye a las dos.
 
 El anillo de niri solo admite dos colores, así que usa los extremos. mako y
 fuzzel no dibujan degradados y usan el naranja `#FF9A5C`. La alerta es `#FF5F6D`
-(`#FF8A93` cuando es texto). El degradado queda reservado para el foco.
+(`#FF8A93` cuando es texto). El degradado marca lo que está activo: el
+foco, un botón encendido o el nivel de una barra.
 
 ### Forma y tipografía
 
-Las ventanas llevan esquinas de 16 px, los paneles de 18 y las islas de la barra
+Las ventanas llevan esquinas de 16 px, los paneles de 18, el centro de control de 24 y las islas de la barra
 son píldoras de 38 px de alto. La interfaz usa **Figtree**, versionada con su
 licencia OFL en `niri/.local/share/fonts/`. JetBrains Mono queda para el
 terminal; en la barra solo aporta los iconos y las columnas del calendario.
@@ -214,15 +215,17 @@ terminal; en la barra solo aporta los iconos y las columnas del calendario.
 | Pieza | Fichero | Qué aplica |
 |---|---|---|
 | Compositor | `niri/.config/niri/config.kdl` | huecos de 12 px, anillo de foco de 3 px en degradado (el de Deriva en el LG); las ventanas sin foco, al 90 % de opacidad con el fondo desenfocado |
-| Barra | `niri/.config/waybar/` | islas sobre barra transparente: marca y escritorios con los iconos de sus aplicaciones, fecha y hora, y estado; la campana activa «no molestar» |
+| Barra | `niri/.config/waybar/` | islas sobre barra transparente: marca y escritorios con los iconos de sus aplicaciones, fecha y hora, y estado; la campana abre el centro de control y con el clic derecho activa «no molestar» |
+| Centro de control | `niri/.config/niri/panel/` | Super+N o la campana: conexiones, volumen, reproducción, uso del equipo y avisos recientes; usa el tema de la pantalla en la que se abre |
 | Lanzador | `niri/.config/fuzzel/fuzzel.ini` | panel translúcido con desenfoque, selección naranja |
 | Notificaciones | `niri/.config/mako/config` | tarjeta petróleo; las críticas, con filo de alerta y sin caducidad |
 | Indicador | `niri/.config/niri/osd.sh` y la regla `[app-name=dotmesh-osd]` de mako | píldora abajo, al centro, al cambiar volumen, micrófono o brillo; el valor se lee en el relleno naranja y dura segundo y medio |
-| Bloqueo | `niri/.config/swaylock/config` | fondo Deriva; anillo claro, naranja al teclear, teal al verificar, rojo si falla y ámbar con Bloq Mayús |
+| Bloqueo | `niri/.config/gtklock/`, que abre `niri/.config/niri/bloqueo.sh` | fondo Deriva, hora y fecha grandes y campo de contraseña con borde en degradado |
+| Bloqueo de reserva | `niri/.config/swaylock/config` | entra si gtklock falta o falla: fondo Deriva; anillo claro, naranja al teclear, teal al verificar, rojo si falla y ámbar con Bloq Mayús |
 
 El tema Deriva de la barra se aplica por el nombre del conector (`DP-6`). Si el
-LG cambia de puerto, hay que actualizarlo en `waybar/style.css` y en
-`swaylock/config`. Los cambios de estilo de waybar piden
+LG cambia de puerto, hay que actualizarlo en `waybar/style.css`,
+`gtklock/style.css` y `swaylock/config`. Los cambios de estilo de waybar piden
 `systemctl --user restart waybar`; mako se recarga con `makoctl reload` y niri
 relee su fichero solo.
 

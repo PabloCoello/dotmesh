@@ -1,0 +1,36 @@
+diff --git a/po/LINGUAS b/po/LINGUAS
+index 38e3cb1..afd74e3 100644
+--- a/po/LINGUAS
++++ b/po/LINGUAS
+@@ -1,4 +1,5 @@
+ cs
+ de
++es
+ sr
+ sr@latin
+diff --git a/po/es.po b/po/es.po
+new file mode 100644
+index 0000000..337745b
+--- /dev/null
++++ b/po/es.po
+@@ -0,0 +1,20 @@
++msgid ""
++msgstr ""
++"Project-Id-Version: gtklock\n"
++"Language: es\n"
++"MIME-Version: 1.0\n"
++"Content-Type: text/plain; charset=UTF-8\n"
++"Content-Transfer-Encoding: 8bit\n"
++"Plural-Forms: nplurals=2; plural=(n != 1);\n"
++
++msgid "Login failed"
++msgstr "Contraseña incorrecta"
++
++msgid "Caps Lock is on"
++msgstr "Bloq Mayús activado"
++
++msgid "Password:"
++msgstr "Contraseña:"
++
++msgid "Unlock"
++msgstr "Desbloquear"

@@ -1,0 +1,56 @@
+/* Bloqueo con el tema Deriva (docs/DESIGN.md, «Escritorio niri»). gtklock
+   nombra cada ventana por su conector: DP-6 es el LG vertical. */
+
+* {
+    font-family: "Figtree", sans-serif;
+    color: #ffffff;
+}
+
+window {
+    background: #071b21 url("../../.local/share/backgrounds/deriva-h.jpg") center / cover no-repeat;
+}
+window#DP-6 {
+    background-image: url("../../.local/share/backgrounds/deriva-v.jpg");
+}
+
+#window-box { padding: 52px 72px 64px; }
+
+#marca {
+    min-width: 46px;
+    min-height: 40px;
+    background: url("../waybar/marca.svg") center / contain no-repeat;
+}
+
+/* gtklock encoge la hora en la pantalla con foco; aquí mide igual siempre. */
+window #clock-label,
+window.focused:not(.hidden) #clock-label {
+    font-size: 120px;
+    font-weight: 600;
+    font-feature-settings: "tnum";
+    margin: -24px 0 -14px;
+}
+window #date-label,
+window.focused:not(.hidden) #date-label {
+    font-size: 20px;
+    font-weight: 500;
+}
+
+/* Borde en degradado: el fondo exterior asoma por el borde transparente. */
+#input-field {
+    min-height: 46px;
+    padding: 0 18px;
+    border: 2px solid transparent;
+    border-radius: 25px;
+    outline: none;
+    box-shadow: none;
+    font-size: 16px;
+    caret-color: #ffffff;
+    background-image: linear-gradient(#071b21, #071b21),
+                      linear-gradient(120deg, #4FD1C0, #FFC06E 52%, #F58A86);
+    background-origin: padding-box, border-box;
+    background-clip: padding-box, border-box;
+}
+#input-field image { color: #B4CACB; }
+
+#warning-label { color: #FFC06E; font-size: 15px; }
+#error-label { color: #FF8A93; font-size: 15px; }

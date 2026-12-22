@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # niri-config.sh
 # Enlaza el paquete niri/ de dotmesh: la configuración de niri y el tema de
-# su escritorio (waybar, mako, fuzzel, swaylock, fondos y la fuente Figtree).
+# su escritorio (waybar, mako, fuzzel, gtklock, swaylock, fondos y la fuente Figtree).
 # Idempotente. No-op fuera de Linux y en WSL.
 # No instala niri ni sus piezas: eso está en docs/INSTALL.md.
 #
@@ -40,7 +40,7 @@ done
 cd "$DOTMESH"
 
 stow --no-folding -d "$DOTMESH" -t "$HOME" niri
-echo "  ok  niri, waybar, mako, fuzzel y swaylock enlazados a dotmesh"
+echo "  ok  niri, waybar, mako, fuzzel, gtklock y swaylock enlazados a dotmesh"
 
 if command -v fc-cache >/dev/null; then
     fc-cache "$HOME/.local/share/fonts" || echo "  --  fc-cache ha fallado: Figtree puede no verse hasta la próxima sesión"

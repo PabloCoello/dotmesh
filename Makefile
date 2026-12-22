@@ -338,6 +338,12 @@ health:
 		for t in fuzzel mako swaylock swaybg xwayland-satellite; do \
 			command -v $$t >/dev/null && echo "  ok  $$t (niri)" || echo "  --  $$t (niri; ver docs/INSTALL.md)"; \
 		done; \
+		command -v gtklock >/dev/null && [ -r /etc/pam.d/gtklock ] && gtklock --version | grep -q 'v[4-9]\.' \
+			&& echo "  ok  gtklock (niri)" \
+			|| echo "  --  gtklock 4 (niri; Super+L usa swaylock; ver docs/INSTALL.md)"; \
+		/usr/bin/python3 -c 'import gi; gi.require_version("GtkLayerShell", "0.1")' 2>/dev/null \
+			&& echo "  ok  centro de control (niri)" \
+			|| echo "  --  centro de control (niri; sudo apt install gir1.2-gtklayershell-0.1)"; \
 		wb=$$(command -v waybar || true); \
 		if [ -z "$$wb" ]; then \
 			echo "  --  waybar (niri; ver docs/INSTALL.md)"; \

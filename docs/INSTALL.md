@@ -218,7 +218,8 @@ niri solo gestiona las ventanas. Lo demás lo pone cada programa:
 | Lanzador | `fuzzel` | abrir aplicaciones con Super+Espacio |
 | Barra | `waybar` 0.16.0, compilado (ver más abajo) | escritorios, reloj, red y sonido |
 | Notificaciones | `mako-notifier` | muchas aplicaciones fallan sin un servicio de notificaciones |
-| Bloqueo de pantalla | `swaylock` | Super+L |
+| Bloqueo de pantalla | `gtklock` 4, compilado (ver más abajo), y `swaylock` de reserva | Super+L |
+| Centro de control | `python3-gi`, `gir1.2-gtklayershell-0.1`; `wlsunset` es opcional y añade la luz nocturna | Super+N o la campana de la barra |
 | Fondo de pantalla | `swaybg` | los fondos Reflejo y Deriva; sin él queda un color liso |
 | Agente de polkit | `mate-polkit` | pide la contraseña cuando una aplicación gráfica necesita permisos de administrador |
 | Portales | `xdg-desktop-portal-gnome`, `xdg-desktop-portal-gtk`, `gnome-keyring` | compartir pantalla, diálogos de abrir fichero y llavero de contraseñas |
@@ -228,7 +229,7 @@ niri solo gestiona las ventanas. Lo demás lo pone cada programa:
 ```bash
 sudo apt install fuzzel mako-notifier swaylock swaybg mate-polkit \
   xdg-desktop-portal-gnome xdg-desktop-portal-gtk gnome-keyring playerctl \
-  libnotify-bin
+  libnotify-bin python3-gi gir1.2-gtklayershell-0.1 wlsunset
 ```
 
 El texto de la barra, el lanzador y los avisos usa Figtree, que instala
@@ -281,13 +282,38 @@ está instalado, puede quedarse: el binario de `/usr/local/bin` y el servicio de
 `/etc/systemd/user` tienen prioridad sobre los suyos. Para volver a la versión
 de Ubuntu, borra esos dos ficheros y repite el `daemon-reload`.
 
+La pantalla de bloqueo con hora usa gtklock 4, que también se compila. El de
+Ubuntu 24.04 (2.1) bloquea con un protocolo que niri no admite. Hasta que esté
+instalado, Super+L usa swaylock. Su biblioteca `gtk-session-lock` queda incluida
+en el binario, y el parche añade los mensajes en castellano. Ejecuta los comandos
+desde la raíz de dotmesh:
+
+```bash
+sudo apt install libpam0g-dev gettext
+git clone --branch v0.2.0 --depth 1 https://github.com/Cu3PO42/gtk-session-lock.git ~/src/gtk-session-lock
+git clone --branch v4.0.0 --depth 1 https://github.com/jovanlanik/gtklock.git ~/src/gtklock
+git -C ~/src/gtklock apply "$PWD/scripts/patches/gtklock-4.0.0-castellano.patch"
+cd ~/src/gtk-session-lock
+meson setup build --prefix="$PWD/salida" --libdir=lib --buildtype=release \
+  -Ddefault_library=static -Dintrospection=false -Dvapi=false
+ninja -C build install
+cd ~/src/gtklock
+PKG_CONFIG_PATH=~/src/gtk-session-lock/salida/lib/pkgconfig \
+  meson setup build --prefix=/usr/local --sysconfdir=/etc --buildtype=release
+ninja -C build
+sudo meson install -C build --no-rebuild
+```
+
+La instalación copia también `/etc/pam.d/gtklock`, sin el que gtklock rechazaría
+cualquier contraseña. `bloqueo.sh` comprueba que existe antes de usarlo.
+
 La configuración arranca el agente de polkit desde
 `/usr/libexec/polkit-mate-authentication-agent-1`. Si `make health` no lo
 encuentra, busca la ruta con `dpkg -L mate-polkit | grep agent` y corrígela en
 `niri/.config/niri/config.kdl`.
 
-El paquete `niri/` trae también la configuración de waybar, mako, fuzzel y
-swaylock, los fondos y la fuente; `make niri-config` lo enlaza junto a la de niri.
+El paquete `niri/` trae también la configuración de waybar, mako, fuzzel, gtklock
+y swaylock, el centro de control, los fondos y la fuente; `make niri-config` lo enlaza junto a la de niri.
 El detalle está en [DESIGN.md](DESIGN.md), «Escritorio niri».
 
 Con una gráfica NVIDIA, instala además este perfil del controlador. Sin él, niri
@@ -325,7 +351,7 @@ compilar: esta lista no se ha probado en una instalación limpia.
 ### 4. Enlazar la configuración y entrar
 
 ```bash
-make niri-config     # enlaza niri, waybar, mako, fuzzel y swaylock, y valida niri
+make niri-config     # enlaza niri y el resto del escritorio, y valida niri
 make health          # comprueba niri, su configuración y las piezas del paso 2
 ```
 

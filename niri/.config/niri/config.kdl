@@ -181,6 +181,25 @@ layer-rule {
     }
 }
 
+// Centro de control (panel/panel.py): igual que el lanzador, con su radio.
+layer-rule {
+    match namespace="^dotmesh-panel$"
+
+    geometry-corner-radius 24
+
+    shadow {
+        on
+        softness 28
+        spread 4
+        offset x=0 y=6
+        color "#00000080"
+    }
+
+    background-effect {
+        blur true
+    }
+}
+
 // Animaciones algo más firmes que las de fábrica: muelles sin rebote y más
 // rígidos para el movimiento, y apertura y cierre cortos. Sin shaders propios,
 // que no tienen garantía de compatibilidad entre versiones de niri.
@@ -310,11 +329,12 @@ binds {
 
     // Lanzadores. Mod+Espacio hace de paleta, como en OmniWM.
     Mod+Space hotkey-overlay-title="Lanzador: fuzzel" { spawn "fuzzel"; }
+    Mod+N       hotkey-overlay-title="Centro de control" { spawn "~/.config/niri/panel/panel.py"; }
     Mod+Shift+T hotkey-overlay-title="Terminal: Ghostty" { spawn "ghostty"; }
     Mod+Escape hotkey-overlay-title="Terminal flotante" { spawn "ghostty" "--gtk-single-instance=false" "--class=com.dotmesh.dropdown"; }
     // Mod+L es el de diario; Alt no está en la capa base del Voyager.
-    Mod+L       hotkey-overlay-title="Bloquear: swaylock" { spawn "swaylock"; }
-    Super+Alt+L hotkey-overlay-title=null { spawn "swaylock"; }
+    Mod+L       hotkey-overlay-title="Bloquear" { spawn "~/.config/niri/bloqueo.sh"; }
+    Super+Alt+L hotkey-overlay-title=null { spawn "~/.config/niri/bloqueo.sh"; }
 
     // Foco y movimiento. Al llegar al borde pasan a la otra pantalla, como
     // crossesMonitorAtEdge en OmniWM.

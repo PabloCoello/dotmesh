@@ -36,13 +36,14 @@
         "format": "{}"
     },
 
-    // Campana: clic para activar o quitar «no molestar».
+    // Campana: clic para el centro de control; clic derecho para «no molestar».
     "custom/avisos": {
         "exec": "~/.config/waybar/avisos.sh",
         "return-type": "json",
         "interval": "once",
         "signal": 8,
-        "on-click": "~/.config/waybar/avisos.sh toggle"
+        "on-click": "~/.config/niri/panel/panel.py",
+        "on-click-right": "~/.config/waybar/avisos.sh toggle"
     },
 
     "bluetooth": {
