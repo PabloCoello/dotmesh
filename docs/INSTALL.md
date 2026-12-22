@@ -220,6 +220,7 @@ niri solo gestiona las ventanas. Lo demás lo pone cada programa:
 | Notificaciones | `mako-notifier` | muchas aplicaciones fallan sin un servicio de notificaciones |
 | Bloqueo de pantalla | `gtklock` 4, compilado (ver más abajo), y `swaylock` de reserva | Super+L |
 | Centro de control | `python3-gi`, `gir1.2-gtklayershell-0.1`; `wlsunset` es opcional y añade la luz nocturna | Super+N o la campana de la barra |
+| Menú de sesión | las del centro de control | Super+Shift+E o clic derecho en la marca de la barra; Ctrl+Alt+Supr cierra la sesión sin él |
 | Bloqueo por inactividad | `swayidle` | automático: bloquea a los 10 minutos y apaga las pantallas a los 15; no suspende el equipo |
 | Historial del portapapeles | `cliphist`, `wl-clipboard` | Super+C |
 | Fondo de pantalla | `swaybg` | los fondos Reflejo y Deriva; sin él queda un color liso |

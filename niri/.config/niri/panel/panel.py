@@ -248,10 +248,12 @@ class Medida(Gtk.Box):
         self.valor.set_text(t)
 
 
-class Panel(Gtk.ApplicationWindow):
-    def __init__(self, app):
+class Ventana(Gtk.ApplicationWindow):
+    """Ventana flotante con el tema de la pantalla con foco; energia.py la usa.
+    Va en la capa superior para verse también sobre una pantalla completa."""
+
+    def __init__(self, app, nombre):
         super().__init__(application=app)
-        self.set_size_request(440, -1)
         # Fondo transparente: el panel redondeado lo dibuja la CSS.
         visual = self.get_screen().get_rgba_visual()
         if visual:
@@ -259,28 +261,13 @@ class Panel(Gtk.ApplicationWindow):
         self.set_app_paintable(True)
 
         GtkLayerShell.init_for_window(self)
-        GtkLayerShell.set_namespace(self, "dotmesh-panel")
-        GtkLayerShell.set_layer(self, GtkLayerShell.Layer.TOP)
-        for borde in (GtkLayerShell.Edge.TOP, GtkLayerShell.Edge.RIGHT):
-            GtkLayerShell.set_anchor(self, borde, True)
-            GtkLayerShell.set_margin(self, borde, 12)
+        GtkLayerShell.set_namespace(self, nombre)
+        GtkLayerShell.set_layer(self, GtkLayerShell.Layer.OVERLAY)
         GtkLayerShell.set_keyboard_mode(self, GtkLayerShell.KeyboardMode.ON_DEMAND)
         self.elegir_pantalla()
 
         self.connect("key-press-event", self.tecla)
         self.connect("focus-out-event", self.sin_foco)
-
-        self.cuerpo = caja(True, 18)
-        self.cuerpo.get_style_context().add_class("panel")
-        self.add(self.cuerpo)
-        self.conexiones()
-        self.niveles()
-        self.musica()
-        self.medidas()
-        self.lista_avisos()
-        self.show_all()
-        self.set_focus(None)     # sin marca de foco hasta que se use el tabulador
-        self.pintar_musica()
 
     def elegir_pantalla(self):
         """Pantalla con foco según niri; GTK 3 no conoce los conectores."""
@@ -307,6 +294,27 @@ class Panel(Gtk.ApplicationWindow):
             self.close()
             return True
         return False
+
+
+class Panel(Ventana):
+    def __init__(self, app):
+        super().__init__(app, "dotmesh-panel")
+        self.set_size_request(440, -1)
+        for borde in (GtkLayerShell.Edge.TOP, GtkLayerShell.Edge.RIGHT):
+            GtkLayerShell.set_anchor(self, borde, True)
+            GtkLayerShell.set_margin(self, borde, 12)
+
+        self.cuerpo = caja(True, 18)
+        self.cuerpo.get_style_context().add_class("panel")
+        self.add(self.cuerpo)
+        self.conexiones()
+        self.niveles()
+        self.musica()
+        self.medidas()
+        self.lista_avisos()
+        self.show_all()
+        self.set_focus(None)     # sin marca de foco hasta que se use el tabulador
+        self.pintar_musica()
 
     def conexiones(self):
         def si(x): return "on" if x else "off"
@@ -457,9 +465,9 @@ class Panel(Gtk.ApplicationWindow):
 
 
 class App(Gtk.Application):
-    def __init__(self):
-        super().__init__(application_id="com.dotmesh.panel")
-        self.panel = None
+    def __init__(self, nombre, ventana):
+        super().__init__(application_id=nombre)
+        self.ventana, self.panel = ventana, None
 
     def do_activate(self):
         if self.panel:          # segunda llamada: cierra
@@ -469,9 +477,9 @@ class App(Gtk.Application):
         css.load_from_path(os.path.join(AQUI, "panel.css"))
         Gtk.StyleContext.add_provider_for_screen(
             Gdk.Screen.get_default(), css, Gtk.STYLE_PROVIDER_PRIORITY_USER)
-        self.panel = Panel(self)
+        self.panel = self.ventana(self)
         self.panel.connect("destroy", lambda _: self.quit())
 
 
 if __name__ == "__main__":
-    sys.exit(App().run([]))
+    sys.exit(App("com.dotmesh.panel", Panel).run([]))

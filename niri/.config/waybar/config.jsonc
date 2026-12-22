@@ -22,11 +22,13 @@
         "modules": ["custom/cpu", "bluetooth", "network", "pulseaudio", "battery", "custom/avisos"]
     },
 
-    // La marca de deriva la pone style.css como imagen de fondo.
+    // La marca de deriva la pone style.css como imagen de fondo. Clic para el
+    // lanzador; clic derecho para el menú de sesión.
     "custom/marca": {
         "format": " ",
         "tooltip": false,
-        "on-click": "fuzzel"
+        "on-click": "fuzzel",
+        "on-click-right": "~/.config/niri/panel/energia.py"
     },
 
     // waybar no tiene módulo de historial: cpu.sh guarda ocho muestras.

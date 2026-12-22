@@ -181,9 +181,9 @@ layer-rule {
     }
 }
 
-// Centro de control (panel/panel.py): igual que el lanzador, con su radio.
+// Centro de control y menú de sesión (panel/): igual que el lanzador, con su radio.
 layer-rule {
-    match namespace="^dotmesh-panel$"
+    match namespace="^dotmesh-(panel|energia)$"
 
     geometry-corner-radius 24
 
@@ -434,7 +434,8 @@ binds {
     // por ejemplo) se queda con los atajos. Mod+Esc es la terminal flotante.
     Mod+Shift+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 
-    Mod+Shift+E { quit; }
+    // Ctrl+Alt+Supr conserva la salida de niri, que no depende del menú.
+    Mod+Shift+E hotkey-overlay-title="Apagar, reiniciar o cerrar sesión" { spawn "~/.config/niri/panel/energia.py"; }
     Ctrl+Alt+Delete { quit; }
     Mod+Shift+P { power-off-monitors; }
 }
