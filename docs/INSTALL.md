@@ -254,11 +254,15 @@ sudo apt install meson ninja-build scdoc wayland-protocols libgtkmm-3.0-dev \
   libxkbregistry-dev libhowardhinnant-date-dev libgirepository1.0-dev
 ```
 
+La barra enseña en cada escritorio su número y los iconos de sus aplicaciones.
+Waybar 0.16.0 oculta el número al activar los iconos y los dibuja borrosos en
+pantallas con escala 2; el parche de `scripts/patches/` corrige ambas cosas.
 Meson descarga el código de `fmt`, `spdlog` y `gtk-layer-shell` y lo incluye en
-el binario:
+el binario. Ejecuta los comandos desde la raíz de dotmesh:
 
 ```bash
 git clone --branch 0.16.0 --depth 1 https://github.com/Alexays/Waybar.git ~/src/Waybar
+git -C ~/src/Waybar apply "$PWD/scripts/patches/waybar-0.16.0-iconos-escritorio.patch"
 cd ~/src/Waybar
 meson subprojects download fmt spdlog gtk-layer-shell
 meson setup build --prefix=/usr/local --buildtype=release \

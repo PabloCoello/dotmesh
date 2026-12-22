@@ -1,0 +1,8 @@
+# Da nombre e icono en la barra a la terminal flotante de niri (Mod+Esc). No
+# aparece en el lanzador.
+[Desktop Entry]
+Type=Application
+Name=Terminal flotante
+Exec=ghostty --gtk-single-instance=false --class=com.dotmesh.dropdown
+Icon=com.mitchellh.ghostty
+NoDisplay=true

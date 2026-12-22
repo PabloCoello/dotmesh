@@ -175,7 +175,7 @@ esta paleta. `make niri-config` los enlaza desde el paquete `niri/`.
 | Pieza | Fichero | Qué aplica |
 |---|---|---|
 | Compositor | `niri/.config/niri/config.kdl` | huecos de 12 px, anillo de foco teal de 2 px (rose si la ventana pide atención), sin bordes, sombra neutra en lugar de filos, esquinas de 12 px, lienzo Ink-0 y vista general sobre `#0c0c0c` |
-| Barra | `niri/.config/waybar/` | barra flotante Ink-1 con filo `#2e2e2e` y esquinas de 12 px, JetBrains Mono; escritorios como puntos (el enfocado en teal), hora al centro y estado en grafito. Color solo de señal: carga sage, batería baja gold o rose, sin red rose |
+| Barra | `niri/.config/waybar/` | barra flotante Ink-1 con filo `#2e2e2e` y esquinas de 12 px, JetBrains Mono; cada escritorio con su número y los iconos de sus aplicaciones, atenuados salvo en el visible (número en teal y trazo teal bajo la ventana con foco), hora al centro y estado en grafito. Color solo de señal: carga sage, batería baja gold o rose, sin red rose |
 | Lanzador | `niri/.config/fuzzel/fuzzel.ini` | panel Ink-1, prompt y coincidencias en teal, selección Ink-3 |
 | Notificaciones | `niri/.config/mako/config` | tarjeta Ink-1 con filo grafito; las críticas, con filo rose y sin caducidad |
 | Indicador | `niri/.config/niri/osd.sh` y la regla `[app-name=dotmesh-osd]` de mako | píldora Ink-1 abajo, al centro, al cambiar volumen, micrófono o brillo; el valor se lee en el relleno Ink-3 y dura segundo y medio |

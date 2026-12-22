@@ -342,7 +342,9 @@ health:
 		if [ -z "$$wb" ]; then \
 			echo "  --  waybar (niri; ver docs/INSTALL.md)"; \
 		elif grep -aq 'niri/workspaces' "$$wb"; then \
-			echo "  ok  waybar con módulos de niri ($$wb)"; \
+			grep -aq 'show-label' "$$wb" \
+				&& echo "  ok  waybar con módulos de niri y parche de iconos ($$wb)" \
+				|| echo "  --  waybar sin el parche de iconos ($$wb; ver docs/INSTALL.md)"; \
 		else \
 			echo "  --  waybar sin módulos de niri ($$wb; compílalo, ver docs/INSTALL.md)"; \
 		fi; \
