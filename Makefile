@@ -335,9 +335,17 @@ health:
 		else \
 			echo "  --  configuración de niri sin enlazar (corre 'make niri-config')"; \
 		fi; \
-		for t in fuzzel waybar mako swaylock swaybg xwayland-satellite; do \
+		for t in fuzzel mako swaylock swaybg xwayland-satellite; do \
 			command -v $$t >/dev/null && echo "  ok  $$t (niri)" || echo "  --  $$t (niri; ver docs/INSTALL.md)"; \
 		done; \
+		wb=$$(command -v waybar || true); \
+		if [ -z "$$wb" ]; then \
+			echo "  --  waybar (niri; ver docs/INSTALL.md)"; \
+		elif grep -aq 'niri/workspaces' "$$wb"; then \
+			echo "  ok  waybar con módulos de niri ($$wb)"; \
+		else \
+			echo "  --  waybar sin módulos de niri ($$wb; compílalo, ver docs/INSTALL.md)"; \
+		fi; \
 		[ -x /usr/libexec/polkit-mate-authentication-agent-1 ] \
 			&& echo "  ok  agente de polkit (niri)" \
 			|| echo "  --  agente de polkit (niri; sudo apt install mate-polkit)"; \

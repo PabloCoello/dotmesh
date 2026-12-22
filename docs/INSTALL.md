@@ -155,6 +155,28 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 . "$HOME/.cargo/env"
 ```
 
+Las dependencias necesitan que `noble-updates` esté activado en los
+repositorios de apt. Sin él, los paquetes `-dev` piden versiones distintas de
+las bibliotecas ya instaladas y apt rechaza la instalación por dependencias
+incumplidas. Comprueba que aparece:
+
+```bash
+apt-cache policy | grep noble-updates
+```
+
+Si el comando no devuelve nada, añade el repositorio:
+
+```bash
+sudo tee /etc/apt/sources.list.d/noble-updates.sources >/dev/null <<'EOF'
+Types: deb
+URIs: http://es.archive.ubuntu.com/ubuntu/
+Suites: noble-updates
+Components: main restricted universe multiverse
+Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+EOF
+sudo apt update
+```
+
 Dependencias de compilación (la lista de la guía oficial para Ubuntu 24.04):
 
 ```bash
@@ -194,7 +216,7 @@ niri solo gestiona las ventanas. Lo demás lo pone cada programa:
 | Pieza | Programa | Para qué |
 |---|---|---|
 | Lanzador | `fuzzel` | abrir aplicaciones con Super+Espacio |
-| Barra | `waybar` | escritorios, reloj, red y sonido |
+| Barra | `waybar` 0.16.0, compilado (ver más abajo) | escritorios, reloj, red y sonido |
 | Notificaciones | `mako-notifier` | muchas aplicaciones fallan sin un servicio de notificaciones |
 | Bloqueo de pantalla | `swaylock` | Super+L |
 | Fondo de pantalla | `swaybg` | el fondo de contornos; sin él queda el lienzo liso |
@@ -204,7 +226,7 @@ niri solo gestiona las ventanas. Lo demás lo pone cada programa:
 | Indicador de volumen y brillo | `libnotify-bin` | `osd.sh` enseña el valor en un aviso de mako; el brillo se cambia por logind, sin paquetes añadidos |
 
 ```bash
-sudo apt install fuzzel waybar mako-notifier swaylock swaybg mate-polkit \
+sudo apt install fuzzel mako-notifier swaylock swaybg mate-polkit \
   xdg-desktop-portal-gnome xdg-desktop-portal-gtk gnome-keyring playerctl \
   libnotify-bin
 ```
@@ -220,10 +242,41 @@ curl -fL https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBra
 fc-cache -f
 ```
 
-La configuración de niri no arranca waybar: el paquete de Ubuntu deja activado
-`waybar.service` para la sesión gráfica. Si la barra no aparece al entrar,
-compruébalo con `systemctl --user is-enabled waybar.service` y actívalo con
-`systemctl --user enable --now waybar.service`.
+Waybar también se compila. Ubuntu 24.04 trae la versión 0.9.24, que no incluye
+los módulos de niri, y la barra de dotmesh los usa para los escritorios, el
+título de la ventana y el idioma del teclado. Estas dependencias se suman a las
+del paso 1:
+
+```bash
+sudo apt install meson ninja-build scdoc wayland-protocols libgtkmm-3.0-dev \
+  libjsoncpp-dev libsigc++-2.0-dev libnl-3-dev libnl-genl-3-dev libpulse-dev \
+  libplayerctl-dev libdbusmenu-gtk3-dev libupower-glib-dev \
+  libxkbregistry-dev libhowardhinnant-date-dev libgirepository1.0-dev
+```
+
+Meson descarga el código de `fmt`, `spdlog` y `gtk-layer-shell` y lo incluye en
+el binario:
+
+```bash
+git clone --branch 0.16.0 --depth 1 https://github.com/Alexays/Waybar.git ~/src/Waybar
+cd ~/src/Waybar
+meson subprojects download fmt spdlog gtk-layer-shell
+meson setup build --prefix=/usr/local --buildtype=release \
+  -Dtests=disabled -Dcava=disabled -Dgps=disabled -Dwireplumber=disabled \
+  -Dniri=true -Dmpris=enabled -Dpipewire=enabled -Dpulseaudio=enabled \
+  -Dlibnl=enabled -Ddbusmenu-gtk=enabled -Dupower_glib=enabled
+ninja -C build
+sudo install -Dm755 build/waybar         /usr/local/bin/waybar
+sudo install -Dm644 build/waybar.service /etc/systemd/user/waybar.service
+systemctl --user daemon-reload
+systemctl --user enable waybar.service
+```
+
+La configuración de niri no arranca waybar, porque de eso se encarga
+`waybar.service` al abrir la sesión gráfica. Si el paquete `waybar` de Ubuntu
+está instalado, puede quedarse: el binario de `/usr/local/bin` y el servicio de
+`/etc/systemd/user` tienen prioridad sobre los suyos. Para volver a la versión
+de Ubuntu, borra esos dos ficheros y repite el `daemon-reload`.
 
 La configuración arranca el agente de polkit desde
 `/usr/libexec/polkit-mate-authentication-agent-1`. Si `make health` no lo
@@ -244,7 +297,7 @@ arranca solo cuando una de ellas lo pide, siempre que esté en el `PATH`. Ubuntu
 
 ```bash
 sudo apt install xwayland libxcb1-dev libxcb-cursor-dev
-git clone --depth 1 https://github.com/Supreeeme/xwayland-satellite.git ~/src/xwayland-satellite
+git clone --branch v0.8.3 --depth 1 https://github.com/Supreeeme/xwayland-satellite.git ~/src/xwayland-satellite
 cd ~/src/xwayland-satellite
 cargo build --release --locked
 install -Dm755 target/release/xwayland-satellite ~/.local/bin/xwayland-satellite
@@ -261,9 +314,23 @@ make health          # comprueba niri, su configuración y las piezas del paso 2
 ```
 
 Cierra la sesión de GNOME, elige **niri** en la rueda de la pantalla de inicio
-y entra. Dentro, `niri msg outputs` da los nombres de las pantallas, para fijar
-su posición en el bloque `output` de la configuración. Super+H muestra los
-atajos principales.
+y entra. La sesión empieza con el escritorio vacío: Super+Espacio abre el
+lanzador, Super+Shift+T una terminal y Super+H muestra los atajos principales.
+
+`niri msg outputs` da los nombres, los modos y la posición de las pantallas. La
+disposición común va en los bloques `output` de `niri/.config/niri/config.kdl`.
+Lo que solo valga para una máquina va en `~/.config/niri/pantallas-local.kdl`,
+que queda fuera del repositorio y tiene prioridad. Hace falta, por ejemplo, con
+el Samsung Odyssey G80HS: es 6K, pero anuncia 4K como modo preferido y niri
+elige ese si no se le indica otro.
+
+```kdl
+output "Samsung Electric Company Odyssey G80HS HNAL500017" {
+    mode "6144x3456@59.994"
+    scale 2
+    position x=0 y=0
+}
+```
 
 Qué atajos usa la configuración y cómo se corresponden con OmniWM está en
 [TECLADO.md](TECLADO.md).

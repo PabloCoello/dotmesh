@@ -224,8 +224,8 @@ environment {
 // (una imagen propia de la máquina, fuera del repositorio), manda sobre los
 // contornos.
 spawn-sh-at-startup "command -v swaybg >/dev/null || exit 0; d=~/.local/share/backgrounds; f=$d/fondo.png; [ -e $f ] || f=$d/dotmesh-contornos.png; exec swaybg -m fill -i $f"
-// waybar no va aquí: el paquete de Ubuntu activa waybar.service en
-// graphical-session.target y arrancarlo también desde niri duplica la barra.
+// waybar no va aquí: waybar.service (docs/INSTALL.md) lo arranca con
+// graphical-session.target, y arrancarlo también desde niri duplica la barra.
 spawn-at-startup "mako"
 spawn-at-startup "/usr/libexec/polkit-mate-authentication-agent-1"
 
