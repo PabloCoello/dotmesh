@@ -1,8 +1,8 @@
 #!/usr/bin/env bash
 # niri-config.sh
 # Enlaza el paquete niri/ de dotmesh: la configuración de niri y el tema de
-# su escritorio (waybar, mako, fuzzel, swaylock). Enlaza también el fondo de
-# malla Ink del paquete gnome/. Idempotente. No-op fuera de Linux y en WSL.
+# su escritorio (waybar, mako, fuzzel, swaylock, fondos y la fuente Figtree).
+# Idempotente. No-op fuera de Linux y en WSL.
 # No instala niri ni sus piezas: eso está en docs/INSTALL.md.
 #
 # niri escribe su configuración por defecto la primera vez que arranca. Si ya
@@ -13,8 +13,6 @@ set -e
 
 DOTMESH="$(cd "$(dirname "$0")/.." && pwd)"
 TARGET="$HOME/.config/niri/config.kdl"
-WALLPAPER_SRC="$DOTMESH/gnome/.local/share/backgrounds/dotmesh-mesh-ink.png"
-WALLPAPER="$HOME/.local/share/backgrounds/dotmesh-mesh-ink.png"
 
 if [ "$(uname -s)" != "Linux" ]; then
     echo "  ok  niri-config solo aplica en Linux; no-op aquí"
@@ -31,7 +29,7 @@ fi
 
 BACKUP_DIR="$HOME/dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
 cd "$DOTMESH/niri"
-find . -type f | sed 's|^\./||' | while read -r rel; do
+find . -type f -not -path './scripts/*' -not -name .stow-local-ignore | sed 's|^\./||' | while read -r rel; do
     dest="$HOME/$rel"
     if [ -e "$dest" ] && [ ! -L "$dest" ]; then
         mkdir -p "$BACKUP_DIR/$(dirname "$rel")"
@@ -44,11 +42,8 @@ cd "$DOTMESH"
 stow --no-folding -d "$DOTMESH" -t "$HOME" niri
 echo "  ok  niri, waybar, mako, fuzzel y swaylock enlazados a dotmesh"
 
-if [ -e "$WALLPAPER_SRC" ] && [ ! -e "$WALLPAPER" ]; then
-    mkdir -p "$(dirname "$WALLPAPER")"
-    # Relativo, como los de stow: así make gnome-rice lo reconoce como suyo.
-    ln -sr "$WALLPAPER_SRC" "$WALLPAPER"
-    echo "  ok  fondo de malla Ink enlazado en $WALLPAPER"
+if command -v fc-cache >/dev/null; then
+    fc-cache "$HOME/.local/share/fonts" || echo "  --  fc-cache ha fallado: Figtree puede no verse hasta la próxima sesión"
 fi
 
 if command -v niri >/dev/null; then

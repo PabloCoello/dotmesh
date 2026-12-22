@@ -219,7 +219,7 @@ niri solo gestiona las ventanas. Lo demás lo pone cada programa:
 | Barra | `waybar` 0.16.0, compilado (ver más abajo) | escritorios, reloj, red y sonido |
 | Notificaciones | `mako-notifier` | muchas aplicaciones fallan sin un servicio de notificaciones |
 | Bloqueo de pantalla | `swaylock` | Super+L |
-| Fondo de pantalla | `swaybg` | el fondo de contornos; sin él queda el lienzo liso |
+| Fondo de pantalla | `swaybg` | los fondos Reflejo y Deriva; sin él queda un color liso |
 | Agente de polkit | `mate-polkit` | pide la contraseña cuando una aplicación gráfica necesita permisos de administrador |
 | Portales | `xdg-desktop-portal-gnome`, `xdg-desktop-portal-gtk`, `gnome-keyring` | compartir pantalla, diálogos de abrir fichero y llavero de contraseñas |
 | Sonido y multimedia | `wireplumber`, `playerctl` | las teclas de volumen y reproducción de la capa Meta |
@@ -231,9 +231,9 @@ sudo apt install fuzzel mako-notifier swaylock swaybg mate-polkit \
   libnotify-bin
 ```
 
-La barra, el lanzador y los avisos piden la fuente `JetBrainsMono Nerd Font`,
-que Ubuntu no empaqueta. Sin ella se ven con la monoespaciada del sistema y sin
-iconos. Se instala para el usuario desde la publicación de Nerd Fonts:
+El texto de la barra, el lanzador y los avisos usa Figtree, que instala
+`make niri-config`. Los iconos salen de `JetBrainsMono Nerd Font`, que Ubuntu no
+empaqueta; sin ella no se ven. Se instala para el usuario desde la publicación de Nerd Fonts:
 
 ```bash
 mkdir -p ~/.local/share/fonts/JetBrainsMonoNerd
@@ -243,8 +243,7 @@ fc-cache -f
 ```
 
 Waybar también se compila. Ubuntu 24.04 trae la versión 0.9.24, que no incluye
-los módulos de niri, y la barra de dotmesh los usa para los escritorios, el
-título de la ventana y el idioma del teclado. Estas dependencias se suman a las
+los módulos de niri, y la barra de dotmesh los usa para los escritorios. Estas dependencias se suman a las
 del paso 1:
 
 ```bash
@@ -288,7 +287,7 @@ encuentra, busca la ruta con `dpkg -L mate-polkit | grep agent` y corrígela en
 `niri/.config/niri/config.kdl`.
 
 El paquete `niri/` trae también la configuración de waybar, mako, fuzzel y
-swaylock con el tema dotmesh; `make niri-config` la enlaza junto a la de niri.
+swaylock, los fondos y la fuente; `make niri-config` lo enlaza junto a la de niri.
 El detalle está en [DESIGN.md](DESIGN.md), «Escritorio niri».
 
 Con una gráfica NVIDIA, instala además este perfil del controlador. Sin él, niri

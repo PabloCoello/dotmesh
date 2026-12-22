@@ -1,35 +1,37 @@
-# Bloqueo de pantalla (Super+L) con el tema dotmesh (docs/DESIGN.md):
-# fondo de malla Ink, anillo grafito, teal al teclear, blue al verificar y
-# rose si la contraseña falla.
+# Bloqueo de pantalla (Super+L) con el tema del escritorio (docs/DESIGN.md,
+# «Escritorio niri»): fondo Deriva, anillo claro, naranja al teclear, teal al
+# verificar y rojo si la contraseña falla. swaylock solo distingue pantallas
+# por conector: DP-6 es el LG vertical; las demás usan la imagen apaisada.
 
-image=~/.local/share/backgrounds/dotmesh-mesh-ink.png
+image=~/.local/share/backgrounds/deriva-h.jpg
+image=DP-6:~/.local/share/backgrounds/deriva-v.jpg
 scaling=fill
-color=121212
+color=071B21
 
-font=JetBrainsMono Nerd Font
-font-size=16
+font=Figtree
+font-size=20
 indicator-radius=96
 indicator-thickness=4
 indicator-caps-lock
 show-failed-attempts
 ignore-empty-password
 
-inside-color=181818e6
-inside-clear-color=181818e6
-inside-caps-lock-color=181818e6
-inside-ver-color=181818e6
-inside-wrong-color=181818e6
+inside-color=071b21d9
+inside-clear-color=071b21d9
+inside-caps-lock-color=071b21d9
+inside-ver-color=071b21d9
+inside-wrong-color=071b21d9
 
-ring-color=2e2e2e
-ring-clear-color=9e9e9e
-ring-caps-lock-color=E3C58A
-ring-ver-color=8FB4E3
-ring-wrong-color=E59A9A
+ring-color=ffffff33
+ring-clear-color=B4CACB
+ring-caps-lock-color=FFC06E
+ring-ver-color=4FD1C0
+ring-wrong-color=FF5F6D
 
-key-hl-color=6CB6B0
-bs-hl-color=E59A9A
-caps-lock-key-hl-color=E3C58A
-caps-lock-bs-hl-color=E59A9A
+key-hl-color=FF9A5C
+bs-hl-color=FF5F6D
+caps-lock-key-hl-color=FFC06E
+caps-lock-bs-hl-color=FF5F6D
 
 line-color=00000000
 line-clear-color=00000000
@@ -38,11 +40,11 @@ line-ver-color=00000000
 line-wrong-color=00000000
 separator-color=00000000
 
-text-color=cecece
-text-clear-color=9e9e9e
-text-caps-lock-color=E3C58A
-text-ver-color=8FB4E3
-text-wrong-color=E59A9A
+text-color=ffffff
+text-clear-color=B4CACB
+text-caps-lock-color=FFC06E
+text-ver-color=4FD1C0
+text-wrong-color=FF5F6D
 layout-bg-color=00000000
 layout-border-color=00000000
-layout-text-color=9e9e9e
+layout-text-color=B4CACB

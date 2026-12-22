@@ -50,6 +50,16 @@ output "Samsung Electric Company Odyssey G80HS HNAL500017" {
 output "LG Electronics LG SDQHD 204NTVS2F111" {
     scale 1.25
     position x=-2048 y=-576
+
+    // Su fondo es Deriva, así que el foco va del teal al coral de ese fondo.
+    layout {
+        focus-ring {
+            active-gradient from="#4FD1C0" to="#F58A86" angle=135 in="oklab"
+        }
+        tab-indicator {
+            active-gradient from="#4FD1C0" to="#F58A86" angle=135 in="oklab"
+        }
+    }
 }
 
 output "eDP-1" {
@@ -90,13 +100,14 @@ layout {
     }
     default-column-width { proportion 0.5; }
 
-    // Colores de docs/DESIGN.md: teal para el foco y grafito para el resto.
-    // El anillo es fino para que el foco se lea sin que el cromo grite.
+    // Tema del escritorio (docs/DESIGN.md, «Escritorio niri»): el foco lleva
+    // el degradado del fondo, del dorado al coral. Las demás ventanas, un filo
+    // blanco casi transparente.
     focus-ring {
-        width 2
-        active-color "#6CB6B0"
-        inactive-color "#424242"
-        urgent-color "#E59A9A"
+        width 3
+        active-gradient from="#FFD08A" to="#F27482" angle=135 in="oklab"
+        inactive-color "#FFFFFF24"
+        urgent-color "#FF5F6D"
     }
 
     border {
@@ -124,13 +135,13 @@ layout {
         gap 6
         width 4
         corner-radius 2
-        active-color "#6CB6B0"
-        inactive-color "#424242"
-        urgent-color "#E59A9A"
+        active-gradient from="#FFD08A" to="#F27482" angle=135 in="oklab"
+        inactive-color "#FFFFFF40"
+        urgent-color "#FF5F6D"
     }
 
     insert-hint {
-        color "#6CB6B040"
+        color "#FF9A5C40"
     }
 }
 
@@ -138,7 +149,7 @@ layout {
 // de pantalla dentro de él (regla de capa de abajo).
 overview {
     zoom 0.45
-    backdrop-color "#0c0c0c"
+    backdrop-color "#07232E"
 }
 
 layer-rule {
@@ -146,17 +157,15 @@ layer-rule {
     place-within-backdrop true
 }
 
-// Barra, lanzador y avisos: la misma sombra y el mismo radio que las
-// ventanas, y desenfoque del fondo detrás. El desenfoque va en modo xray (el
-// predeterminado): niri desenfoca el fondo una sola vez y lo reutiliza. Para
-// que se note, las tres piezas son translúcidas (0,80) en su propia
-// configuración. Los nombres de capa salen de `niri msg layers`.
+// Lanzador: panel translúcido con el fondo desenfocado detrás. El desenfoque
+// va en modo xray (el predeterminado): niri desenfoca el fondo una sola vez y
+// lo reutiliza. La barra y los avisos no entran: su superficie es mayor que lo
+// que se ve (huecos entre islas, márgenes entre avisos) y niri desenfocaría
+// también lo transparente. Los nombres de capa salen de `niri msg layers`.
 layer-rule {
-    match namespace="^waybar$"
     match namespace="^launcher$"
-    match namespace="^notifications$"
 
-    geometry-corner-radius 12
+    geometry-corner-radius 18
 
     // Las sombras de capa no heredan las de layout: se repiten los valores.
     shadow {
@@ -195,10 +204,10 @@ animations {
     }
 }
 
-// Esquinas redondeadas (12 px, las mismas que la barra, fuzzel y mako) y
-// recorte del contenido a ese contorno.
+// Esquinas redondeadas (16 px; los paneles, 18) y recorte del contenido a ese
+// contorno.
 window-rule {
-    geometry-corner-radius 12
+    geometry-corner-radius 16
     clip-to-geometry true
 }
 
@@ -208,6 +217,11 @@ window-rule {
 window-rule {
     match is-focused=false
     opacity 0.90
+
+    // Sin desenfoque, los trazos del fondo se cuelan entre el texto.
+    background-effect {
+        blur true
+    }
 }
 
 // Brave recuerda que estaba maximizado y se abre pegado a la barra y a los
@@ -239,16 +253,13 @@ environment {
 // Barra, notificaciones y agente de polkit. Ver docs/INSTALL.md, «niri en
 // Ubuntu 24.04». xwayland-satellite no va aquí: niri lo arranca solo cuando
 // una aplicación X11 lo necesita, si está en el PATH.
-// Fondo: contornos ondulados casi negros (#1b1b1b sobre #0f0f0f), pensados
-// para verse solo en los huecos entre ventanas. swaybg es opcional; sin él
-// queda el lienzo liso de layout.background-color. La malla Ink sigue siendo
-// el fondo del bloqueo (swaylock). Si existe ~/.local/share/backgrounds/fondo.png
-// (una imagen propia de la máquina, fuera del repositorio), manda sobre los
-// contornos.
-spawn-sh-at-startup "command -v swaybg >/dev/null || exit 0; d=~/.local/share/backgrounds; f=$d/fondo.png; [ -e $f ] || f=$d/dotmesh-contornos.png; exec swaybg -m fill -i $f"
+// Fondo: fondo.sh pone Reflejo en el Samsung y Deriva en el LG. swaybg es
+// opcional; sin él queda el color de overview.
+spawn-at-startup "~/.config/niri/fondo.sh"
 // waybar no va aquí: waybar.service (docs/INSTALL.md) lo arranca con
 // graphical-session.target, y arrancarlo también desde niri duplica la barra.
-spawn-at-startup "mako"
+// mako no va aquí: su paquete trae un servicio de usuario que arranca con la
+// sesión, y lanzarlo también desde niri dejaba el servicio en error.
 spawn-at-startup "/usr/libexec/polkit-mate-authentication-agent-1"
 
 // Conmutador de ventanas recientes. La tecla «Ventana→» del Voyager manda
@@ -257,6 +268,13 @@ spawn-at-startup "/usr/libexec/polkit-mate-authentication-agent-1"
 // binds quita los de serie, así que Alt+Tab se repite aquí. Mod+Tab sigue
 // siendo «ventana anterior» en los binds generales.
 recent-windows {
+    highlight {
+        active-color "#FF9A5C"
+        urgent-color "#FF5F6D"
+        padding 20
+        corner-radius 20
+    }
+
     binds {
         Alt+Tab             { next-window; }
         Alt+Shift+Tab       { previous-window; }

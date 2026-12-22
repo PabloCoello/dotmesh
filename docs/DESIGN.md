@@ -169,22 +169,62 @@ volver a ejecutar `vscode/scripts/install.sh` (ver «Activar y revertir»).
 
 ## Escritorio niri
 
-En Ubuntu con niri, el escritorio lo forman cinco programas y todos beben de
-esta paleta. `make niri-config` los enlaza desde el paquete `niri/`.
+En Ubuntu con niri, el escritorio tiene tema propio. Paper, Ink y Syntax siguen
+mandando en el terminal, el editor y Git; el escritorio que los rodea es más
+colorido y toma sus colores del fondo de pantalla. `make niri-config` enlaza
+todo desde el paquete `niri/`.
+
+### Fondos
+
+`niri/scripts/gen-fondos.py` dibuja los dos fondos a la resolución de cada
+pantalla, y las imágenes están versionadas en `niri/.local/share/backgrounds/`.
+
+- **Reflejo**: un sol sobre un mar de código. Cada trazo del agua mide lo que
+  una palabra de un fichero de Python real. Es el fondo por defecto.
+- **Deriva**: un modelo de deriva y difusión. Las trayectorias acumulan
+  evidencia hasta cruzar el umbral, que hace de horizonte, y la montaña es la
+  densidad de los tiempos de decisión. Va en las pantallas verticales y en el
+  bloqueo.
+
+`fondo.sh` elige la imagen de cada pantalla al arrancar niri. Una imagen propia
+en `~/.local/share/backgrounds/fondo.png` sustituye a las dos.
+
+### Colores
+
+| Token | Reflejo | Deriva | Uso |
+|---|---|---|---|
+| `degradado` | `#FFD08A` → `#FF9A5C` → `#F27482` | `#4FD1C0` → `#FFC06E` → `#F58A86` | foco: anillo de la ventana y escritorio activo |
+| `tinta` | `#1D1512` | `#101B1C` | texto sobre el degradado |
+| `panel` | `#082228` | `#071B21` | islas, lanzador, avisos y bloqueo, con transparencia |
+| `texto-2` | `#BCD0CF` | `#B4CACB` | texto secundario; el principal es blanco |
+
+El anillo de niri solo admite dos colores, así que usa los extremos. mako y
+fuzzel no dibujan degradados y usan el naranja `#FF9A5C`. La alerta es `#FF5F6D`
+(`#FF8A93` cuando es texto). El degradado queda reservado para el foco.
+
+### Forma y tipografía
+
+Las ventanas llevan esquinas de 16 px, los paneles de 18 y las islas de la barra
+son píldoras de 38 px de alto. La interfaz usa **Figtree**, versionada con su
+licencia OFL en `niri/.local/share/fonts/`. JetBrains Mono queda para el
+terminal; en la barra solo aporta los iconos y las columnas del calendario.
+
+### Piezas
 
 | Pieza | Fichero | Qué aplica |
 |---|---|---|
-| Compositor | `niri/.config/niri/config.kdl` | huecos de 12 px, anillo de foco teal de 2 px (rose si la ventana pide atención), sin bordes, sombra neutra en lugar de filos, esquinas de 12 px, lienzo Ink-0 y vista general sobre `#0c0c0c` |
-| Barra | `niri/.config/waybar/` | barra flotante Ink-1 con filo `#2e2e2e` y esquinas de 12 px, JetBrains Mono; cada escritorio con su número y los iconos de sus aplicaciones, atenuados salvo en el visible (número en teal y trazo teal bajo la ventana con foco), hora al centro y estado en grafito. Color solo de señal: carga sage, batería baja gold o rose, sin red rose |
-| Lanzador | `niri/.config/fuzzel/fuzzel.ini` | panel Ink-1, prompt y coincidencias en teal, selección Ink-3 |
-| Notificaciones | `niri/.config/mako/config` | tarjeta Ink-1 con filo grafito; las críticas, con filo rose y sin caducidad |
-| Indicador | `niri/.config/niri/osd.sh` y la regla `[app-name=dotmesh-osd]` de mako | píldora Ink-1 abajo, al centro, al cambiar volumen, micrófono o brillo; el valor se lee en el relleno Ink-3 y dura segundo y medio |
-| Bloqueo | `niri/.config/swaylock/config` | malla Ink de fondo; anillo grafito, teal al teclear, blue al verificar, rose si falla y gold con Bloq Mayús |
-| Fondo | `niri/.local/share/backgrounds/dotmesh-contornos.png` | contornos ondulados `#1b1b1b` sobre `#0f0f0f`, visibles solo en los huecos entre ventanas; los pinta `swaybg` si está instalado |
+| Compositor | `niri/.config/niri/config.kdl` | huecos de 12 px, anillo de foco de 3 px en degradado (el de Deriva en el LG); las ventanas sin foco, al 90 % de opacidad con el fondo desenfocado |
+| Barra | `niri/.config/waybar/` | islas sobre barra transparente: marca y escritorios con los iconos de sus aplicaciones, fecha y hora, y estado; la campana activa «no molestar» |
+| Lanzador | `niri/.config/fuzzel/fuzzel.ini` | panel translúcido con desenfoque, selección naranja |
+| Notificaciones | `niri/.config/mako/config` | tarjeta petróleo; las críticas, con filo de alerta y sin caducidad |
+| Indicador | `niri/.config/niri/osd.sh` y la regla `[app-name=dotmesh-osd]` de mako | píldora abajo, al centro, al cambiar volumen, micrófono o brillo; el valor se lee en el relleno naranja y dura segundo y medio |
+| Bloqueo | `niri/.config/swaylock/config` | fondo Deriva; anillo claro, naranja al teclear, teal al verificar, rojo si falla y ámbar con Bloq Mayús |
 
-El radio de 12 px se repite en ventanas, barra, lanzador y notificaciones para
-que el escritorio tenga una sola forma. Los cambios de waybar se ven al
-guardar; mako se recarga con `makoctl reload` y niri relee su fichero solo.
+El tema Deriva de la barra se aplica por el nombre del conector (`DP-6`). Si el
+LG cambia de puerto, hay que actualizarlo en `waybar/style.css` y en
+`swaylock/config`. Los cambios de estilo de waybar piden
+`systemctl --user restart waybar`; mako se recarga con `makoctl reload` y niri
+relee su fichero solo.
 
 ## Iconografía
 

@@ -1,40 +1,60 @@
-// Barra de niri con el tema dotmesh (docs/DESIGN.md). Barra flotante con los
-// mismos márgenes que los huecos de niri: escritorios y ventana a la
-// izquierda, hora y fecha al centro, estado en una cápsula a la derecha. El
-// color solo marca estado (foco teal, batería cargada sage, baja gold/rose,
-// sin red rose); lo demás es grafito. Estilos en style.css; los recarga solo
-// al guardar. Los cambios de este fichero piden `systemctl --user reload waybar`.
+// Barra de niri en islas (docs/DESIGN.md, «Escritorio niri»): marca y
+// escritorios a la izquierda, fecha y hora al centro, estado a la derecha. La
+// barra es transparente y cada isla lleva su panel. Estilos en style.css; los
+// recarga solo al guardar. Los cambios de este fichero piden
+// `systemctl --user reload waybar`.
 {
     "layer": "top",
     "position": "top",
-    "height": 36,
+    "height": 38,
     "margin-top": 12,
     "margin-left": 12,
     "margin-right": 12,
-    "spacing": 4,
+    "spacing": 10,
     "reload_style_on_change": true,
 
-    "modules-left": ["niri/workspaces", "custom/sep", "niri/window"],
+    "modules-left": ["custom/marca", "niri/workspaces"],
     "modules-center": ["clock"],
     "modules-right": ["mpris", "privacy", "tray", "group/estado"],
 
-    // Cápsula de estado: un solo fondo Ink-3 para CPU, red, sonido y batería.
     "group/estado": {
         "orientation": "inherit",
-        "modules": ["custom/cpu", "network", "pulseaudio", "niri/language", "battery"]
+        "modules": ["custom/cpu", "bluetooth", "network", "pulseaudio", "battery", "custom/avisos"]
     },
 
-    // Filo vertical de un píxel entre los escritorios y la ventana.
-    "custom/sep": {
+    // La marca de deriva la pone style.css como imagen de fondo.
+    "custom/marca": {
         "format": " ",
-        "tooltip": false
+        "tooltip": false,
+        "on-click": "fuzzel"
     },
 
     // waybar no tiene módulo de historial: cpu.sh guarda ocho muestras.
     "custom/cpu": {
         "exec": "~/.config/waybar/cpu.sh",
         "return-type": "json",
-        "format": "󰍛  {}"
+        "format": "{}"
+    },
+
+    // Campana: clic para activar o quitar «no molestar».
+    "custom/avisos": {
+        "exec": "~/.config/waybar/avisos.sh",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 8,
+        "on-click": "~/.config/waybar/avisos.sh toggle"
+    },
+
+    "bluetooth": {
+        "format": "󰂯",
+        "format-connected": "󰂱",
+        "format-off": "󰂲",
+        "format-disabled": "󰂲",
+        "format-no-controller": "",
+        "tooltip-format": "Bluetooth: {status}",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "XDG_CURRENT_DESKTOP=GNOME gnome-control-center bluetooth"
     },
 
     // Cada escritorio, con su número (el de Super+N) y los iconos de sus
@@ -53,37 +73,25 @@
         }
     },
 
-    "niri/window": {
-        // Aplicación en Texto y título en Gris. Del app-id queda el último
-        // tramo: «com.mitchellh.ghostty» se lee «ghostty».
-        "format": "{app_id}|{title}",
-        "rewrite": {
-            "^\\|$": "",
-            "^(?:.*\\.)?([^.|]+)\\|(.*)$": "<span color='#cecece'>$1</span>  $2"
-        },
-        "max-length": 90,
-        "separate-outputs": true
-    },
-
     "clock": {
-        // Hora en 14 px y negrita (style.css); fecha al lado en 12 px y Gris.
-        // La L pide los nombres de día y mes en el idioma de `locale`.
-        "format": "{:L%H:%M  <span size='9pt' weight='normal' color='#9e9e9e'>%a %d %b</span>}",
+        // Fecha en el tono secundario y hora en seminegrita. La L pide los
+        // nombres de día y mes en el idioma de `locale`.
+        "format": "<span color='#BCD0CF'>{0:L%a %d %b}</span>   <span weight='600'>{0:%H:%M}</span>",
         "locale": "es_ES.UTF-8",
-        "tooltip-format": "<tt>{calendar}</tt>",
+        "tooltip-format": "{calendar}",
         "calendar": {
             "mode": "month",
             "weeks-pos": "",
             "format": {
-                "months": "<span color='#cecece'><b>{}</b></span>",
-                "weekdays": "<span color='#9e9e9e'>{}</span>",
-                "days": "<span color='#9e9e9e'>{}</span>",
-                "today": "<span color='#6CB6B0'><b>{}</b></span>"
+                "months": "<span color='#ffffff'><b>{}</b></span>",
+                "weekdays": "<span color='#BCD0CF'>{}</span>",
+                "days": "<span color='#ffffff'>{}</span>",
+                "today": "<span color='#FF9A5C'><b>{}</b></span>"
             }
         }
     },
 
-    // Lo que suena, en gris; desaparece en pausa y sin reproductor.
+    // Lo que suena; desaparece en pausa y sin reproductor.
     "mpris": {
         "format": "󰎆  {title} · {artist}",
         "format-paused": "",
@@ -105,19 +113,14 @@
         ]
     },
 
-    // Distribución de teclado activa (código corto: «es»).
-    "niri/language": {
-        "format": "󰌌  {short}"
-    },
-
     "tray": {
         "icon-size": 15,
         "spacing": 10
     },
 
     "pulseaudio": {
-        "format": "{icon}  {volume}%",
-        "format-muted": "󰝟  mute",
+        "format": "{icon}  {volume} %",
+        "format-muted": "󰝟",
         "format-icons": { "default": ["󰕿", "󰖀", "󰕾"], "headphone": "󰋋" },
         "scroll-step": 5,
         "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
@@ -125,19 +128,18 @@
     },
 
     "network": {
-        "format-wifi": "󰤨  {essid}",
-        "format-ethernet": "󰈀  cable",
-        "format-disconnected": "󰤭  sin red",
+        "format-wifi": "󰤨",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰤭",
         "tooltip-format-wifi": "{essid} · {signalStrength}% · {ipaddr}",
-        "tooltip-format-ethernet": "{ifname} · {ipaddr}",
-        "max-length": 24
+        "tooltip-format-ethernet": "{ifname} · {ipaddr}"
     },
 
     "battery": {
         "states": { "warning": 25, "critical": 10 },
-        "format": "{icon}  {capacity}%",
-        "format-charging": "󰂄  {capacity}%",
-        "format-plugged": "󰚥  {capacity}%",
+        "format": "{icon}  {capacity} %",
+        "format-charging": "󰂄  {capacity} %",
+        "format-plugged": "󰚥  {capacity} %",
         "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"],
         "tooltip-format": "{timeTo}"
     }

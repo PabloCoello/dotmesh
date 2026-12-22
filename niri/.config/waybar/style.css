@@ -1,101 +1,142 @@
-/* Barra dotmesh: cromo monocromo sobre Ink, el color solo como señal.
-   Tokens de docs/DESIGN.md. */
+/* Barra en islas con el tema del escritorio (docs/DESIGN.md, «Escritorio
+   niri»). Cada pantalla toma los colores de su fondo: Reflejo por defecto y
+   Deriva en el LG, que waybar marca con la clase de su conector (DP-6). */
 
-@define-color ink0 #121212;
-@define-color ink1 #181818;
-@define-color ink2 #202020;
-@define-color ink3 #2a2a2a;
-@define-color line #2e2e2e;
-@define-color text #cecece;
-@define-color text2 #9e9e9e;
-@define-color dot #767676;   /* solo puntos: no llega a 4,5:1 para texto */
-@define-color prompt #eaeaea;
-@define-color teal #6CB6B0;
-@define-color sage #A8CBA0;
-@define-color gold #E3C58A;
-@define-color rose #E59A9A;
+@define-color panel rgba(8, 34, 40, 0.72);
+@define-color panel_deriva rgba(7, 27, 33, 0.72);
+@define-color filo rgba(255, 255, 255, 0.10);
+@define-color texto #ffffff;
+@define-color texto2 #BCD0CF;
+@define-color tinta #1d1512;
+@define-color dorado #FFD08A;
+@define-color naranja #FF9A5C;
+@define-color coral #F27482;
+@define-color alerta #FF8A93;
 
 * {
-    font-family: "JetBrainsMono Nerd Font", monospace;
-    font-size: 13px;
+    font-family: "Figtree", "JetBrainsMono Nerd Font", sans-serif;
+    font-feature-settings: "tnum";
+    font-size: 14px;
+    font-weight: 500;
     min-height: 0;
     border: none;
     border-radius: 0;
 }
 
 window#waybar {
-    /* Translúcida para que se note el desenfoque de niri (regla de capa). */
-    background: alpha(@ink1, 0.80);
-    color: @text2;
-    border: 1px solid @line;
-    border-radius: 12px;
+    background: transparent;
+    color: @texto;
 }
 
 tooltip {
-    background: @ink1;
-    border: 1px solid @line;
-    border-radius: 10px;
+    background: rgba(8, 34, 40, 0.96);
+    border: 1px solid @filo;
+    border-radius: 14px;
 }
 
 tooltip label {
-    color: @text;
-    padding: 4px 6px;
+    /* El calendario del reloj se alinea por columnas de ancho fijo. */
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 13px;
+    color: @texto;
+    padding: 6px 8px;
 }
 
-/* Escritorios: número e iconos de sus ventanas. El enfocado va en una cápsula
-   Ink-3 con el número en teal; los demás, apagados para que el color de los
-   iconos no compita con él. El último, vacío, es solo un número tenue. */
+/* Islas */
+#custom-marca,
+#workspaces,
+#clock,
+#mpris,
+#privacy,
+#tray,
+#estado {
+    background: @panel;
+    border: 1px solid @filo;
+    border-radius: 19px;
+}
+
+window#waybar.DP-6 #custom-marca,
+window#waybar.DP-6 #workspaces,
+window#waybar.DP-6 #clock,
+window#waybar.DP-6 #mpris,
+window#waybar.DP-6 #privacy,
+window#waybar.DP-6 #tray,
+window#waybar.DP-6 #estado {
+    background: @panel_deriva;
+}
+
+#custom-marca {
+    min-width: 44px;
+    background-image: url("marca.svg");
+    background-size: 26px 23px;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+window#waybar.DP-6 #custom-marca {
+    background-image: url("marca.svg");
+    background-size: 26px 23px;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Escritorios: número e iconos de sus ventanas. El que tiene el foco va en
+   una píldora con el degradado del fondo; el visible en la otra pantalla, en
+   una píldora blanca tenue; los vacíos, en el tono secundario. */
 #workspaces {
-    margin-left: 5px;
+    padding: 0 3px;
 }
 
 #workspaces button.niri-workspace {
-    margin: 5px 2px;
-    padding: 0 7px;
+    margin: 3px 1px;
+    padding: 0 10px;
     min-width: 10px;
-    border-radius: 8px;
+    border-radius: 15px;
     background: transparent;
     box-shadow: none;
     text-shadow: none;
-    color: @text2;
+    color: @texto;
     transition: background 120ms ease-in-out;
 }
 
-#workspaces button.niri-workspace label {
-    font-size: 12px;
-    font-weight: bold;
-}
-
 #workspaces button.niri-workspace.empty {
-    color: @dot;
-}
-
-/* Visible en su pantalla, pero sin el foco del teclado. */
-#workspaces button.niri-workspace.active {
-    background: @ink2;
-    color: @text;
-}
-
-#workspaces button.niri-workspace.focused {
-    background: @ink3;
-    color: @teal;
-}
-
-#workspaces button.niri-workspace.urgent {
-    color: @rose;
+    color: @texto2;
 }
 
 #workspaces button.niri-workspace:hover {
-    background: @line;
+    background: rgba(255, 255, 255, 0.10);
+}
+
+#workspaces button.niri-workspace.active {
+    background: rgba(255, 255, 255, 0.16);
+    color: @texto;
+}
+
+#workspaces button.niri-workspace.focused {
+    background: linear-gradient(100deg, @dorado, @naranja 52%, @coral);
+    color: @tinta;
+}
+
+window#waybar.DP-6 #workspaces button.niri-workspace.focused {
+    background: linear-gradient(100deg, #4FD1C0, #FFC06E 52%, #F58A86);
+    color: #101b1c;
+}
+
+#workspaces button.niri-workspace.focused label {
+    font-weight: 700;
+}
+
+#workspaces button.niri-workspace.urgent {
+    color: @alerta;
 }
 
 #workspaces button.niri-taskbar-btn {
-    margin: 0 0 0 5px;
-    padding: 0 1px;
+    margin: 0 0 0 6px;
+    padding: 0;
     min-width: 18px;
     background: transparent;
     box-shadow: none;
-    opacity: 0.55;
+    opacity: 0.75;
     transition: opacity 120ms ease-in-out;
 }
 
@@ -104,88 +145,64 @@ tooltip label {
     opacity: 1;
 }
 
-/* La ventana enfocada, con un trazo teal bajo su icono. */
-#workspaces button.niri-taskbar-btn.focused {
-    box-shadow: inset 0 -2px @teal;
+/* La ventana enfocada, con un trazo corto bajo su icono. */
+#workspaces button.focused button.niri-taskbar-btn.focused {
+    background: linear-gradient(@tinta, @tinta) no-repeat 50% 92%;
+    background-size: 10px 2px;
 }
 
-#custom-sep {
-    min-width: 1px;
-    padding: 0;
-    margin: 10px 12px;
-    font-size: 1px;
-    background: @line;
-}
-
-#window {
-    color: @text2;
-}
-
-window#waybar.empty #window {
-    background: transparent;
-}
-
-/* El reloj es el único texto en negrita de la barra. */
 #clock {
-    color: @prompt;
-    font-size: 14px;
-    font-weight: bold;
-}
-
-#tray {
-    padding: 0 10px;
+    padding: 0 18px;
 }
 
 #mpris {
-    padding: 0 10px;
-    font-size: 12px;
-    color: @text2;
+    padding: 0 16px;
+    color: @texto2;
 }
 
-/* Privacidad: color de aviso, porque es algo que conviene no pasar por alto. */
+#tray {
+    padding: 0 14px;
+}
+
+/* Privacidad: micrófono o pantalla en uso. */
 #privacy {
-    padding: 0 6px;
+    padding: 0 10px;
 }
 
 #privacy-item {
     padding: 0 4px;
-    color: @gold;
+    color: @dorado;
 }
 
-/* Cápsula de estado. */
 #estado {
-    margin: 5px 6px 5px 0;
-    padding: 0 4px;
-    background: @ink2;
-    border-radius: 8px;
+    padding: 0 8px;
 }
 
 #custom-cpu,
-#pulseaudio,
+#bluetooth,
 #network,
-#language,
-#battery {
+#pulseaudio,
+#battery,
+#custom-avisos {
     padding: 0 8px;
-    font-size: 12px;
-    color: @text2;
+    color: @texto;
 }
 
-#network.disconnected {
-    color: @rose;
+#custom-cpu,
+#custom-avisos.silencio,
+#bluetooth.off,
+#bluetooth.disabled {
+    color: @texto2;
 }
 
-#battery.charging,
-#battery.plugged,
-#battery.full {
-    color: @sage;
-}
-
+#pulseaudio.muted,
 #battery.warning:not(.charging) {
-    color: @gold;
+    color: @dorado;
 }
 
+#network.disconnected,
 #battery.critical:not(.charging) {
-    color: @rose;
+    color: @alerta;
 }
 
 #tray > .needs-attention {
