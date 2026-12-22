@@ -7,7 +7,7 @@ clic en otra parte lo cierra. El proceso termina al cerrarse: no deja nada en
 memoria.
 
 Dependencias: apt install python3-gi gir1.2-gtklayershell-0.1
-Opcionales: wlsunset (luz nocturna), nvidia-smi (GPU y su memoria).
+Opcionales: wlsunset (luz nocturna), swayidle (mantener activo), nvidia-smi (GPU y su memoria).
 """
 import json
 import os
@@ -34,6 +34,7 @@ AQUI = os.path.dirname(os.path.realpath(__file__))
 # fichero vive en el directorio de la sesión, como los números de mako.
 LIMPIO = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "dotmesh-avisos-vistos")
 LUZ = ["wlsunset", "-T", "4001", "-t", "4000", "-S", "06:00", "-s", "18:00"]
+DESPIERTO = "^systemd-inhibit --what=idle --who=dotmesh "
 MAX_AVISOS = 20
 ALTO_AVISOS = 330
 
@@ -91,6 +92,11 @@ def estado_silencio():
 def estado_luz():
     activa = bool(leer("pgrep", "-x", "-u", str(os.getuid()), "wlsunset"))
     return activa, "Activada" if activa else "Desactivada"
+
+
+def estado_despierto():
+    activo = bool(leer("pgrep", "-f", "-u", str(os.getuid()), DESPIERTO))
+    return activo, "Sin bloqueo automático" if activo else "Se bloquea a los 10 min"
 
 
 def volumen(nodo):
@@ -164,10 +170,10 @@ def nombrar(widget, nombre):
 class Tecla(Gtk.Button):
     """Botón de dos estados que relee el estado real después de pulsarlo."""
 
-    def __init__(self, glifo, nombre, estado, cambiar):
+    def __init__(self, glifo, nombre, estado, cambiar, largo=14):
         super().__init__()
         self.estado, self.cambiar, self.activa = estado, cambiar, False
-        self.detalle = texto("…", "sub", max_width_chars=14)
+        self.detalle = texto("…", "sub", max_width_chars=largo)
         self.add(caja(False, 12, icono(glifo),
                       caja(True, 0, texto(nombre, "fuerte"), self.detalle)))
         self.get_style_context().add_class("tecla")
@@ -311,6 +317,13 @@ class Panel(Gtk.ApplicationWindow):
         def silencio(_):
             leer(os.path.expanduser("~/.config/waybar/avisos.sh"), "toggle")
 
+        def despierto(x):
+            if x:
+                lanzar("systemd-inhibit", "--what=idle", "--who=dotmesh",
+                       "--why=Mantener activo", "sleep", "infinity")
+            else:
+                leer("pkill", "-f", "-u", str(os.getuid()), DESPIERTO)
+
         teclas = [
             Tecla("󰤨", "Wi-Fi", estado_wifi, lambda x: leer("nmcli", "radio", "wifi", si(x))),
             Tecla("󰂯", "Bluetooth", estado_bluetooth, lambda x: leer("bluetoothctl", "power", si(x))),
@@ -318,10 +331,14 @@ class Panel(Gtk.ApplicationWindow):
         ]
         if shutil.which("wlsunset"):
             teclas.append(Tecla("󰖔", "Luz nocturna", estado_luz, luz))
+        if shutil.which("swayidle"):
+            teclas.append(Tecla("󰅶", "Mantener activo", estado_despierto, despierto, largo=26))
         rejilla = Gtk.Grid(column_spacing=10, row_spacing=10, column_homogeneous=True)
         for i, t in enumerate(teclas):
             t.set_hexpand(True)
-            rejilla.attach(t, i % 2, i // 2, 1, 1)
+            # La última ocupa la fila entera si el número es impar.
+            sola = i % 2 == 0 and i == len(teclas) - 1
+            rejilla.attach(t, i % 2, i // 2, 2 if sola else 1, 1)
         self.cuerpo.pack_start(rejilla, False, False, 0)
 
     def niveles(self):

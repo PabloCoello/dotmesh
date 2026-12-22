@@ -275,6 +275,10 @@ environment {
 // Fondo: fondo.sh pone Reflejo en el Samsung y Deriva en el LG. swaybg es
 // opcional; sin él queda el color de overview.
 spawn-at-startup "~/.config/niri/fondo.sh"
+// Bloqueo a los 10 minutos sin uso y pantallas apagadas a los 15 (swayidle).
+spawn-at-startup "~/.config/niri/inactividad.sh"
+// Historial del portapapeles (cliphist), en memoria; se vacía al iniciar sesión.
+spawn-at-startup "~/.config/niri/portapapeles.sh" "vigilar"
 // waybar no va aquí: waybar.service (docs/INSTALL.md) lo arranca con
 // graphical-session.target, y arrancarlo también desde niri duplica la barra.
 // mako no va aquí: su paquete trae un servicio de usuario que arranca con la
@@ -330,6 +334,7 @@ binds {
     // Lanzadores. Mod+Espacio hace de paleta, como en OmniWM.
     Mod+Space hotkey-overlay-title="Lanzador: fuzzel" { spawn "fuzzel"; }
     Mod+N       hotkey-overlay-title="Centro de control" { spawn "~/.config/niri/panel/panel.py"; }
+    Mod+C       hotkey-overlay-title="Historial del portapapeles" { spawn "~/.config/niri/portapapeles.sh"; }
     Mod+Shift+T hotkey-overlay-title="Terminal: Ghostty" { spawn "ghostty"; }
     Mod+Escape hotkey-overlay-title="Terminal flotante" { spawn "ghostty" "--gtk-single-instance=false" "--class=com.dotmesh.dropdown"; }
     // Mod+L es el de diario; Alt no está en la capa base del Voyager.

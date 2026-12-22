@@ -220,6 +220,8 @@ niri solo gestiona las ventanas. Lo demás lo pone cada programa:
 | Notificaciones | `mako-notifier` | muchas aplicaciones fallan sin un servicio de notificaciones |
 | Bloqueo de pantalla | `gtklock` 4, compilado (ver más abajo), y `swaylock` de reserva | Super+L |
 | Centro de control | `python3-gi`, `gir1.2-gtklayershell-0.1`; `wlsunset` es opcional y añade la luz nocturna | Super+N o la campana de la barra |
+| Bloqueo por inactividad | `swayidle` | automático: bloquea a los 10 minutos y apaga las pantallas a los 15; no suspende el equipo |
+| Historial del portapapeles | `cliphist`, `wl-clipboard` | Super+C |
 | Fondo de pantalla | `swaybg` | los fondos Reflejo y Deriva; sin él queda un color liso |
 | Agente de polkit | `mate-polkit` | pide la contraseña cuando una aplicación gráfica necesita permisos de administrador |
 | Portales | `xdg-desktop-portal-gnome`, `xdg-desktop-portal-gtk`, `gnome-keyring` | compartir pantalla, diálogos de abrir fichero y llavero de contraseñas |
@@ -229,7 +231,8 @@ niri solo gestiona las ventanas. Lo demás lo pone cada programa:
 ```bash
 sudo apt install fuzzel mako-notifier swaylock swaybg mate-polkit \
   xdg-desktop-portal-gnome xdg-desktop-portal-gtk gnome-keyring playerctl \
-  libnotify-bin python3-gi gir1.2-gtklayershell-0.1 wlsunset
+  libnotify-bin python3-gi gir1.2-gtklayershell-0.1 wlsunset \
+  swayidle cliphist wl-clipboard
 ```
 
 El texto de la barra, el lanzador y los avisos usa Figtree, que instala

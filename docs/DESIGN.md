@@ -222,6 +222,7 @@ terminal; en la barra solo aporta los iconos y las columnas del calendario.
 | Indicador | `niri/.config/niri/osd.sh` y la regla `[app-name=dotmesh-osd]` de mako | píldora abajo, al centro, al cambiar volumen, micrófono o brillo; el valor se lee en el relleno naranja y dura segundo y medio |
 | Bloqueo | `niri/.config/gtklock/`, que abre `niri/.config/niri/bloqueo.sh` | fondo Deriva, hora y fecha grandes y campo de contraseña con borde en degradado |
 | Bloqueo de reserva | `niri/.config/swaylock/config` | entra si gtklock falta o falla: fondo Deriva; anillo claro, naranja al teclear, teal al verificar, rojo si falla y ámbar con Bloq Mayús |
+| Historial del portapapeles | `niri/.config/niri/portapapeles.sh` | Super+C: lista de fuzzel con el mismo tema que el lanzador; vive en memoria y se vacía al iniciar cada sesión |
 
 El tema Deriva de la barra se aplica por el nombre del conector (`DP-6`). Si el
 LG cambia de puerto, hay que actualizarlo en `waybar/style.css`,

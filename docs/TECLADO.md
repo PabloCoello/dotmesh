@@ -124,6 +124,8 @@ La instalación de niri en Ubuntu 24.04 está en [INSTALL.md](INSTALL.md). Super
 | Meter o sacar la ventana de la columna vecina | sin equivalente | Super+Shift+, / Super+Shift+. |
 | Ventanas de la misma aplicación (tecla «Ventana→») | Cmd+º | Alt+º |
 | Bloquear la pantalla | el del sistema | Super+L |
+| Centro de control | sin equivalente | Super+N |
+| Historial del portapapeles | sin equivalente | Super+C |
 | Lista de atajos | sin equivalente | Super+H |
 | Paleta / lanzador | WM+Espacio | Super+Espacio (fuzzel) |
 | Terminal flotante | WM+Esc | Super+Esc (abre un Ghostty flotante nuevo) |

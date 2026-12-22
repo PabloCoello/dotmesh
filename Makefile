@@ -335,7 +335,7 @@ health:
 		else \
 			echo "  --  configuración de niri sin enlazar (corre 'make niri-config')"; \
 		fi; \
-		for t in fuzzel mako swaylock swaybg xwayland-satellite; do \
+		for t in fuzzel mako swaylock swaybg swayidle cliphist xwayland-satellite; do \
 			command -v $$t >/dev/null && echo "  ok  $$t (niri)" || echo "  --  $$t (niri; ver docs/INSTALL.md)"; \
 		done; \
 		command -v gtklock >/dev/null && [ -r /etc/pam.d/gtklock ] && gtklock --version | grep -q 'v[4-9]\.' \
