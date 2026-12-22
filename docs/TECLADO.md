@@ -110,7 +110,7 @@ La instalación de niri en Ubuntu 24.04 está en [INSTALL.md](INSTALL.md). Super
 | Mover, también a otra pantalla | WM+Shift+flechas | Super+Shift+flechas |
 | Ventana anterior | WM+Tab | Super+Tab |
 | Escritorio anterior / siguiente | WM+PgUp / PgDn | Super+PgUp / PgDn (niri los apila en vertical) |
-| Ir al escritorio N / llevar la ventana | WM+N / WM+Shift+N | Super+N / Super+Shift+N (1-5 en el Samsung, 6-9 en el LG) |
+| Ir al escritorio N / llevar la ventana | WM+N / WM+Shift+N | Super+N / Super+Shift+N (1-5 en el Samsung, 6-9 en el LG; al llevarla, el foco no se mueve) |
 | Escritorio anterior (ida y vuelta) | WM+Shift+Tab | Super+Shift+Tab |
 | Vista general | WM+O | Super+O |
 | Tamaños predefinidos | WM+. / WM+, | Super+. / Super+, |

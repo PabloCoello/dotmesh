@@ -324,7 +324,7 @@ binds {
     Mod+O repeat=false  { toggle-overview; }
 
     // Los números van entre comillas: son nombres, no posiciones, y por eso
-    // valen desde cualquier pantalla.
+    // valen desde cualquier pantalla. focus=false: la ventana se va y el foco se queda.
     // Con Shift, niri reconoce la tecla por su símbolo sin Shift: Mod+Shift+1
     // es la tecla 1 aunque el layout español escriba «!».
     Mod+1 { focus-workspace "1"; }
@@ -336,15 +336,15 @@ binds {
     Mod+7 { focus-workspace "7"; }
     Mod+8 { focus-workspace "8"; }
     Mod+9 { focus-workspace "9"; }
-    Mod+Shift+1 { move-window-to-workspace "1"; }
-    Mod+Shift+2 { move-window-to-workspace "2"; }
-    Mod+Shift+3 { move-window-to-workspace "3"; }
-    Mod+Shift+4 { move-window-to-workspace "4"; }
-    Mod+Shift+5 { move-window-to-workspace "5"; }
-    Mod+Shift+6 { move-window-to-workspace "6"; }
-    Mod+Shift+7 { move-window-to-workspace "7"; }
-    Mod+Shift+8 { move-window-to-workspace "8"; }
-    Mod+Shift+9 { move-window-to-workspace "9"; }
+    Mod+Shift+1 { move-window-to-workspace "1" focus=false; }
+    Mod+Shift+2 { move-window-to-workspace "2" focus=false; }
+    Mod+Shift+3 { move-window-to-workspace "3" focus=false; }
+    Mod+Shift+4 { move-window-to-workspace "4" focus=false; }
+    Mod+Shift+5 { move-window-to-workspace "5" focus=false; }
+    Mod+Shift+6 { move-window-to-workspace "6" focus=false; }
+    Mod+Shift+7 { move-window-to-workspace "7" focus=false; }
+    Mod+Shift+8 { move-window-to-workspace "8" focus=false; }
+    Mod+Shift+9 { move-window-to-workspace "9" focus=false; }
 
     // Tamaño y disposición, con las mismas letras que OmniWM.
     Mod+Period       { switch-preset-column-width; }
