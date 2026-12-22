@@ -291,6 +291,19 @@ El paquete `niri/` trae también la configuración de waybar, mako, fuzzel y
 swaylock con el tema dotmesh; `make niri-config` la enlaza junto a la de niri.
 El detalle está en [DESIGN.md](DESIGN.md), «Escritorio niri».
 
+Con una gráfica NVIDIA, instala además este perfil del controlador. Sin él, niri
+retiene memoria de vídeo que ya no usa: unos 100 MB pasan a ser más de 1 GB. Se
+aplica al volver a entrar en la sesión:
+
+```bash
+sudo install -Dm644 scripts/nvidia/50-niri-memoria-de-video.json \
+  /etc/nvidia/nvidia-application-profiles-rc.d/50-niri-memoria-de-video.json
+```
+
+Si las ventanas parpadean al cambiar de tamaño, mira con `nvidia-smi` cuánta
+memoria queda libre. Un modelo local puede ocuparla casi entera, y entonces el
+kernel registra «Failed to allocate NVKMS memory» (`journalctl -k`).
+
 ### 3. Aplicaciones X11
 
 Las aplicaciones que solo hablan X11 necesitan `xwayland-satellite`. niri lo
