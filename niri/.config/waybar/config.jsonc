@@ -38,11 +38,14 @@
     },
 
     // Cada escritorio, con su número (el de Super+N) y los iconos de sus
-    // ventanas en el orden de las columnas. Clic en el número: va al
+    // ventanas en el orden de las columnas. Los números son únicos entre
+    // pantallas (config.kdl de niri); keep-named oculta el escritorio sin
+    // número que niri deja siempre al final. Clic en el número: va al
     // escritorio; en un icono: enfoca esa ventana; clic central: la cierra.
     // show-label sale del parche de scripts/patches/ (docs/INSTALL.md).
     "niri/workspaces": {
-        "format": "{index}",
+        "format": "{name}",
+        "display-condition": "keep-named",
         "workspace-taskbar": {
             "enable": true,
             "icon-size": 18,

@@ -60,6 +60,20 @@ output "PNP(LTM) LCD 0x01010101" {
     off
 }
 
+// Escritorios con número único entre todas las pantallas: 1-5 en el Samsung y
+// 6-9 en el LG. Así Super+N y Super+Shift+N llegan a cualquiera sin cambiar
+// antes de pantalla. Son escritorios con nombre, o sea, fijos: existen aunque
+// estén vacíos. Si falta su pantalla, aparecen en otra.
+workspace "1" { open-on-output "Samsung Electric Company Odyssey G80HS HNAL500017"; }
+workspace "2" { open-on-output "Samsung Electric Company Odyssey G80HS HNAL500017"; }
+workspace "3" { open-on-output "Samsung Electric Company Odyssey G80HS HNAL500017"; }
+workspace "4" { open-on-output "Samsung Electric Company Odyssey G80HS HNAL500017"; }
+workspace "5" { open-on-output "Samsung Electric Company Odyssey G80HS HNAL500017"; }
+workspace "6" { open-on-output "LG Electronics LG SDQHD 204NTVS2F111"; }
+workspace "7" { open-on-output "LG Electronics LG SDQHD 204NTVS2F111"; }
+workspace "8" { open-on-output "LG Electronics LG SDQHD 204NTVS2F111"; }
+workspace "9" { open-on-output "LG Electronics LG SDQHD 204NTVS2F111"; }
+
 layout {
     // Huecos de 12 px, los mismos que los márgenes de la barra flotante.
     gaps 12
@@ -196,6 +210,14 @@ window-rule {
     opacity 0.90
 }
 
+// Brave recuerda que estaba maximizado y se abre pegado a la barra y a los
+// bordes. Se abre a todo el ancho, pero con los huecos y esquinas del resto.
+window-rule {
+    match app-id=r#"^brave-browser$"#
+    open-maximized-to-edges false
+    open-maximized true
+}
+
 cursor {
     xcursor-theme "Yaru"  // el mismo que fija make gnome-rice
     xcursor-size 24
@@ -301,26 +323,28 @@ binds {
     Mod+Shift+Tab       { focus-workspace-previous; }
     Mod+O repeat=false  { toggle-overview; }
 
+    // Los números van entre comillas: son nombres, no posiciones, y por eso
+    // valen desde cualquier pantalla.
     // Con Shift, niri reconoce la tecla por su símbolo sin Shift: Mod+Shift+1
     // es la tecla 1 aunque el layout español escriba «!».
-    Mod+1 { focus-workspace 1; }
-    Mod+2 { focus-workspace 2; }
-    Mod+3 { focus-workspace 3; }
-    Mod+4 { focus-workspace 4; }
-    Mod+5 { focus-workspace 5; }
-    Mod+6 { focus-workspace 6; }
-    Mod+7 { focus-workspace 7; }
-    Mod+8 { focus-workspace 8; }
-    Mod+9 { focus-workspace 9; }
-    Mod+Shift+1 { move-window-to-workspace 1; }
-    Mod+Shift+2 { move-window-to-workspace 2; }
-    Mod+Shift+3 { move-window-to-workspace 3; }
-    Mod+Shift+4 { move-window-to-workspace 4; }
-    Mod+Shift+5 { move-window-to-workspace 5; }
-    Mod+Shift+6 { move-window-to-workspace 6; }
-    Mod+Shift+7 { move-window-to-workspace 7; }
-    Mod+Shift+8 { move-window-to-workspace 8; }
-    Mod+Shift+9 { move-window-to-workspace 9; }
+    Mod+1 { focus-workspace "1"; }
+    Mod+2 { focus-workspace "2"; }
+    Mod+3 { focus-workspace "3"; }
+    Mod+4 { focus-workspace "4"; }
+    Mod+5 { focus-workspace "5"; }
+    Mod+6 { focus-workspace "6"; }
+    Mod+7 { focus-workspace "7"; }
+    Mod+8 { focus-workspace "8"; }
+    Mod+9 { focus-workspace "9"; }
+    Mod+Shift+1 { move-window-to-workspace "1"; }
+    Mod+Shift+2 { move-window-to-workspace "2"; }
+    Mod+Shift+3 { move-window-to-workspace "3"; }
+    Mod+Shift+4 { move-window-to-workspace "4"; }
+    Mod+Shift+5 { move-window-to-workspace "5"; }
+    Mod+Shift+6 { move-window-to-workspace "6"; }
+    Mod+Shift+7 { move-window-to-workspace "7"; }
+    Mod+Shift+8 { move-window-to-workspace "8"; }
+    Mod+Shift+9 { move-window-to-workspace "9"; }
 
     // Tamaño y disposición, con las mismas letras que OmniWM.
     Mod+Period       { switch-preset-column-width; }
@@ -332,7 +356,10 @@ binds {
     Mod+F            { expand-column-to-available-width; }
     Mod+Shift+F      { maximize-column; }
     Mod+R            { reset-window-height; }
-    Mod+Return       { fullscreen-window; }
+    // Mod+Intro amplía la ventana sin tapar la barra; con Shift, pantalla
+    // completa de verdad (vídeo, presentaciones), que sí la tapa.
+    Mod+Return       { maximize-window-to-edges; }
+    Mod+Shift+Return { fullscreen-window; }
     Mod+T            { toggle-column-tabbed-display; }
     Mod+Shift+Comma  { consume-or-expel-window-left; }
     Mod+Shift+Period { consume-or-expel-window-right; }
