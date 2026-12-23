@@ -35,20 +35,16 @@ window.focused:not(.hidden) #date-label {
     font-weight: 500;
 }
 
-/* Borde en degradado: el fondo exterior asoma por el borde transparente. */
 #input-field {
     min-height: 46px;
     padding: 0 18px;
-    border: 2px solid transparent;
+    border: 2px solid #8DB4FF;
     border-radius: 25px;
     outline: none;
     box-shadow: none;
     font-size: 16px;
     caret-color: #ffffff;
-    background-image: linear-gradient(#071b21, #071b21),
-                      linear-gradient(120deg, #4FD1C0, #FFC06E 52%, #F58A86);
-    background-origin: padding-box, border-box;
-    background-clip: padding-box, border-box;
+    background: #071b21;
 }
 #input-field image { color: #B4CACB; }
 

@@ -57,7 +57,7 @@ output "LG Electronics LG SDQHD 204NTVS2F111" {
             active-gradient from="#4FD1C0" to="#F58A86" angle=135 in="oklab"
         }
         tab-indicator {
-            active-gradient from="#4FD1C0" to="#F58A86" angle=135 in="oklab"
+            active-color "#FFC06E"
         }
     }
 }
@@ -135,7 +135,7 @@ layout {
         gap 6
         width 4
         corner-radius 2
-        active-gradient from="#FFD08A" to="#F27482" angle=135 in="oklab"
+        active-color "#FF9A5C"
         inactive-color "#FFFFFF40"
         urgent-color "#FF5F6D"
     }

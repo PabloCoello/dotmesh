@@ -1,6 +1,6 @@
 # Notificaciones de niri con el tema del escritorio (docs/DESIGN.md, «Escritorio
-# niri»): panel petróleo casi opaco. mako no dibuja degradados, así que el
-# acento es el naranja del centro del degradado.
+# niri»): panel petróleo casi opaco. El progreso va en un azul más oscuro
+# que el del resto del escritorio para que el texto blanco se lea encima.
 # mako no tiene marcador de hora en su formato, así que el aviso no la muestra.
 # Aplica los cambios con `makoctl reload`.
 
@@ -28,7 +28,7 @@ layer=overlay
 background-color=#082228f0
 text-color=#ffffff
 border-color=#ffffff1f
-progress-color=over #C8703F
+progress-color=over #3F66B0
 
 [urgency=low]
 text-color=#BCD0CF
@@ -39,7 +39,7 @@ border-color=#FF5F6D
 default-timeout=0
 
 # Indicador de volumen, micrófono y brillo (niri/osd.sh): píldora abajo, al
-# centro, con el valor como relleno naranja. No entra en el historial.
+# centro, con el valor como relleno azul. No entra en el historial.
 [app-name=dotmesh-osd]
 anchor=bottom-center
 outer-margin=64

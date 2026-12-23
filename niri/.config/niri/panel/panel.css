@@ -1,5 +1,12 @@
 /* Centro de control (docs/DESIGN.md, «Escritorio niri»). La ventana lleva la
-   clase `deriva` en las pantallas verticales y toma los colores de ese fondo. */
+   clase `deriva` en las pantallas verticales y toma los colores de ese fondo.
+   El acento cálido marca dónde estás; el azul, lo encendido y los niveles. */
+
+@define-color acento #FF9A5C;
+@define-color acento_deriva #FFC06E;
+@define-color azul #8DB4FF;
+@define-color tinta #1D1512;
+@define-color tinta_azul #0E1A2E;
 
 * {
     font-family: "Figtree", "JetBrainsMono Nerd Font", sans-serif;
@@ -48,15 +55,11 @@ button.tecla {
     background: rgba(255, 255, 255, 0.09);
 }
 button.tecla:hover { background: rgba(255, 255, 255, 0.16); }
-button.tecla.activa {
-    background: linear-gradient(120deg, #FFD08A, #FF9A5C 52%, #F27482) border-box;
-}
-.deriva button.tecla.activa {
-    background: linear-gradient(120deg, #4FD1C0, #FFC06E 52%, #F58A86) border-box;
-}
-button.tecla.activa label { color: #1d1512; }
+button.tecla.activa { background: @azul; }
+button.tecla.activa:hover { background: shade(@azul, 1.08); }
+button.tecla.activa label { color: @tinta_azul; }
 
-/* Menú de sesión: la opción con foco lleva el degradado del fondo. */
+/* Menú de sesión: la opción con foco lleva el acento. */
 button.opcion {
     padding: 22px 6px 16px;
     border-radius: 18px;
@@ -65,12 +68,10 @@ button.opcion {
 button.opcion:hover { background: rgba(255, 255, 255, 0.16); }
 button.opcion:focus {
     border-color: transparent;
-    background: linear-gradient(135deg, #FFD08A, #FF9A5C 52%, #F27482) border-box;
+    background: @acento;
 }
-.deriva button.opcion:focus {
-    background: linear-gradient(135deg, #4FD1C0, #FFC06E 52%, #F58A86) border-box;
-}
-button.opcion:focus label { color: #1d1512; }
+.deriva button.opcion:focus { background: @acento_deriva; }
+button.opcion:focus label { color: @tinta; }
 .glifo { font-size: 32px; }
 
 /* Reloj y calendario. */
@@ -85,19 +86,14 @@ button.opcion:focus label { color: #1d1512; }
 .fecha { font-size: 18px; font-weight: 500; }
 .dia { min-width: 40px; min-height: 40px; padding: 0; border-radius: 20px; }
 button.dia.elegido { background: rgba(255, 255, 255, 0.16); }
-.dia.hoy, button.dia.hoy {
-    background: linear-gradient(135deg, #FFD08A, #FF9A5C 52%, #F27482) border-box;
-}
-.deriva .dia.hoy, .deriva button.dia.hoy {
-    background: linear-gradient(135deg, #4FD1C0, #FFC06E 52%, #F58A86) border-box;
-}
-label.dia.hoy, .dia.hoy label { color: #1d1512; font-weight: 700; }
+.dia.hoy, button.dia.hoy { background: @acento; }
+.deriva .dia.hoy, .deriva button.dia.hoy { background: @acento_deriva; }
+label.dia.hoy, .dia.hoy label { color: @tinta; font-weight: 700; }
 .marca {
     min-width: 4px;
     border-radius: 2px;
-    background: linear-gradient(180deg, #FFD08A, #FF9A5C 52%, #F27482);
+    background: @azul;
 }
-.deriva .marca { background: linear-gradient(180deg, #4FD1C0, #FFC06E 52%, #F58A86); }
 
 scale { padding: 4px 0; min-height: 20px; }
 scale trough, progressbar trough {
@@ -110,10 +106,7 @@ scale highlight, progressbar progress {
     min-height: 12px;
     border-radius: 6px;
     border: none;
-    background: linear-gradient(90deg, #FFD08A, #FF9A5C 52%, #F27482);
-}
-.deriva scale highlight, .deriva progressbar progress {
-    background: linear-gradient(90deg, #4FD1C0, #FFC06E 52%, #F58A86);
+    background: @azul;
 }
 scale slider {
     min-width: 16px;

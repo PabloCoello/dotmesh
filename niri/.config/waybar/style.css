@@ -10,7 +10,8 @@
 @define-color tinta #1d1512;
 @define-color dorado #FFD08A;
 @define-color naranja #FF9A5C;
-@define-color coral #F27482;
+@define-color ambar #FFC06E;
+@define-color azul #8DB4FF;
 @define-color alerta #FF8A93;
 
 * {
@@ -81,7 +82,7 @@ window#waybar.DP-6 #custom-marca {
 }
 
 /* Escritorios: número e iconos de sus ventanas. El que tiene el foco va en
-   una píldora con el degradado del fondo; el visible en la otra pantalla, en
+   una píldora con el acento de su pantalla; el visible en la otra pantalla, en
    una píldora blanca tenue; los vacíos, en el tono secundario. */
 #workspaces {
     padding: 0 3px;
@@ -113,12 +114,12 @@ window#waybar.DP-6 #custom-marca {
 }
 
 #workspaces button.niri-workspace.focused {
-    background: linear-gradient(100deg, @dorado, @naranja 52%, @coral);
+    background: @naranja;
     color: @tinta;
 }
 
 window#waybar.DP-6 #workspaces button.niri-workspace.focused {
-    background: linear-gradient(100deg, #4FD1C0, #FFC06E 52%, #F58A86);
+    background: @ambar;
     color: #101b1c;
 }
 
@@ -171,7 +172,7 @@ window#waybar.DP-6 #workspaces button.niri-workspace.focused {
 
 #privacy-item {
     padding: 0 4px;
-    color: @dorado;
+    color: @azul;
 }
 
 #estado {

@@ -193,15 +193,19 @@ en `~/.local/share/backgrounds/fondo.png` sustituye a las dos.
 
 | Token | Reflejo | Deriva | Uso |
 |---|---|---|---|
-| `degradado` | `#FFD08A` → `#FF9A5C` → `#F27482` | `#4FD1C0` → `#FFC06E` → `#F58A86` | foco: anillo de la ventana y escritorio activo |
-| `tinta` | `#1D1512` | `#101B1C` | texto sobre el degradado |
+| `degradado` | `#FFD08A` → `#FF9A5C` → `#F27482` | `#4FD1C0` → `#FFC06E` → `#F58A86` | solo el anillo de la ventana con foco y la curva de commits |
+| `acento` | `#FF9A5C` | `#FFC06E` | dónde estás: escritorio con foco, día de hoy, opción elegida en el menú de sesión y, en Reflejo, en el lanzador |
+| `azul` | `#8DB4FF` | `#8DB4FF` | lo encendido y los niveles: botones activos, barras, citas, micrófono o pantalla en uso, letras que coinciden en el lanzador y campo de contraseña |
+| `tinta` | `#1D1512` | `#101B1C` | texto sobre `acento`; sobre `azul`, `#0E1A2E` |
 | `panel` | `#082228` | `#071B21` | islas, lanzador, avisos y bloqueo, con transparencia |
 | `texto-2` | `#BCD0CF` | `#B4CACB` | texto secundario; el principal es blanco |
 
-El anillo de niri solo admite dos colores, así que usa los extremos. mako y
-fuzzel no dibujan degradados y usan el naranja `#FF9A5C`. La alerta es `#FF5F6D`
-(`#FF8A93` cuando es texto). El degradado marca lo que está activo: el
-foco, un botón encendido o el nivel de una barra.
+El degradado se reserva para esos dos sitios; el resto de la interfaz usa
+colores planos. El azul es el complementario del dorado y el naranja de los
+fondos, y es el mismo en las dos pantallas. El anillo de niri solo admite dos
+colores, así que usa los extremos del degradado. El relleno del indicador de
+mako lleva texto blanco encima y usa un azul más oscuro, `#3F66B0`. La alerta es
+`#FF5F6D` (`#FF8A93` cuando es texto) y el aviso leve, `#FFD08A`.
 
 ### Forma y tipografía
 
@@ -217,14 +221,14 @@ terminal; en la barra solo aporta los iconos y las columnas del calendario.
 | Compositor | `niri/.config/niri/config.kdl` | huecos de 12 px, anillo de foco de 3 px en degradado (el de Deriva en el LG); las ventanas sin foco, al 90 % de opacidad con el fondo desenfocado |
 | Barra | `niri/.config/waybar/` | islas sobre barra transparente: marca y escritorios con los iconos de sus aplicaciones, fecha y hora, y estado; la campana abre el centro de control y con el clic derecho activa «no molestar» |
 | Centro de control | `niri/.config/niri/panel/` | Super+N o la campana: conexiones, volumen, reproducción, uso del equipo y avisos recientes; usa el tema de la pantalla en la que se abre |
-| Reloj y calendario | `niri/.config/niri/panel/calendario.py` | Super+D o un clic en la hora: hora grande, fecha y mes, con el día de hoy en un círculo con degradado; si hay calendarios, las citas de hoy o del día que se pulse |
+| Reloj y calendario | `niri/.config/niri/panel/calendario.py` | Super+D o un clic en la hora: hora grande, fecha y mes, con el día de hoy en un círculo con el acento; si hay calendarios, las citas de hoy o del día que se pulse |
 | Widgets del fondo | `niri/.config/niri/panel/widgets.py` | sobre el fondo y por debajo de las ventanas: reloj grande y tarjeta con los commits propios de los últimos siete días según la hora; en las pantallas verticales, también el uso del equipo |
 | Lanzador | `niri/.config/fuzzel/fuzzel.ini` | panel translúcido con desenfoque, selección naranja |
 | Notificaciones | `niri/.config/mako/config` | tarjeta petróleo; las críticas, con filo de alerta y sin caducidad |
-| Indicador | `niri/.config/niri/osd.sh` y la regla `[app-name=dotmesh-osd]` de mako | píldora abajo, al centro, al cambiar volumen, micrófono o brillo; el valor se lee en el relleno naranja y dura segundo y medio |
-| Bloqueo | `niri/.config/gtklock/`, que abre `niri/.config/niri/bloqueo.sh` | fondo Deriva, hora y fecha grandes y campo de contraseña con borde en degradado |
+| Indicador | `niri/.config/niri/osd.sh` y la regla `[app-name=dotmesh-osd]` de mako | píldora abajo, al centro, al cambiar volumen, micrófono o brillo; el valor se lee en el relleno azul y dura segundo y medio |
+| Bloqueo | `niri/.config/gtklock/`, que abre `niri/.config/niri/bloqueo.sh` | fondo Deriva, hora y fecha grandes y campo de contraseña con borde azul |
 | Bloqueo de reserva | `niri/.config/swaylock/config` | entra si gtklock falta o falla: fondo Deriva; anillo claro, naranja al teclear, teal al verificar, rojo si falla y ámbar con Bloq Mayús |
-| Menú de sesión | `niri/.config/niri/panel/energia.py` | Super+Shift+E: bloquear, suspender, cerrar sesión, reiniciar y apagar; la opción con foco lleva el degradado y las tres últimas piden una segunda pulsación |
+| Menú de sesión | `niri/.config/niri/panel/energia.py` | Super+Shift+E: bloquear, suspender, cerrar sesión, reiniciar y apagar; la opción con foco lleva el acento y las tres últimas piden una segunda pulsación |
 | Historial del portapapeles | `niri/.config/niri/portapapeles.sh` | Super+C: lista de fuzzel con el mismo tema que el lanzador; vive en memoria y se vacía al iniciar cada sesión |
 
 El tema Deriva de la barra se aplica por el nombre del conector (`DP-6`). Si el
