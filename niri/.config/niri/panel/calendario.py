@@ -97,7 +97,8 @@ def citas(abiertos, dia):
             cliente.generate_instances_sync(desde - 86400, hasta + 86400, None, anotar)
         except GLib.Error:
             continue
-    return sorted(lista, key=lambda c: (c[0] is not None, c[0] or 0, c[1]))
+    # Dos cuentas pueden traer el mismo calendario (festivos): cada cita, una vez.
+    return sorted(set(lista), key=lambda c: (c[0] is not None, c[0] or 0, c[1]))
 
 
 # Interfaz -----------------------------------------------------------------
