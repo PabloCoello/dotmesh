@@ -81,17 +81,8 @@
         // nombres de día y mes en el idioma de `locale`.
         "format": "<span color='#BCD0CF'>{0:L%a %d %b}</span>   <span weight='600'>{0:%H:%M}</span>",
         "locale": "es_ES.UTF-8",
-        "tooltip-format": "{calendar}",
-        "calendar": {
-            "mode": "month",
-            "weeks-pos": "",
-            "format": {
-                "months": "<span color='#ffffff'><b>{}</b></span>",
-                "weekdays": "<span color='#BCD0CF'>{}</span>",
-                "days": "<span color='#ffffff'>{}</span>",
-                "today": "<span color='#FF9A5C'><b>{}</b></span>"
-            }
-        }
+        "tooltip": false,
+        "on-click": "~/.config/niri/panel/calendario.py"
     },
 
     // Lo que suena; desaparece en pausa y sin reproductor.

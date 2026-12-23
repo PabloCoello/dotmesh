@@ -73,6 +73,32 @@ button.opcion:focus {
 button.opcion:focus label { color: #1d1512; }
 .glifo { font-size: 32px; }
 
+/* Reloj y calendario. */
+.calendario { padding: 26px; }
+.reloj {
+    font-size: 88px;
+    font-weight: 600;
+    letter-spacing: -4px;
+    font-feature-settings: "tnum=0";
+    margin: -16px 0 -12px;
+}
+.fecha { font-size: 18px; font-weight: 500; }
+.dia { min-width: 40px; min-height: 40px; padding: 0; border-radius: 20px; }
+button.dia.elegido { background: rgba(255, 255, 255, 0.16); }
+.dia.hoy, button.dia.hoy {
+    background: linear-gradient(135deg, #FFD08A, #FF9A5C 52%, #F27482) border-box;
+}
+.deriva .dia.hoy, .deriva button.dia.hoy {
+    background: linear-gradient(135deg, #4FD1C0, #FFC06E 52%, #F58A86) border-box;
+}
+label.dia.hoy, .dia.hoy label { color: #1d1512; font-weight: 700; }
+.marca {
+    min-width: 4px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #FFD08A, #FF9A5C 52%, #F27482);
+}
+.deriva .marca { background: linear-gradient(180deg, #4FD1C0, #FFC06E 52%, #F58A86); }
+
 scale { padding: 4px 0; min-height: 20px; }
 scale trough, progressbar trough {
     min-height: 12px;

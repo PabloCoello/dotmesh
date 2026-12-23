@@ -181,9 +181,9 @@ layer-rule {
     }
 }
 
-// Centro de control y menú de sesión (panel/): igual que el lanzador, con su radio.
+// Centro de control, menú de sesión y calendario (panel/): igual que el lanzador, con su radio.
 layer-rule {
-    match namespace="^dotmesh-(panel|energia)$"
+    match namespace="^dotmesh-(panel|energia|calendario)$"
 
     geometry-corner-radius 24
 
@@ -334,6 +334,7 @@ binds {
     // Lanzadores. Mod+Espacio hace de paleta, como en OmniWM.
     Mod+Space hotkey-overlay-title="Lanzador: fuzzel" { spawn "fuzzel"; }
     Mod+N       hotkey-overlay-title="Centro de control" { spawn "~/.config/niri/panel/panel.py"; }
+    Mod+D       hotkey-overlay-title="Reloj y calendario" { spawn "~/.config/niri/panel/calendario.py"; }
     Mod+C       hotkey-overlay-title="Historial del portapapeles" { spawn "~/.config/niri/portapapeles.sh"; }
     Mod+Shift+T hotkey-overlay-title="Terminal: Ghostty" { spawn "ghostty"; }
     Mod+Escape hotkey-overlay-title="Terminal flotante" { spawn "ghostty" "--gtk-single-instance=false" "--class=com.dotmesh.dropdown"; }

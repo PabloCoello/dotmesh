@@ -125,6 +125,7 @@ La instalación de niri en Ubuntu 24.04 está en [INSTALL.md](INSTALL.md). Super
 | Ventanas de la misma aplicación (tecla «Ventana→») | Cmd+º | Alt+º |
 | Bloquear la pantalla | el del sistema | Super+L |
 | Centro de control | sin equivalente | Super+N |
+| Reloj y calendario | sin equivalente | Super+D |
 | Apagar, reiniciar o cerrar sesión | el del sistema | Super+Shift+E |
 | Historial del portapapeles | sin equivalente | Super+C |
 | Lista de atajos | sin equivalente | Super+H |

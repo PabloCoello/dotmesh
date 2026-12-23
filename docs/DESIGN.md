@@ -217,6 +217,7 @@ terminal; en la barra solo aporta los iconos y las columnas del calendario.
 | Compositor | `niri/.config/niri/config.kdl` | huecos de 12 px, anillo de foco de 3 px en degradado (el de Deriva en el LG); las ventanas sin foco, al 90 % de opacidad con el fondo desenfocado |
 | Barra | `niri/.config/waybar/` | islas sobre barra transparente: marca y escritorios con los iconos de sus aplicaciones, fecha y hora, y estado; la campana abre el centro de control y con el clic derecho activa «no molestar» |
 | Centro de control | `niri/.config/niri/panel/` | Super+N o la campana: conexiones, volumen, reproducción, uso del equipo y avisos recientes; usa el tema de la pantalla en la que se abre |
+| Reloj y calendario | `niri/.config/niri/panel/calendario.py` | Super+D o un clic en la hora: hora grande, fecha y mes, con el día de hoy en un círculo con degradado; si hay calendarios, las citas de hoy o del día que se pulse |
 | Lanzador | `niri/.config/fuzzel/fuzzel.ini` | panel translúcido con desenfoque, selección naranja |
 | Notificaciones | `niri/.config/mako/config` | tarjeta petróleo; las críticas, con filo de alerta y sin caducidad |
 | Indicador | `niri/.config/niri/osd.sh` y la regla `[app-name=dotmesh-osd]` de mako | píldora abajo, al centro, al cambiar volumen, micrófono o brillo; el valor se lee en el relleno naranja y dura segundo y medio |
