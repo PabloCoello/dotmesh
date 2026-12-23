@@ -289,7 +289,7 @@ environment {
 spawn-at-startup "~/.config/niri/fondo.sh"
 // Reloj, commits y uso del equipo sobre el fondo, por debajo de las ventanas.
 spawn-at-startup "~/.config/niri/panel/widgets.py"
-// Bloqueo a los 10 minutos sin uso y pantallas apagadas a los 15 (swayidle).
+// Bloqueo al suspender (swayidle). No bloquea ni apaga pantallas por falta de uso.
 spawn-at-startup "~/.config/niri/inactividad.sh"
 // Historial del portapapeles (cliphist), en memoria; se vacía al iniciar sesión.
 spawn-at-startup "~/.config/niri/portapapeles.sh" "vigilar"

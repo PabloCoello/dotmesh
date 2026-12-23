@@ -223,7 +223,7 @@ niri solo gestiona las ventanas. Lo demás lo pone cada programa:
 | Reloj y calendario | las del centro de control; `gir1.2-ecal-2.0` es opcional y añade las citas de las cuentas conectadas en la Configuración de GNOME | Super+D o un clic en la hora de la barra |
 | Widgets del fondo | las del centro de control y `git`; cuentan los commits de `~/Documentos/GitHub` o de la carpeta que indique `DOTMESH_REPOS` | automático; al ejecutar `~/.config/niri/panel/widgets.py` se vuelven a colocar y a contar |
 | Menú de sesión | las del centro de control | Super+Shift+E o clic derecho en la marca de la barra; Ctrl+Alt+Supr cierra la sesión sin él |
-| Bloqueo por inactividad | `swayidle` | automático: bloquea a los 10 minutos y apaga las pantallas a los 15; no suspende el equipo |
+| Bloqueo al suspender | `swayidle` | automático; no bloquea ni apaga las pantallas por falta de uso. Para activarlo, `BLOQUEO` y `APAGADO` en `inactividad.sh`, en segundos |
 | Historial del portapapeles | `cliphist`, `wl-clipboard` | Super+C |
 | Fondo de pantalla | `swaybg` | los fondos Reflejo y Deriva; sin él queda un color liso |
 | Agente de polkit | `mate-polkit` | pide la contraseña cuando una aplicación gráfica necesita permisos de administrador |
