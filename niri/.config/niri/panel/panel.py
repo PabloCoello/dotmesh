@@ -35,6 +35,9 @@ AQUI = os.path.dirname(os.path.realpath(__file__))
 LIMPIO = os.path.join(os.environ.get("XDG_RUNTIME_DIR", "/tmp"), "dotmesh-avisos-vistos")
 LUZ = ["wlsunset", "-T", "4001", "-t", "4000", "-S", "06:00", "-s", "18:00"]
 DESPIERTO = "^systemd-inhibit --what=idle --who=dotmesh "
+DIAS = "lunes martes miércoles jueves viernes sábado domingo".split()
+MESES = ("enero febrero marzo abril mayo junio julio agosto septiembre "
+         "octubre noviembre diciembre").split()
 MAX_AVISOS = 20
 ALTO_AVISOS = 330
 
@@ -134,6 +137,10 @@ def medir_memoria():
 
 def gigas(kib):
     return f"{kib / 1048576:.1f} GB".replace(".", ",")
+
+
+def fecha_larga(d):
+    return f"{DIAS[d.weekday()]}, {d.day} de {MESES[d.month - 1]}"
 
 
 # Interfaz -----------------------------------------------------------------
@@ -248,6 +255,52 @@ class Medida(Gtk.Box):
         self.valor.set_text(t)
 
 
+class Medidas(Gtk.Box):
+    """Uso del equipo, medido cada `cada` segundos mientras exista."""
+
+    def __init__(self, cada):
+        super().__init__(orientation=Gtk.Orientation.VERTICAL, spacing=9)
+        self.cpu, self.ram = Medida("CPU"), Medida("RAM")
+        self.gpu, self.vram = Medida("GPU"), Medida("VRAM")
+        self.nvidia = shutil.which("nvidia-smi")
+        for m in [self.cpu, self.gpu, self.vram, self.ram] if self.nvidia else [self.cpu, self.ram]:
+            self.pack_start(m, False, False, 0)
+        self.antes = tiempos_cpu()
+        self.cpu.poner(0, "…")
+        self.viva = True
+        self.connect("destroy", self.parar)
+        GLib.timeout_add(400, lambda: self.medir() and False)
+        GLib.timeout_add_seconds(cada, self.medir)
+
+    def parar(self, _):
+        self.viva = False
+
+    def medir(self):
+        if not self.viva:
+            return False
+        total, libre = tiempos_cpu()
+        dt, dl = total - self.antes[0], libre - self.antes[1]
+        if dt > 0:
+            uso = 1 - dl / dt
+            self.cpu.poner(uso, f"{round(uso * 100)} %")
+        self.antes = total, libre
+        usada, toda = medir_memoria()
+        self.ram.poner(usada / toda, gigas(usada))
+        if self.nvidia:
+            en_hilo(lambda: leer("nvidia-smi", "--query-gpu=utilization.gpu,memory.used,memory.total",
+                                 "--format=csv,noheader,nounits"), self.pintar_gpu)
+        return True
+
+    def pintar_gpu(self, t):
+        try:
+            uso, usada, total = (int(x) for x in t.splitlines()[0].split(","))
+        except (ValueError, IndexError):
+            return
+        if self.viva:
+            self.gpu.poner(uso / 100, f"{uso} %")
+            self.vram.poner(usada / total, gigas(usada * 1024))
+
+
 class Ventana(Gtk.ApplicationWindow):
     """Ventana flotante con el tema de la pantalla con foco; energia.py la usa.
     Va en la capa superior para verse también sobre una pantalla completa."""
@@ -310,7 +363,7 @@ class Panel(Ventana):
         self.conexiones()
         self.niveles()
         self.musica()
-        self.medidas()
+        self.cuerpo.pack_start(Medidas(2), False, False, 0)
         self.lista_avisos()
         self.show_all()
         self.set_focus(None)     # sin marca de foco hasta que se use el tabulador
@@ -384,40 +437,6 @@ class Panel(Ventana):
             self.tarjeta.hide()
         en_hilo(lambda: leer("playerctl", "metadata", "-f",
                              "{{status}}\t{{title}}\t{{artist}}"), pintar)
-
-    def medidas(self):
-        self.cpu, self.ram = Medida("CPU"), Medida("RAM")
-        self.gpu, self.vram = Medida("GPU"), Medida("VRAM")
-        nvidia = shutil.which("nvidia-smi")
-        filas = [self.cpu, self.gpu, self.vram, self.ram] if nvidia else [self.cpu, self.ram]
-        self.cuerpo.pack_start(caja(True, 9, *filas), False, False, 0)
-        antes = [tiempos_cpu()]
-        self.cpu.poner(0, "…")
-
-        def pintar_gpu(t):
-            try:
-                uso, usada, total = (int(x) for x in t.splitlines()[0].split(","))
-            except (ValueError, IndexError):
-                return
-            self.gpu.poner(uso / 100, f"{uso} %")
-            self.vram.poner(usada / total, gigas(usada * 1024))
-
-        def medir():
-            total, libre = tiempos_cpu()
-            dt, dl = total - antes[0][0], libre - antes[0][1]
-            if dt > 0:
-                uso = 1 - dl / dt
-                self.cpu.poner(uso, f"{round(uso * 100)} %")
-            antes[0] = total, libre
-            usada, toda = medir_memoria()
-            self.ram.poner(usada / toda, gigas(usada))
-            if nvidia:
-                en_hilo(lambda: leer("nvidia-smi", "--query-gpu=utilization.gpu,memory.used,memory.total",
-                                     "--format=csv,noheader,nounits"), pintar_gpu)
-            return True
-
-        GLib.timeout_add(400, lambda: medir() and False)
-        GLib.timeout_add_seconds(2, medir)
 
     def lista_avisos(self):
         borrar = Gtk.Button(label="Borrar todo")

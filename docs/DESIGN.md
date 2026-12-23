@@ -218,6 +218,7 @@ terminal; en la barra solo aporta los iconos y las columnas del calendario.
 | Barra | `niri/.config/waybar/` | islas sobre barra transparente: marca y escritorios con los iconos de sus aplicaciones, fecha y hora, y estado; la campana abre el centro de control y con el clic derecho activa «no molestar» |
 | Centro de control | `niri/.config/niri/panel/` | Super+N o la campana: conexiones, volumen, reproducción, uso del equipo y avisos recientes; usa el tema de la pantalla en la que se abre |
 | Reloj y calendario | `niri/.config/niri/panel/calendario.py` | Super+D o un clic en la hora: hora grande, fecha y mes, con el día de hoy en un círculo con degradado; si hay calendarios, las citas de hoy o del día que se pulse |
+| Widgets del fondo | `niri/.config/niri/panel/widgets.py` | sobre el fondo y por debajo de las ventanas: reloj grande y tarjeta con los commits propios de los últimos siete días según la hora; en las pantallas verticales, también el uso del equipo |
 | Lanzador | `niri/.config/fuzzel/fuzzel.ini` | panel translúcido con desenfoque, selección naranja |
 | Notificaciones | `niri/.config/mako/config` | tarjeta petróleo; las críticas, con filo de alerta y sin caducidad |
 | Indicador | `niri/.config/niri/osd.sh` y la regla `[app-name=dotmesh-osd]` de mako | píldora abajo, al centro, al cambiar volumen, micrófono o brillo; el valor se lee en el relleno naranja y dura segundo y medio |

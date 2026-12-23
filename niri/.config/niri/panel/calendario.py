@@ -18,8 +18,8 @@ import sys
 import gi
 
 sys.dont_write_bytecode = True      # panel/ es una carpeta del repositorio
-from panel import (App, Gdk, GLib, Gtk, GtkLayerShell, Ventana,  # noqa: E402
-                   caja, en_hilo, nombrar, texto)
+from panel import (App, Gdk, GLib, Gtk, GtkLayerShell, MESES, Ventana,  # noqa: E402
+                   caja, en_hilo, fecha_larga, nombrar, texto)
 
 try:
     gi.require_version("ECal", "2.0")
@@ -28,15 +28,8 @@ try:
 except (ImportError, ValueError):
     ECal = None
 
-DIAS = "lunes martes miércoles jueves viernes sábado domingo".split()
-MESES = ("enero febrero marzo abril mayo junio julio agosto septiembre "
-         "octubre noviembre diciembre").split()
 MAX_CITAS = 6
 SIN_ESPERA = 0xFFFFFFFF     # abre el calendario con lo ya sincronizado, sin esperar a la red
-
-
-def fecha_larga(d):
-    return f"{DIAS[d.weekday()]}, {d.day} de {MESES[d.month - 1]}"
 
 
 def duracion(minutos):

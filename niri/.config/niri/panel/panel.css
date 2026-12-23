@@ -128,3 +128,16 @@ scale:focus slider { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4); }
 progressbar trough, progressbar progress { min-height: 8px; min-width: 0; border-radius: 4px; }
 
 scrolledwindow undershoot, scrolledwindow overshoot { background: none; }
+
+/* Widgets sobre el fondo de pantalla. El tamaño del reloj lo pone widgets.py
+   según el alto de la pantalla. */
+.suelto { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35); }
+.widget {
+    padding: 18px 20px 14px;
+    border-radius: 18px;
+    background: rgba(8, 34, 40, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+}
+.deriva .widget { background: rgba(7, 27, 33, 0.62); }
+.cifra { font-size: 26px; font-weight: 700; }
+.grafica { background-size: 100% 100%; background-repeat: no-repeat; }
