@@ -1,0 +1,136 @@
+/* Centro de control (docs/DESIGN.md, «Escritorio niri»). La ventana lleva la
+   clase `deriva` en las pantallas verticales y toma los colores de ese fondo.
+   El acento cálido marca dónde estás; el azul, lo encendido y los niveles. */
+
+@define-color acento #FF9A5C;
+@define-color acento_deriva #FFC06E;
+@define-color azul #8DB4FF;
+@define-color tinta #1D1512;
+@define-color tinta_azul #0E1A2E;
+
+* {
+    font-family: "Figtree", "JetBrainsMono Nerd Font", sans-serif;
+    font-feature-settings: "tnum";
+    font-size: 14px;
+    color: #ffffff;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+}
+
+window { background: transparent; }
+
+.panel {
+    padding: 20px;
+    border-radius: 24px;
+    background: rgba(8, 34, 40, 0.86);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+}
+.deriva .panel { background: rgba(7, 27, 33, 0.86); }
+
+.sub { color: #BCD0CF; font-size: 13px; }
+.fuerte { font-weight: 600; }
+.icono { font-size: 19px; }
+.titulo { font-size: 17px; font-weight: 700; }
+
+button {
+    background: transparent;
+    border: 1px solid transparent;
+    box-shadow: none;
+    outline: none;
+    padding: 6px 10px;
+    border-radius: 12px;
+}
+button:hover { background: rgba(255, 255, 255, 0.10); }
+button:focus { border-color: #ffffff; }
+
+.tarjeta {
+    padding: 12px 14px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.09);
+}
+
+button.tecla {
+    padding: 13px 14px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.09);
+}
+button.tecla:hover { background: rgba(255, 255, 255, 0.16); }
+button.tecla.activa { background: @azul; }
+button.tecla.activa:hover { background: shade(@azul, 1.08); }
+button.tecla.activa label { color: @tinta_azul; }
+
+/* Menú de sesión: la opción con foco lleva el acento. */
+button.opcion {
+    padding: 22px 6px 16px;
+    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.09);
+}
+button.opcion:hover { background: rgba(255, 255, 255, 0.16); }
+button.opcion:focus {
+    border-color: transparent;
+    background: @acento;
+}
+.deriva button.opcion:focus { background: @acento_deriva; }
+button.opcion:focus label { color: @tinta; }
+.glifo { font-size: 32px; }
+
+/* Reloj y calendario. */
+.calendario { padding: 26px; }
+.reloj {
+    font-size: 88px;
+    font-weight: 600;
+    letter-spacing: -4px;
+    font-feature-settings: "tnum=0";
+    margin: -16px 0 -12px;
+}
+.fecha { font-size: 18px; font-weight: 500; }
+.dia { min-width: 40px; min-height: 40px; padding: 0; border-radius: 20px; }
+button.dia.elegido { background: rgba(255, 255, 255, 0.16); }
+.dia.hoy, button.dia.hoy { background: @acento; }
+.deriva .dia.hoy, .deriva button.dia.hoy { background: @acento_deriva; }
+label.dia.hoy, .dia.hoy label { color: @tinta; font-weight: 700; }
+.marca {
+    min-width: 4px;
+    border-radius: 2px;
+    background: @azul;
+}
+
+scale { padding: 4px 0; min-height: 20px; }
+scale trough, progressbar trough {
+    min-height: 12px;
+    border-radius: 6px;
+    border: none;
+    background: rgba(255, 255, 255, 0.14);
+}
+scale highlight, progressbar progress {
+    min-height: 12px;
+    border-radius: 6px;
+    border: none;
+    background: @azul;
+}
+scale slider {
+    min-width: 16px;
+    min-height: 16px;
+    margin: -3px;
+    border-radius: 11px;
+    border: none;
+    box-shadow: none;
+    background: #ffffff;
+}
+scale:focus slider { box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.4); }
+progressbar trough, progressbar progress { min-height: 8px; min-width: 0; border-radius: 4px; }
+
+scrolledwindow undershoot, scrolledwindow overshoot { background: none; }
+
+/* Widgets sobre el fondo de pantalla. El tamaño del reloj lo pone widgets.py
+   según el alto de la pantalla. */
+.suelto { text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35); }
+.widget {
+    padding: 18px 20px 14px;
+    border-radius: 18px;
+    background: rgba(8, 34, 40, 0.62);
+    border: 1px solid rgba(255, 255, 255, 0.10);
+}
+.deriva .widget { background: rgba(7, 27, 33, 0.62); }
+.cifra { font-size: 26px; font-weight: 700; }
+.grafica { background-size: 100% 100%; background-repeat: no-repeat; }

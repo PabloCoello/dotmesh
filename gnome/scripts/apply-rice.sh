@@ -43,7 +43,11 @@ gsettings set org.gnome.desktop.interface color-scheme 'prefer-dark'
 gsettings set org.gnome.desktop.interface gtk-theme    'Yaru-viridian-dark'
 gsettings set org.gnome.desktop.interface icon-theme   'Yaru-viridian'
 gsettings set org.gnome.desktop.interface cursor-theme 'Yaru'
-say "base oscura + acento viridian (iconos/cursor Yaru)"
+# GNOME 47+ y los portales leen el acento de accent-color, no del tema.
+if gsettings range "$GDI" accent-color >/dev/null 2>&1; then
+    gsettings set "$GDI" accent-color 'teal'
+fi
+say "base oscura + acento viridian/teal (iconos/cursor Yaru)"
 
 # --- Tipografía dotmesh (Inter de UI; JetBrainsMono Nerd Font para mono) ---
 gsettings set org.gnome.desktop.interface font-name          'Inter 11'

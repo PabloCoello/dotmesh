@@ -335,9 +335,25 @@ health:
 		else \
 			echo "  --  configuración de niri sin enlazar (corre 'make niri-config')"; \
 		fi; \
-		for t in fuzzel waybar mako swaylock xwayland-satellite; do \
+		for t in fuzzel mako swaylock swaybg swayidle cliphist xwayland-satellite; do \
 			command -v $$t >/dev/null && echo "  ok  $$t (niri)" || echo "  --  $$t (niri; ver docs/INSTALL.md)"; \
 		done; \
+		command -v gtklock >/dev/null && [ -r /etc/pam.d/gtklock ] && gtklock --version | grep -q 'v[4-9]\.' \
+			&& echo "  ok  gtklock (niri)" \
+			|| echo "  --  gtklock 4 (niri; Super+L usa swaylock; ver docs/INSTALL.md)"; \
+		/usr/bin/python3 -c 'import gi; gi.require_version("GtkLayerShell", "0.1")' 2>/dev/null \
+			&& echo "  ok  centro de control (niri)" \
+			|| echo "  --  centro de control (niri; sudo apt install gir1.2-gtklayershell-0.1)"; \
+		wb=$$(command -v waybar || true); \
+		if [ -z "$$wb" ]; then \
+			echo "  --  waybar (niri; ver docs/INSTALL.md)"; \
+		elif grep -aq 'niri/workspaces' "$$wb"; then \
+			grep -aq 'show-label' "$$wb" \
+				&& echo "  ok  waybar con módulos de niri y parche de iconos ($$wb)" \
+				|| echo "  --  waybar sin el parche de iconos ($$wb; ver docs/INSTALL.md)"; \
+		else \
+			echo "  --  waybar sin módulos de niri ($$wb; compílalo, ver docs/INSTALL.md)"; \
+		fi; \
 		[ -x /usr/libexec/polkit-mate-authentication-agent-1 ] \
 			&& echo "  ok  agente de polkit (niri)" \
 			|| echo "  --  agente de polkit (niri; sudo apt install mate-polkit)"; \

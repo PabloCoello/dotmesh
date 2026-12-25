@@ -124,6 +124,7 @@ del prompt. Cualquier ajuste de color empieza aquí.
 | Prompt | [`starship/.config/starship.toml`](../starship/.config/starship.toml) | paleta `dotmesh`: segmentos grafito + iconos de sintaxis |
 | VCS | [`git/.gitconfig`](../git/.gitconfig) | colores de delta y de Git (sage/rose/gold/blue) |
 | Escritorio | [`gnome/`](../gnome/) | retint GNOME sobre Yaru: superficies Ink en apps (gtk.css), tipografía y tinte Ink del dock. El PNG de malla Ink (teal · sage · rose como señales) se enlaza, pero el rice no fija el fondo |
+| Escritorio | [`niri/`](../niri/) | escritorio niri (Ubuntu): anillo de foco teal de 2 px, esquinas de 12 px, sombra neutra, barra waybar flotante en Ink-1, lanzador fuzzel, notificaciones mako y bloqueo swaylock con los mismos tokens. Detalle en «Escritorio niri» |
 | Esfera | [`../dotmesh-watch`](../../dotmesh-watch) | esfera Connect IQ (Epix Pro): hora-prompt blanca, powerline grafito, sintaxis como señal (peach = Claude) |
 
 El cromo es monocromo en todas: en VS Code los bordes duros desaparecen y los
@@ -165,6 +166,76 @@ Tras editar cualquier paquete, aplica con `make restow <paquete>` y recarga
 (`exec zsh` para el prompt; recargar ventana en VS Code). El tema de VS Code es
 la excepción: como es una extensión empaquetada, recargar no basta; hay que
 volver a ejecutar `vscode/scripts/install.sh` (ver «Activar y revertir»).
+
+## Escritorio niri
+
+En Ubuntu con niri, el escritorio tiene tema propio. Paper, Ink y Syntax siguen
+mandando en el terminal, el editor y Git; el escritorio que los rodea es más
+colorido y toma sus colores del fondo de pantalla. `make niri-config` enlaza
+todo desde el paquete `niri/`.
+
+### Fondos
+
+`niri/scripts/gen-fondos.py` dibuja los dos fondos a la resolución de cada
+pantalla, y las imágenes están versionadas en `niri/.local/share/backgrounds/`.
+
+- **Reflejo**: un sol sobre un mar de código. Cada trazo del agua mide lo que
+  una palabra de un fichero de Python real. Es el fondo por defecto.
+- **Deriva**: un modelo de deriva y difusión. Las trayectorias acumulan
+  evidencia hasta cruzar el umbral, que hace de horizonte, y la montaña es la
+  densidad de los tiempos de decisión. Va en las pantallas verticales y en el
+  bloqueo.
+
+`fondo.sh` elige la imagen de cada pantalla al arrancar niri. Una imagen propia
+en `~/.local/share/backgrounds/fondo.png` sustituye a las dos.
+
+### Colores
+
+| Token | Reflejo | Deriva | Uso |
+|---|---|---|---|
+| `degradado` | `#FFD08A` → `#FF9A5C` → `#F27482` | `#4FD1C0` → `#FFC06E` → `#F58A86` | solo el anillo de la ventana con foco y la curva de commits |
+| `acento` | `#FF9A5C` | `#FFC06E` | dónde estás: escritorio con foco, día de hoy, opción elegida en el menú de sesión y, en Reflejo, en el lanzador |
+| `azul` | `#8DB4FF` | `#8DB4FF` | lo encendido y los niveles: botones activos, barras, citas, micrófono o pantalla en uso, letras que coinciden en el lanzador y campo de contraseña |
+| `tinta` | `#1D1512` | `#101B1C` | texto sobre `acento`; sobre `azul`, `#0E1A2E` |
+| `panel` | `#082228` | `#071B21` | islas, lanzador, avisos y bloqueo, con transparencia |
+| `texto-2` | `#BCD0CF` | `#B4CACB` | texto secundario; el principal es blanco |
+
+El degradado se reserva para esos dos sitios; el resto de la interfaz usa
+colores planos. El azul es el complementario del dorado y el naranja de los
+fondos, y es el mismo en las dos pantallas. El anillo de niri solo admite dos
+colores, así que usa los extremos del degradado. El relleno del indicador de
+mako lleva texto blanco encima y usa un azul más oscuro, `#3F66B0`. La alerta es
+`#FF5F6D` (`#FF8A93` cuando es texto) y el aviso leve, `#FFD08A`.
+
+### Forma y tipografía
+
+Las ventanas llevan esquinas de 16 px, los paneles de 18, el centro de control de 24 y las islas de la barra
+son píldoras de 38 px de alto. La interfaz usa **Figtree**, versionada con su
+licencia OFL en `niri/.local/share/fonts/`. JetBrains Mono queda para el
+terminal; en la barra solo aporta los iconos y las columnas del calendario.
+
+### Piezas
+
+| Pieza | Fichero | Qué aplica |
+|---|---|---|
+| Compositor | `niri/.config/niri/config.kdl` | huecos de 12 px, anillo de foco de 3 px en degradado (el de Deriva en el LG); las ventanas sin foco, al 90 % de opacidad con el fondo desenfocado |
+| Barra | `niri/.config/waybar/` | islas sobre barra transparente: marca y escritorios con los iconos de sus aplicaciones, fecha y hora, y estado; la campana abre el centro de control y con el clic derecho activa «no molestar» |
+| Centro de control | `niri/.config/niri/panel/` | Super+N o la campana: conexiones, volumen, reproducción, uso del equipo y avisos recientes; usa el tema de la pantalla en la que se abre |
+| Reloj y calendario | `niri/.config/niri/panel/calendario.py` | Super+D o un clic en la hora: hora grande, fecha y mes, con el día de hoy en un círculo con el acento; si hay calendarios, las citas de hoy o del día que se pulse |
+| Widgets del fondo | `niri/.config/niri/panel/widgets.py` | sobre el fondo y por debajo de las ventanas: reloj grande y tarjeta con los commits propios de los últimos siete días según la hora; en las pantallas verticales, también el uso del equipo |
+| Lanzador | `niri/.config/fuzzel/fuzzel.ini` | panel translúcido con desenfoque, selección naranja |
+| Notificaciones | `niri/.config/mako/config` | tarjeta petróleo; las críticas, con filo de alerta y sin caducidad |
+| Indicador | `niri/.config/niri/osd.sh` y la regla `[app-name=dotmesh-osd]` de mako | píldora abajo, al centro, al cambiar volumen, micrófono o brillo; el valor se lee en el relleno azul y dura segundo y medio |
+| Bloqueo | `niri/.config/gtklock/`, que abre `niri/.config/niri/bloqueo.sh` | fondo Deriva, hora y fecha grandes y campo de contraseña con borde azul |
+| Bloqueo de reserva | `niri/.config/swaylock/config` | entra si gtklock falta o falla: fondo Deriva; anillo claro, naranja al teclear, teal al verificar, rojo si falla y ámbar con Bloq Mayús |
+| Menú de sesión | `niri/.config/niri/panel/energia.py` | Super+Shift+E: bloquear, suspender, cerrar sesión, reiniciar y apagar; la opción con foco lleva el acento y las tres últimas piden una segunda pulsación |
+| Historial del portapapeles | `niri/.config/niri/portapapeles.sh` | Super+C: lista de fuzzel con el mismo tema que el lanzador; vive en memoria y se vacía al iniciar cada sesión |
+
+El tema Deriva de la barra se aplica por el nombre del conector (`DP-6`). Si el
+LG cambia de puerto, hay que actualizarlo en `waybar/style.css`,
+`gtklock/style.css` y `swaylock/config`. Los cambios de estilo de waybar piden
+`systemctl --user restart waybar`; mako se recarga con `makoctl reload` y niri
+relee su fichero solo.
 
 ## Iconografía
 

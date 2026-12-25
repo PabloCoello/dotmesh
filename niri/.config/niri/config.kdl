@@ -26,17 +26,72 @@ input {
 }
 
 // Las pantallas se nombran con `niri msg outputs` dentro de una sesión de
-// niri. Sin bloque `output`, niri las coloca de izquierda a derecha y elige el
-// modo de mayor resolución. Ejemplo para el LG DualUp (2560x2880):
-/-output "DP-1" {
-    mode "2560x2880"
+// niri. Las externas van por marca, modelo y serie, no por conector, para que
+// sigan en su sitio aunque cambien de puerto o de dock. Sin bloque `output`,
+// niri las coloca de izquierda a derecha según las detecta.
+//
+// Mesa de trabajo, de izquierda a derecha: Samsung Odyssey 4K y portátil. El
+// Samsung ocupa 3072x1728 lógicos con escala 1.25; el portátil va con los
+// bordes inferiores alineados (y = 1728 - 1080). La «LCD» de DP-3 no es una
+// pantalla de la mesa, así que queda apagada.
+//
+// Lo propio de cada máquina va en ~/.config/niri/pantallas-local.kdl, fuera del
+// repo. Gana el primer bloque `output` de cada pantalla, así que se incluye
+// antes que los comunes. Si no existe, niri lo avisa en el registro y sigue.
+include optional=true "pantallas-local.kdl"
+
+output "Samsung Electric Company Odyssey G80HS HNAL500017" {
     scale 1.25
     position x=0 y=0
 }
 
+// LG vertical del PC de oficina: a la izquierda del Samsung, con los bordes
+// inferiores alineados (2048x2304 lógicos; y = 1728 - 2304).
+output "LG Electronics LG SDQHD 204NTVS2F111" {
+    scale 1.25
+    position x=-2048 y=-576
+
+    // Su fondo es Deriva, así que el foco va del teal al coral de ese fondo.
+    layout {
+        focus-ring {
+            active-gradient from="#4FD1C0" to="#F58A86" angle=135 in="oklab"
+        }
+        tab-indicator {
+            active-color "#FFC06E"
+        }
+    }
+}
+
+output "eDP-1" {
+    position x=3072 y=648
+}
+
+output "PNP(LTM) LCD 0x01010101" {
+    off
+}
+
+// Escritorios con número único entre todas las pantallas: 1-5 en el Samsung y
+// 6-9 en el LG. Así Super+N y Super+Shift+N llegan a cualquiera sin cambiar
+// antes de pantalla. Son escritorios con nombre, o sea, fijos: existen aunque
+// estén vacíos. Si falta su pantalla, aparecen en otra.
+workspace "1" { open-on-output "Samsung Electric Company Odyssey G80HS HNAL500017"; }
+workspace "2" { open-on-output "Samsung Electric Company Odyssey G80HS HNAL500017"; }
+workspace "3" { open-on-output "Samsung Electric Company Odyssey G80HS HNAL500017"; }
+workspace "4" { open-on-output "Samsung Electric Company Odyssey G80HS HNAL500017"; }
+workspace "5" { open-on-output "Samsung Electric Company Odyssey G80HS HNAL500017"; }
+workspace "6" { open-on-output "LG Electronics LG SDQHD 204NTVS2F111"; }
+workspace "7" { open-on-output "LG Electronics LG SDQHD 204NTVS2F111"; }
+workspace "8" { open-on-output "LG Electronics LG SDQHD 204NTVS2F111"; }
+workspace "9" { open-on-output "LG Electronics LG SDQHD 204NTVS2F111"; }
+
 layout {
-    gaps 16
+    // Huecos de 12 px, los mismos que los márgenes de la barra flotante.
+    gaps 12
     center-focused-column "never"
+    // Escritorios transparentes: el fondo vive en el telón (regla de capa de
+    // abajo), así que se queda quieto al cambiar de escritorio y asoma por
+    // los huecos. Sin swaybg se ve el backdrop-color de overview.
+    background-color "transparent"
 
     preset-column-widths {
         proportion 0.33333
@@ -45,26 +100,225 @@ layout {
     }
     default-column-width { proportion 0.5; }
 
-    // Colores de docs/DESIGN.md: teal para el foco, grafito para el resto.
+    // Tema del escritorio (docs/DESIGN.md, «Escritorio niri»): el foco lleva
+    // el degradado del fondo, del dorado al coral. Las demás ventanas, un filo
+    // blanco casi transparente.
     focus-ring {
         width 3
-        active-color "#6CB6B0"
-        inactive-color "#424242"
+        active-gradient from="#FFD08A" to="#F27482" angle=135 in="oklab"
+        inactive-color "#FFFFFF24"
+        urgent-color "#FF5F6D"
     }
 
     border {
         off
     }
+
+    // Sombra suave y neutra: separa las ventanas del fondo por profundidad,
+    // no por bordes, como los paneles de VS Code se separan por tono.
+    shadow {
+        on
+        softness 28
+        spread 4
+        offset x=0 y=6
+        color "#00000080"
+        inactive-color "#00000050"
+    }
+
+    // El trazo teal que aparece sobre el borde superior de Ghostty no sale de
+    // aquí ni de insert-hint: es la barra de progreso del propio Ghostty
+    // (secuencia OSC 9;4, que Claude Code emite mientras trabaja). Se quita,
+    // si se quiere, con `progress-style = false` en la configuración de Ghostty.
+    tab-indicator {
+        hide-when-single-tab
+        place-within-column
+        gap 6
+        width 4
+        corner-radius 2
+        active-color "#FF9A5C"
+        inactive-color "#FFFFFF40"
+        urgent-color "#FF5F6D"
+    }
+
+    insert-hint {
+        color "#FF9A5C40"
+    }
 }
 
+// Vista general (Mod+O): fondo un paso más oscuro que el lienzo, y el fondo
+// de pantalla dentro de él (regla de capa de abajo).
+overview {
+    zoom 0.45
+    backdrop-color "#07232E"
+}
+
+layer-rule {
+    match namespace="^wallpaper$"
+    place-within-backdrop true
+}
+
+// Lanzador: panel translúcido con el fondo desenfocado detrás. El desenfoque
+// va en modo xray (el predeterminado): niri desenfoca el fondo una sola vez y
+// lo reutiliza. La barra y los avisos no entran: su superficie es mayor que lo
+// que se ve (huecos entre islas, márgenes entre avisos) y niri desenfocaría
+// también lo transparente. Los nombres de capa salen de `niri msg layers`.
+layer-rule {
+    match namespace="^launcher$"
+
+    geometry-corner-radius 18
+
+    // Las sombras de capa no heredan las de layout: se repiten los valores.
+    shadow {
+        on
+        softness 28
+        spread 4
+        offset x=0 y=6
+        color "#00000080"
+    }
+
+    background-effect {
+        blur true
+    }
+}
+
+// Tarjetas sobre el fondo de pantalla (panel/widgets.py). El reloj, que va
+// suelto, usa otro nombre de capa para quedarse sin desenfoque.
+layer-rule {
+    match namespace="^dotmesh-widget$"
+
+    geometry-corner-radius 18
+
+    background-effect {
+        blur true
+    }
+}
+
+// Centro de control, menú de sesión y calendario (panel/): igual que el lanzador, con su radio.
+layer-rule {
+    match namespace="^dotmesh-(panel|energia|calendario)$"
+
+    geometry-corner-radius 24
+
+    shadow {
+        on
+        softness 28
+        spread 4
+        offset x=0 y=6
+        color "#00000080"
+    }
+
+    background-effect {
+        blur true
+    }
+}
+
+// Animaciones algo más firmes que las de fábrica: muelles sin rebote y más
+// rígidos para el movimiento, y apertura y cierre cortos. Sin shaders propios,
+// que no tienen garantía de compatibilidad entre versiones de niri.
+animations {
+    workspace-switch {
+        spring damping-ratio=1.0 stiffness=1200 epsilon=0.0001
+    }
+    horizontal-view-movement {
+        spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
+    }
+    window-movement {
+        spring damping-ratio=1.0 stiffness=1000 epsilon=0.0001
+    }
+    window-open {
+        duration-ms 180
+        curve "ease-out-expo"
+    }
+    window-close {
+        duration-ms 140
+        curve "ease-out-quad"
+    }
+}
+
+// Esquinas redondeadas (16 px; los paneles, 18) y recorte del contenido a ese
+// contorno.
+window-rule {
+    geometry-corner-radius 16
+    clip-to-geometry true
+}
+
+// La ventana sin foco baja un punto de opacidad: el foco se lee de un vistazo
+// sin engrosar el anillo. Va en regla aparte para que el radio de arriba se
+// aplique a todas las ventanas y no solo a las que no tienen foco.
+window-rule {
+    match is-focused=false
+    opacity 0.90
+
+    // Sin desenfoque, los trazos del fondo se cuelan entre el texto.
+    background-effect {
+        blur true
+    }
+}
+
+// Brave recuerda que estaba maximizado y se abre pegado a la barra y a los
+// bordes. Se abre a todo el ancho, pero con los huecos y esquinas del resto.
+window-rule {
+    match app-id=r#"^brave-browser$"#
+    open-maximized-to-edges false
+    open-maximized true
+}
+
+cursor {
+    xcursor-theme "Yaru"  // el mismo que fija make gnome-rice
+    xcursor-size 24
+    hide-when-typing
+    hide-after-inactive-ms 3000
+}
+
+screenshot-path "~/Imágenes/Capturas/%Y-%m-%d %H-%M-%S.png"
+
 prefer-no-csd
+
+// Teclas muertas en GTK: sin esto, el snap de Ghostty elige un método de
+// entrada que pierde el acento (´ + a escribe «a»). El método simple compone
+// con la tabla del sistema. Quitar si algún día se usa ibus o fcitx.
+environment {
+    GTK_IM_MODULE "gtk-im-context-simple"
+}
 
 // Barra, notificaciones y agente de polkit. Ver docs/INSTALL.md, «niri en
 // Ubuntu 24.04». xwayland-satellite no va aquí: niri lo arranca solo cuando
 // una aplicación X11 lo necesita, si está en el PATH.
-spawn-at-startup "waybar"
-spawn-at-startup "mako"
+// Fondo: fondo.sh pone Reflejo en el Samsung y Deriva en el LG. swaybg es
+// opcional; sin él queda el color de overview.
+spawn-at-startup "~/.config/niri/fondo.sh"
+// Reloj, commits y uso del equipo sobre el fondo, por debajo de las ventanas.
+spawn-at-startup "~/.config/niri/panel/widgets.py"
+// Bloqueo al suspender (swayidle). No bloquea ni apaga pantallas por falta de uso.
+spawn-at-startup "~/.config/niri/inactividad.sh"
+// Historial del portapapeles (cliphist), en memoria; se vacía al iniciar sesión.
+spawn-at-startup "~/.config/niri/portapapeles.sh" "vigilar"
+// waybar no va aquí: waybar.service (docs/INSTALL.md) lo arranca con
+// graphical-session.target, y arrancarlo también desde niri duplica la barra.
+// mako no va aquí: su paquete trae un servicio de usuario que arranca con la
+// sesión, y lanzarlo también desde niri dejaba el servicio en error.
 spawn-at-startup "/usr/libexec/polkit-mate-authentication-agent-1"
+
+// Conmutador de ventanas recientes. La tecla «Ventana→» del Voyager manda
+// Alt+º (ventanas de la misma aplicación); el atajo por defecto de niri
+// espera la tecla «`» del teclado inglés, que en el español es «º». Declarar
+// binds quita los de serie, así que Alt+Tab se repite aquí. Mod+Tab sigue
+// siendo «ventana anterior» en los binds generales.
+recent-windows {
+    highlight {
+        active-color "#FF9A5C"
+        urgent-color "#FF5F6D"
+        padding 20
+        corner-radius 20
+    }
+
+    binds {
+        Alt+Tab             { next-window; }
+        Alt+Shift+Tab       { previous-window; }
+        Alt+masculine       { next-window filter="app-id"; }
+        Alt+Shift+masculine { previous-window filter="app-id"; }
+    }
+}
 
 hotkey-overlay {
     skip-at-startup
@@ -86,13 +340,21 @@ window-rule {
 }
 
 binds {
-    Mod+Shift+Slash { show-hotkey-overlay; }
+    // Las teclas de los atajos tienen que existir sin AltGr ni Shift en el
+    // teclado español: «/», «[» y «]» no existen, así que la ayuda va en H y
+    // meter o sacar ventanas de una columna, en Shift+coma y Shift+punto.
+    Mod+H { show-hotkey-overlay; }
 
     // Lanzadores. Mod+Espacio hace de paleta, como en OmniWM.
     Mod+Space hotkey-overlay-title="Lanzador: fuzzel" { spawn "fuzzel"; }
+    Mod+N       hotkey-overlay-title="Centro de control" { spawn "~/.config/niri/panel/panel.py"; }
+    Mod+D       hotkey-overlay-title="Reloj y calendario" { spawn "~/.config/niri/panel/calendario.py"; }
+    Mod+C       hotkey-overlay-title="Historial del portapapeles" { spawn "~/.config/niri/portapapeles.sh"; }
     Mod+Shift+T hotkey-overlay-title="Terminal: Ghostty" { spawn "ghostty"; }
     Mod+Escape hotkey-overlay-title="Terminal flotante" { spawn "ghostty" "--gtk-single-instance=false" "--class=com.dotmesh.dropdown"; }
-    Super+Alt+L hotkey-overlay-title="Bloquear: swaylock" { spawn "swaylock"; }
+    // Mod+L es el de diario; Alt no está en la capa base del Voyager.
+    Mod+L       hotkey-overlay-title="Bloquear" { spawn "~/.config/niri/bloqueo.sh"; }
+    Super+Alt+L hotkey-overlay-title=null { spawn "~/.config/niri/bloqueo.sh"; }
 
     // Foco y movimiento. Al llegar al borde pasan a la otra pantalla, como
     // crossesMonitorAtEdge en OmniWM.
@@ -119,26 +381,28 @@ binds {
     Mod+Shift+Tab       { focus-workspace-previous; }
     Mod+O repeat=false  { toggle-overview; }
 
+    // Los números van entre comillas: son nombres, no posiciones, y por eso
+    // valen desde cualquier pantalla. focus=false: la ventana se va y el foco se queda.
     // Con Shift, niri reconoce la tecla por su símbolo sin Shift: Mod+Shift+1
     // es la tecla 1 aunque el layout español escriba «!».
-    Mod+1 { focus-workspace 1; }
-    Mod+2 { focus-workspace 2; }
-    Mod+3 { focus-workspace 3; }
-    Mod+4 { focus-workspace 4; }
-    Mod+5 { focus-workspace 5; }
-    Mod+6 { focus-workspace 6; }
-    Mod+7 { focus-workspace 7; }
-    Mod+8 { focus-workspace 8; }
-    Mod+9 { focus-workspace 9; }
-    Mod+Shift+1 { move-window-to-workspace 1; }
-    Mod+Shift+2 { move-window-to-workspace 2; }
-    Mod+Shift+3 { move-window-to-workspace 3; }
-    Mod+Shift+4 { move-window-to-workspace 4; }
-    Mod+Shift+5 { move-window-to-workspace 5; }
-    Mod+Shift+6 { move-window-to-workspace 6; }
-    Mod+Shift+7 { move-window-to-workspace 7; }
-    Mod+Shift+8 { move-window-to-workspace 8; }
-    Mod+Shift+9 { move-window-to-workspace 9; }
+    Mod+1 { focus-workspace "1"; }
+    Mod+2 { focus-workspace "2"; }
+    Mod+3 { focus-workspace "3"; }
+    Mod+4 { focus-workspace "4"; }
+    Mod+5 { focus-workspace "5"; }
+    Mod+6 { focus-workspace "6"; }
+    Mod+7 { focus-workspace "7"; }
+    Mod+8 { focus-workspace "8"; }
+    Mod+9 { focus-workspace "9"; }
+    Mod+Shift+1 { move-window-to-workspace "1" focus=false; }
+    Mod+Shift+2 { move-window-to-workspace "2" focus=false; }
+    Mod+Shift+3 { move-window-to-workspace "3" focus=false; }
+    Mod+Shift+4 { move-window-to-workspace "4" focus=false; }
+    Mod+Shift+5 { move-window-to-workspace "5" focus=false; }
+    Mod+Shift+6 { move-window-to-workspace "6" focus=false; }
+    Mod+Shift+7 { move-window-to-workspace "7" focus=false; }
+    Mod+Shift+8 { move-window-to-workspace "8" focus=false; }
+    Mod+Shift+9 { move-window-to-workspace "9" focus=false; }
 
     // Tamaño y disposición, con las mismas letras que OmniWM.
     Mod+Period       { switch-preset-column-width; }
@@ -150,10 +414,13 @@ binds {
     Mod+F            { expand-column-to-available-width; }
     Mod+Shift+F      { maximize-column; }
     Mod+R            { reset-window-height; }
-    Mod+Return       { fullscreen-window; }
+    // Mod+Intro amplía la ventana sin tapar la barra; con Shift, pantalla
+    // completa de verdad (vídeo, presentaciones), que sí la tapa.
+    Mod+Return       { maximize-window-to-edges; }
+    Mod+Shift+Return { fullscreen-window; }
     Mod+T            { toggle-column-tabbed-display; }
-    Mod+BracketLeft  { consume-or-expel-window-left; }
-    Mod+BracketRight { consume-or-expel-window-right; }
+    Mod+Shift+Comma  { consume-or-expel-window-left; }
+    Mod+Shift+Period { consume-or-expel-window-right; }
 
     // Flotantes.
     Mod+V       { toggle-window-floating; }
@@ -166,10 +433,14 @@ binds {
     Ctrl+Print { screenshot-screen; }
     Alt+Print  { screenshot-window; }
 
-    // Teclas multimedia de la capa Meta.
-    XF86AudioRaiseVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1+ -l 1.0"; }
-    XF86AudioLowerVolume allow-when-locked=true { spawn-sh "wpctl set-volume @DEFAULT_AUDIO_SINK@ 0.1-"; }
-    XF86AudioMute        allow-when-locked=true { spawn-sh "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"; }
+    // Teclas multimedia de la capa Meta. Volumen, micrófono y brillo pasan
+    // por osd.sh, que cambia el valor y lo enseña en un aviso de mako.
+    XF86AudioRaiseVolume  allow-when-locked=true { spawn "~/.config/niri/osd.sh" "volume" "up"; }
+    XF86AudioLowerVolume  allow-when-locked=true { spawn "~/.config/niri/osd.sh" "volume" "down"; }
+    XF86AudioMute         allow-when-locked=true { spawn "~/.config/niri/osd.sh" "volume" "mute"; }
+    XF86AudioMicMute      allow-when-locked=true { spawn "~/.config/niri/osd.sh" "mic" "mute"; }
+    XF86MonBrightnessUp   allow-when-locked=true { spawn "~/.config/niri/osd.sh" "brightness" "up"; }
+    XF86MonBrightnessDown allow-when-locked=true { spawn "~/.config/niri/osd.sh" "brightness" "down"; }
     XF86AudioPlay        allow-when-locked=true { spawn-sh "playerctl play-pause"; }
     XF86AudioNext        allow-when-locked=true { spawn-sh "playerctl next"; }
     XF86AudioPrev        allow-when-locked=true { spawn-sh "playerctl previous"; }
@@ -178,7 +449,8 @@ binds {
     // por ejemplo) se queda con los atajos. Mod+Esc es la terminal flotante.
     Mod+Shift+Escape allow-inhibiting=false { toggle-keyboard-shortcuts-inhibit; }
 
-    Mod+Shift+E { quit; }
+    // Ctrl+Alt+Supr conserva la salida de niri, que no depende del menú.
+    Mod+Shift+E hotkey-overlay-title="Apagar, reiniciar o cerrar sesión" { spawn "~/.config/niri/panel/energia.py"; }
     Ctrl+Alt+Delete { quit; }
     Mod+Shift+P { power-off-monitors; }
 }

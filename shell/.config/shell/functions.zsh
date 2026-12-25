@@ -181,3 +181,25 @@ function port_kill() {
     echo "✅ Proceso en puerto $1 terminado"
 }
 
+
+# Historial del terminal en Neovim, en solo lectura: buscar, moverse y copiar
+# con las teclas de vim (q sale). Ctrl+Alt+V desde la línea de órdenes. Solo
+# dentro de un terminal de herdr-core (Retty, Herdr), que es quien guarda el
+# historial; el cliente no ofrece un modo de copia propio.
+hc-historial() {
+    if [[ -z "$HC_TERMINAL_ID" ]] || ! command -v hc >/dev/null; then
+        zle -M "hc-historial: este terminal no es de herdr-core"
+        return 0
+    fi
+    local tmp
+    tmp=$(mktemp "${TMPDIR:-/tmp}/historial.XXXXXX") || return 0
+    if hc read --lines 10000 >| "$tmp" 2>/dev/null && [[ -s "$tmp" ]]; then
+        nvim -R -c 'normal! G' -c 'nnoremap <buffer> q :qa!<CR>' "$tmp" </dev/tty
+    else
+        zle -M "hc-historial: no se pudo leer el historial"
+    fi
+    rm -f "$tmp"
+    zle reset-prompt
+}
+zle -N hc-historial
+bindkey '^[^V' hc-historial

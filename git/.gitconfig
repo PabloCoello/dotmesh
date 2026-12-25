@@ -128,3 +128,8 @@
 	remote = "#A8CBA0"
 [credential]
 	helper = cache --timeout=3600
+
+# Ajustes por máquina (identidad de trabajo, credential helpers…). Va al final
+# para que mande sobre lo anterior; si el fichero no existe, git lo ignora.
+[include]
+	path = ~/.gitconfig.local

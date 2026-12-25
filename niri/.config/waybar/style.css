@@ -1,0 +1,211 @@
+/* Barra en islas con el tema del escritorio (docs/DESIGN.md, «Escritorio
+   niri»). Cada pantalla toma los colores de su fondo: Reflejo por defecto y
+   Deriva en el LG, que waybar marca con la clase de su conector (DP-6). */
+
+@define-color panel rgba(8, 34, 40, 0.72);
+@define-color panel_deriva rgba(7, 27, 33, 0.72);
+@define-color filo rgba(255, 255, 255, 0.10);
+@define-color texto #ffffff;
+@define-color texto2 #BCD0CF;
+@define-color tinta #1d1512;
+@define-color dorado #FFD08A;
+@define-color naranja #FF9A5C;
+@define-color ambar #FFC06E;
+@define-color azul #8DB4FF;
+@define-color alerta #FF8A93;
+
+* {
+    font-family: "Figtree", "JetBrainsMono Nerd Font", sans-serif;
+    font-feature-settings: "tnum";
+    font-size: 14px;
+    font-weight: 500;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: transparent;
+    color: @texto;
+}
+
+tooltip {
+    background: rgba(8, 34, 40, 0.96);
+    border: 1px solid @filo;
+    border-radius: 14px;
+}
+
+tooltip label {
+    /* El calendario del reloj se alinea por columnas de ancho fijo. */
+    font-family: "JetBrainsMono Nerd Font", monospace;
+    font-size: 13px;
+    color: @texto;
+    padding: 6px 8px;
+}
+
+/* Islas */
+#custom-marca,
+#workspaces,
+#clock,
+#mpris,
+#privacy,
+#tray,
+#estado {
+    background: @panel;
+    border: 1px solid @filo;
+    border-radius: 19px;
+}
+
+window#waybar.DP-6 #custom-marca,
+window#waybar.DP-6 #workspaces,
+window#waybar.DP-6 #clock,
+window#waybar.DP-6 #mpris,
+window#waybar.DP-6 #privacy,
+window#waybar.DP-6 #tray,
+window#waybar.DP-6 #estado {
+    background: @panel_deriva;
+}
+
+#custom-marca {
+    min-width: 44px;
+    background-image: url("marca.svg");
+    background-size: 26px 23px;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+window#waybar.DP-6 #custom-marca {
+    background-image: url("marca.svg");
+    background-size: 26px 23px;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* Escritorios: número e iconos de sus ventanas. El que tiene el foco va en
+   una píldora con el acento de su pantalla; el visible en la otra pantalla, en
+   una píldora blanca tenue; los vacíos, en el tono secundario. */
+#workspaces {
+    padding: 0 3px;
+}
+
+#workspaces button.niri-workspace {
+    margin: 3px 1px;
+    padding: 0 10px;
+    min-width: 10px;
+    border-radius: 15px;
+    background: transparent;
+    box-shadow: none;
+    text-shadow: none;
+    color: @texto;
+    transition: background 120ms ease-in-out;
+}
+
+#workspaces button.niri-workspace.empty {
+    color: @texto2;
+}
+
+#workspaces button.niri-workspace:hover {
+    background: rgba(255, 255, 255, 0.10);
+}
+
+#workspaces button.niri-workspace.active {
+    background: rgba(255, 255, 255, 0.16);
+    color: @texto;
+}
+
+#workspaces button.niri-workspace.focused {
+    background: @naranja;
+    color: @tinta;
+}
+
+window#waybar.DP-6 #workspaces button.niri-workspace.focused {
+    background: @ambar;
+    color: #101b1c;
+}
+
+#workspaces button.niri-workspace.focused label {
+    font-weight: 700;
+}
+
+#workspaces button.niri-workspace.urgent {
+    color: @alerta;
+}
+
+#workspaces button.niri-taskbar-btn {
+    margin: 0 0 0 6px;
+    padding: 0;
+    min-width: 18px;
+    background: transparent;
+    box-shadow: none;
+    opacity: 0.75;
+    transition: opacity 120ms ease-in-out;
+}
+
+#workspaces button.active button.niri-taskbar-btn,
+#workspaces button.niri-taskbar-btn:hover {
+    opacity: 1;
+}
+
+/* La ventana enfocada, con un trazo corto bajo su icono. */
+#workspaces button.focused button.niri-taskbar-btn.focused {
+    background: linear-gradient(@tinta, @tinta) no-repeat 50% 92%;
+    background-size: 10px 2px;
+}
+
+#clock {
+    padding: 0 18px;
+}
+
+#mpris {
+    padding: 0 16px;
+    color: @texto2;
+}
+
+#tray {
+    padding: 0 14px;
+}
+
+/* Privacidad: micrófono o pantalla en uso. */
+#privacy {
+    padding: 0 10px;
+}
+
+#privacy-item {
+    padding: 0 4px;
+    color: @azul;
+}
+
+#estado {
+    padding: 0 8px;
+}
+
+#custom-cpu,
+#bluetooth,
+#network,
+#pulseaudio,
+#battery,
+#custom-avisos {
+    padding: 0 8px;
+    color: @texto;
+}
+
+#custom-cpu,
+#custom-avisos.silencio,
+#bluetooth.off,
+#bluetooth.disabled {
+    color: @texto2;
+}
+
+#pulseaudio.muted,
+#battery.warning:not(.charging) {
+    color: @dorado;
+}
+
+#network.disconnected,
+#battery.critical:not(.charging) {
+    color: @alerta;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}

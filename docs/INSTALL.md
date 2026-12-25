@@ -155,6 +155,28 @@ curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 . "$HOME/.cargo/env"
 ```
 
+Las dependencias necesitan que `noble-updates` esté activado en los
+repositorios de apt. Sin él, los paquetes `-dev` piden versiones distintas de
+las bibliotecas ya instaladas y apt rechaza la instalación por dependencias
+incumplidas. Comprueba que aparece:
+
+```bash
+apt-cache policy | grep noble-updates
+```
+
+Si el comando no devuelve nada, añade el repositorio:
+
+```bash
+sudo tee /etc/apt/sources.list.d/noble-updates.sources >/dev/null <<'EOF'
+Types: deb
+URIs: http://es.archive.ubuntu.com/ubuntu/
+Suites: noble-updates
+Components: main restricted universe multiverse
+Signed-By: /usr/share/keyrings/ubuntu-archive-keyring.gpg
+EOF
+sudo apt update
+```
+
 Dependencias de compilación (la lista de la guía oficial para Ubuntu 24.04):
 
 ```bash
@@ -194,26 +216,124 @@ niri solo gestiona las ventanas. Lo demás lo pone cada programa:
 | Pieza | Programa | Para qué |
 |---|---|---|
 | Lanzador | `fuzzel` | abrir aplicaciones con Super+Espacio |
-| Barra | `waybar` | escritorios, reloj, red y sonido |
+| Barra | `waybar` 0.16.0, compilado (ver más abajo) | escritorios, reloj, red y sonido |
 | Notificaciones | `mako-notifier` | muchas aplicaciones fallan sin un servicio de notificaciones |
-| Bloqueo de pantalla | `swaylock` | Super+Alt+L |
+| Bloqueo de pantalla | `gtklock` 4, compilado (ver más abajo), y `swaylock` de reserva | Super+L |
+| Centro de control | `python3-gi`, `gir1.2-gtklayershell-0.1`; `wlsunset` es opcional y añade la luz nocturna | Super+N o la campana de la barra |
+| Reloj y calendario | las del centro de control; `gir1.2-ecal-2.0` es opcional y añade las citas de las cuentas conectadas en la Configuración de GNOME | Super+D o un clic en la hora de la barra |
+| Widgets del fondo | las del centro de control y `git`; cuentan los commits de `~/Documentos/GitHub` o de la carpeta que indique `DOTMESH_REPOS` | automático; al ejecutar `~/.config/niri/panel/widgets.py` se vuelven a colocar y a contar |
+| Menú de sesión | las del centro de control | Super+Shift+E o clic derecho en la marca de la barra; Ctrl+Alt+Supr cierra la sesión sin él |
+| Bloqueo al suspender | `swayidle` | automático; no bloquea ni apaga las pantallas por falta de uso. Para activarlo, `BLOQUEO` y `APAGADO` en `inactividad.sh`, en segundos |
+| Historial del portapapeles | `cliphist`, `wl-clipboard` | Super+C |
+| Fondo de pantalla | `swaybg` | los fondos Reflejo y Deriva; sin él queda un color liso |
 | Agente de polkit | `mate-polkit` | pide la contraseña cuando una aplicación gráfica necesita permisos de administrador |
 | Portales | `xdg-desktop-portal-gnome`, `xdg-desktop-portal-gtk`, `gnome-keyring` | compartir pantalla, diálogos de abrir fichero y llavero de contraseñas |
 | Sonido y multimedia | `wireplumber`, `playerctl` | las teclas de volumen y reproducción de la capa Meta |
+| Indicador de volumen y brillo | `libnotify-bin` | `osd.sh` enseña el valor en un aviso de mako; el brillo se cambia por logind, sin paquetes añadidos |
 
 ```bash
-sudo apt install fuzzel waybar mako-notifier swaylock mate-polkit \
-  xdg-desktop-portal-gnome xdg-desktop-portal-gtk gnome-keyring playerctl
+sudo apt install fuzzel mako-notifier swaylock swaybg mate-polkit \
+  xdg-desktop-portal-gnome xdg-desktop-portal-gtk gnome-keyring playerctl \
+  libnotify-bin python3-gi gir1.2-gtklayershell-0.1 wlsunset \
+  swayidle cliphist wl-clipboard
 ```
+
+El texto de la barra, el lanzador y los avisos usa Figtree, que instala
+`make niri-config`. Los iconos salen de `JetBrainsMono Nerd Font`, que Ubuntu no
+empaqueta; sin ella no se ven. Se instala para el usuario desde la publicación de Nerd Fonts:
+
+```bash
+mkdir -p ~/.local/share/fonts/JetBrainsMonoNerd
+curl -fL https://github.com/ryanoasis/nerd-fonts/releases/latest/download/JetBrainsMono.tar.xz \
+  | tar -xJ -C ~/.local/share/fonts/JetBrainsMonoNerd
+fc-cache -f
+```
+
+Waybar también se compila. Ubuntu 24.04 trae la versión 0.9.24, que no incluye
+los módulos de niri, y la barra de dotmesh los usa para los escritorios. Estas dependencias se suman a las
+del paso 1:
+
+```bash
+sudo apt install meson ninja-build scdoc wayland-protocols libgtkmm-3.0-dev \
+  libjsoncpp-dev libsigc++-2.0-dev libnl-3-dev libnl-genl-3-dev libpulse-dev \
+  libplayerctl-dev libdbusmenu-gtk3-dev libupower-glib-dev \
+  libxkbregistry-dev libhowardhinnant-date-dev libgirepository1.0-dev
+```
+
+La barra enseña en cada escritorio su número y los iconos de sus aplicaciones.
+Waybar 0.16.0 oculta el número al activar los iconos y los dibuja borrosos en
+pantallas con escala 2; el parche de `scripts/patches/` corrige ambas cosas.
+Meson descarga el código de `fmt`, `spdlog` y `gtk-layer-shell` y lo incluye en
+el binario. Ejecuta los comandos desde la raíz de dotmesh:
+
+```bash
+git clone --branch 0.16.0 --depth 1 https://github.com/Alexays/Waybar.git ~/src/Waybar
+git -C ~/src/Waybar apply "$PWD/scripts/patches/waybar-0.16.0-iconos-escritorio.patch"
+cd ~/src/Waybar
+meson subprojects download fmt spdlog gtk-layer-shell
+meson setup build --prefix=/usr/local --buildtype=release \
+  -Dtests=disabled -Dcava=disabled -Dgps=disabled -Dwireplumber=disabled \
+  -Dniri=true -Dmpris=enabled -Dpipewire=enabled -Dpulseaudio=enabled \
+  -Dlibnl=enabled -Ddbusmenu-gtk=enabled -Dupower_glib=enabled
+ninja -C build
+sudo install -Dm755 build/waybar         /usr/local/bin/waybar
+sudo install -Dm644 build/waybar.service /etc/systemd/user/waybar.service
+systemctl --user daemon-reload
+systemctl --user enable waybar.service
+```
+
+La configuración de niri no arranca waybar, porque de eso se encarga
+`waybar.service` al abrir la sesión gráfica. Si el paquete `waybar` de Ubuntu
+está instalado, puede quedarse: el binario de `/usr/local/bin` y el servicio de
+`/etc/systemd/user` tienen prioridad sobre los suyos. Para volver a la versión
+de Ubuntu, borra esos dos ficheros y repite el `daemon-reload`.
+
+La pantalla de bloqueo con hora usa gtklock 4, que también se compila. El de
+Ubuntu 24.04 (2.1) bloquea con un protocolo que niri no admite. Hasta que esté
+instalado, Super+L usa swaylock. Su biblioteca `gtk-session-lock` queda incluida
+en el binario, y el parche añade los mensajes en castellano. Ejecuta los comandos
+desde la raíz de dotmesh:
+
+```bash
+sudo apt install libpam0g-dev gettext
+git clone --branch v0.2.0 --depth 1 https://github.com/Cu3PO42/gtk-session-lock.git ~/src/gtk-session-lock
+git clone --branch v4.0.0 --depth 1 https://github.com/jovanlanik/gtklock.git ~/src/gtklock
+git -C ~/src/gtklock apply "$PWD/scripts/patches/gtklock-4.0.0-castellano.patch"
+cd ~/src/gtk-session-lock
+meson setup build --prefix="$PWD/salida" --libdir=lib --buildtype=release \
+  -Ddefault_library=static -Dintrospection=false -Dvapi=false
+ninja -C build install
+cd ~/src/gtklock
+PKG_CONFIG_PATH=~/src/gtk-session-lock/salida/lib/pkgconfig \
+  meson setup build --prefix=/usr/local --sysconfdir=/etc --buildtype=release
+ninja -C build
+sudo meson install -C build --no-rebuild
+```
+
+La instalación copia también `/etc/pam.d/gtklock`, sin el que gtklock rechazaría
+cualquier contraseña. `bloqueo.sh` comprueba que existe antes de usarlo.
 
 La configuración arranca el agente de polkit desde
 `/usr/libexec/polkit-mate-authentication-agent-1`. Si `make health` no lo
 encuentra, busca la ruta con `dpkg -L mate-polkit | grep agent` y corrígela en
 `niri/.config/niri/config.kdl`.
 
-waybar arranca con su configuración por defecto, pensada para sway: los
-módulos de sway salen vacíos. dotmesh todavía no trae una configuración de
-waybar para niri.
+El paquete `niri/` trae también la configuración de waybar, mako, fuzzel, gtklock
+y swaylock, el centro de control, los fondos y la fuente; `make niri-config` lo enlaza junto a la de niri.
+El detalle está en [DESIGN.md](DESIGN.md), «Escritorio niri».
+
+Con una gráfica NVIDIA, instala además este perfil del controlador. Sin él, niri
+retiene memoria de vídeo que ya no usa: unos 100 MB pasan a ser más de 1 GB. Se
+aplica al volver a entrar en la sesión:
+
+```bash
+sudo install -Dm644 scripts/nvidia/50-niri-memoria-de-video.json \
+  /etc/nvidia/nvidia-application-profiles-rc.d/50-niri-memoria-de-video.json
+```
+
+Si las ventanas parpadean al cambiar de tamaño, mira con `nvidia-smi` cuánta
+memoria queda libre. Un modelo local puede ocuparla casi entera, y entonces el
+kernel registra «Failed to allocate NVKMS memory» (`journalctl -k`).
 
 ### 3. Aplicaciones X11
 
@@ -225,7 +345,7 @@ arranca solo cuando una de ellas lo pide, siempre que esté en el `PATH`. Ubuntu
 
 ```bash
 sudo apt install xwayland libxcb1-dev libxcb-cursor-dev
-git clone --depth 1 https://github.com/Supreeeme/xwayland-satellite.git ~/src/xwayland-satellite
+git clone --branch v0.8.3 --depth 1 https://github.com/Supreeeme/xwayland-satellite.git ~/src/xwayland-satellite
 cd ~/src/xwayland-satellite
 cargo build --release --locked
 install -Dm755 target/release/xwayland-satellite ~/.local/bin/xwayland-satellite
@@ -237,14 +357,28 @@ compilar: esta lista no se ha probado en una instalación limpia.
 ### 4. Enlazar la configuración y entrar
 
 ```bash
-make niri-config     # enlaza ~/.config/niri/config.kdl y lo valida con niri validate
+make niri-config     # enlaza niri y el resto del escritorio, y valida niri
 make health          # comprueba niri, su configuración y las piezas del paso 2
 ```
 
 Cierra la sesión de GNOME, elige **niri** en la rueda de la pantalla de inicio
-y entra. Dentro, `niri msg outputs` da los nombres de las pantallas, para fijar
-su posición en el bloque `output` de la configuración. Super+Shift+/ muestra los
-atajos principales.
+y entra. La sesión empieza con el escritorio vacío: Super+Espacio abre el
+lanzador, Super+Shift+T una terminal y Super+H muestra los atajos principales.
+
+`niri msg outputs` da los nombres, los modos y la posición de las pantallas. La
+disposición común va en los bloques `output` de `niri/.config/niri/config.kdl`.
+Lo que solo valga para una máquina va en `~/.config/niri/pantallas-local.kdl`,
+que queda fuera del repositorio y tiene prioridad. Hace falta, por ejemplo, con
+el Samsung Odyssey G80HS: es 6K, pero anuncia 4K como modo preferido y niri
+elige ese si no se le indica otro.
+
+```kdl
+output "Samsung Electric Company Odyssey G80HS HNAL500017" {
+    mode "6144x3456@59.994"
+    scale 2
+    position x=0 y=0
+}
+```
 
 Qué atajos usa la configuración y cómo se corresponden con OmniWM está en
 [TECLADO.md](TECLADO.md).

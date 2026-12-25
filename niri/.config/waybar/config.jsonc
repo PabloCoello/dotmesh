@@ -1,0 +1,140 @@
+// Barra de niri en islas (docs/DESIGN.md, «Escritorio niri»): marca y
+// escritorios a la izquierda, fecha y hora al centro, estado a la derecha. La
+// barra es transparente y cada isla lleva su panel. Estilos en style.css; los
+// recarga solo al guardar. Los cambios de este fichero piden
+// `systemctl --user reload waybar`.
+{
+    "layer": "top",
+    "position": "top",
+    "height": 38,
+    "margin-top": 12,
+    "margin-left": 12,
+    "margin-right": 12,
+    "spacing": 10,
+    "reload_style_on_change": true,
+
+    "modules-left": ["custom/marca", "niri/workspaces"],
+    "modules-center": ["clock"],
+    "modules-right": ["mpris", "privacy", "tray", "group/estado"],
+
+    "group/estado": {
+        "orientation": "inherit",
+        "modules": ["custom/cpu", "bluetooth", "network", "pulseaudio", "battery", "custom/avisos"]
+    },
+
+    // La marca de deriva la pone style.css como imagen de fondo. Clic para el
+    // lanzador; clic derecho para el menú de sesión.
+    "custom/marca": {
+        "format": " ",
+        "tooltip": false,
+        "on-click": "fuzzel",
+        "on-click-right": "~/.config/niri/panel/energia.py"
+    },
+
+    // waybar no tiene módulo de historial: cpu.sh guarda ocho muestras.
+    "custom/cpu": {
+        "exec": "~/.config/waybar/cpu.sh",
+        "return-type": "json",
+        "format": "{}"
+    },
+
+    // Campana: clic para el centro de control; clic derecho para «no molestar».
+    "custom/avisos": {
+        "exec": "~/.config/waybar/avisos.sh",
+        "return-type": "json",
+        "interval": "once",
+        "signal": 8,
+        "on-click": "~/.config/niri/panel/panel.py",
+        "on-click-right": "~/.config/waybar/avisos.sh toggle"
+    },
+
+    "bluetooth": {
+        "format": "󰂯",
+        "format-connected": "󰂱",
+        "format-off": "󰂲",
+        "format-disabled": "󰂲",
+        "format-no-controller": "",
+        "tooltip-format": "Bluetooth: {status}",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "XDG_CURRENT_DESKTOP=GNOME gnome-control-center bluetooth"
+    },
+
+    // Cada escritorio, con su número (el de Super+N) y los iconos de sus
+    // ventanas en el orden de las columnas. Los números son únicos entre
+    // pantallas (config.kdl de niri); keep-named oculta el escritorio sin
+    // número que niri deja siempre al final. Clic en el número: va al
+    // escritorio; en un icono: enfoca esa ventana; clic central: la cierra.
+    // show-label sale del parche de scripts/patches/ (docs/INSTALL.md).
+    "niri/workspaces": {
+        "format": "{name}",
+        "display-condition": "keep-named",
+        "workspace-taskbar": {
+            "enable": true,
+            "icon-size": 18,
+            "show-label": true
+        }
+    },
+
+    "clock": {
+        // Fecha en el tono secundario y hora en seminegrita. La L pide los
+        // nombres de día y mes en el idioma de `locale`.
+        "format": "<span color='#BCD0CF'>{0:L%a %d %b}</span>   <span weight='600'>{0:%H:%M}</span>",
+        "locale": "es_ES.UTF-8",
+        "tooltip": false,
+        "on-click": "~/.config/niri/panel/calendario.py"
+    },
+
+    // Lo que suena; desaparece en pausa y sin reproductor.
+    "mpris": {
+        "format": "󰎆  {title} · {artist}",
+        "format-paused": "",
+        "format-stopped": "",
+        "title-len": 36,
+        "artist-len": 24,
+        "tooltip-format": "{player}: {title} · {artist} · {album}"
+    },
+
+    // Aparece solo mientras algo usa el micrófono o comparte la pantalla.
+    // waybar no vigila la cámara.
+    "privacy": {
+        "icon-size": 14,
+        "icon-spacing": 6,
+        "transition-duration": 200,
+        "modules": [
+            { "type": "screenshare", "tooltip": true, "tooltip-icon-size": 16 },
+            { "type": "audio-in", "tooltip": true, "tooltip-icon-size": 16 }
+        ]
+    },
+
+    "tray": {
+        "icon-size": 15,
+        "spacing": 10
+    },
+
+    "pulseaudio": {
+        "format": "{icon}  {volume} %",
+        "format-muted": "󰝟",
+        "format-icons": { "default": ["󰕿", "󰖀", "󰕾"], "headphone": "󰋋" },
+        "scroll-step": 5,
+        "on-click": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle",
+        "tooltip-format": "{desc}"
+    },
+
+    "network": {
+        "format-wifi": "󰤨",
+        "format-ethernet": "󰈀",
+        "format-disconnected": "󰤭",
+        "tooltip-format-wifi": "{essid} · {signalStrength}% · {ipaddr}",
+        "tooltip-format-ethernet": "{ifname} · {ipaddr}"
+    },
+
+    "battery": {
+        "states": { "warning": 25, "critical": 10 },
+        "format": "{icon}  {capacity} %",
+        "format-charging": "󰂄  {capacity} %",
+        "format-plugged": "󰚥  {capacity} %",
+        "format-icons": ["󰁺", "󰁼", "󰁾", "󰂀", "󰁹"],
+        "tooltip-format": "{timeTo}"
+    }
+}

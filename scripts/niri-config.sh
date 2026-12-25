@@ -1,10 +1,12 @@
 #!/usr/bin/env bash
 # niri-config.sh
-# Enlaza ~/.config/niri/config.kdl al paquete niri/ de dotmesh. Idempotente.
-# No-op fuera de Linux y en WSL. No instala niri: eso está en docs/INSTALL.md.
+# Enlaza el paquete niri/ de dotmesh: la configuración de niri y el tema de
+# su escritorio (waybar, mako, fuzzel, gtklock, swaylock, fondos y la fuente Figtree).
+# Idempotente. No-op fuera de Linux y en WSL.
+# No instala niri ni sus piezas: eso está en docs/INSTALL.md.
 #
 # niri escribe su configuración por defecto la primera vez que arranca. Si ya
-# existe un config.kdl que no es el enlace de dotmesh, se mueve a
+# existe alguno de estos ficheros y no es el enlace de dotmesh, se mueve a
 # ~/dotfiles-backup/<fecha>/ antes de enlazar, para que stow no choque con él.
 
 set -e
@@ -25,16 +27,24 @@ if ! command -v stow >/dev/null; then
     exit 1
 fi
 
-if [ -e "$TARGET" ] && [ ! -L "$TARGET" ]; then
-    BACKUP_DIR="$HOME/dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
-    mkdir -p "$BACKUP_DIR"
-    mv "$TARGET" "$BACKUP_DIR/niri-config.kdl"
-    echo "  ok  config.kdl anterior movido a $BACKUP_DIR"
-fi
+BACKUP_DIR="$HOME/dotfiles-backup/$(date +%Y%m%d-%H%M%S)"
+cd "$DOTMESH/niri"
+find . -type f -not -path './scripts/*' -not -name .stow-local-ignore | sed 's|^\./||' | while read -r rel; do
+    dest="$HOME/$rel"
+    if [ -e "$dest" ] && [ ! -L "$dest" ]; then
+        mkdir -p "$BACKUP_DIR/$(dirname "$rel")"
+        mv "$dest" "$BACKUP_DIR/$rel"
+        echo "  ok  $rel anterior movido a $BACKUP_DIR"
+    fi
+done
+cd "$DOTMESH"
 
-mkdir -p "$HOME/.config/niri"
 stow --no-folding -d "$DOTMESH" -t "$HOME" niri
-echo "  ok  ~/.config/niri/config.kdl enlazado a dotmesh"
+echo "  ok  niri, waybar, mako, fuzzel, gtklock y swaylock enlazados a dotmesh"
+
+if command -v fc-cache >/dev/null; then
+    fc-cache "$HOME/.local/share/fonts" || echo "  --  fc-cache ha fallado: Figtree puede no verse hasta la próxima sesión"
+fi
 
 if command -v niri >/dev/null; then
     if niri validate -c "$TARGET"; then

@@ -16,6 +16,12 @@ configura dotmesh para ello y qué falta todavía.
 | Shell y editor | Ctrl | Ctrl | Ctrl |
 | Componer caracteres | Opt | AltGr | AltGr |
 
+En Ubuntu, la tecla de Bloq Mayús del Voyager es Super: los atajos de niri
+salen directos desde la capa base, y los de aplicación van con el Ctrl de
+arriba a la derecha o con las teclas de edición de Nav. En macOS y Windows esa
+tecla sigue siendo Cmd y Ctrl, y el modificador del gestor de ventanas sale de
+«WM 1×» en Nav.
+
 Añadir Shift a un atajo del gestor de ventanas hace la misma acción moviendo la
 ventana en vez del foco. Por eso en macOS el modificador del gestor es Ctrl+Opt+Cmd
 y no Hyper (⌃⌥⇧⌘): Hyper ya incluye Shift, y «WM+Shift+flecha» llegaría igual que
@@ -105,16 +111,25 @@ La instalación de niri en Ubuntu 24.04 está en [INSTALL.md](INSTALL.md). Super
 | Mover, también a otra pantalla | WM+Shift+flechas | Super+Shift+flechas |
 | Ventana anterior | WM+Tab | Super+Tab |
 | Escritorio anterior / siguiente | WM+PgUp / PgDn | Super+PgUp / PgDn (niri los apila en vertical) |
-| Ir al escritorio N / llevar la ventana | WM+N / WM+Shift+N | Super+N / Super+Shift+N |
+| Ir al escritorio N / llevar la ventana | WM+N / WM+Shift+N | Super+N / Super+Shift+N (1-5 en el Samsung, 6-9 en el LG; al llevarla, el foco no se mueve) |
 | Escritorio anterior (ida y vuelta) | WM+Shift+Tab | Super+Shift+Tab |
 | Vista general | WM+O | Super+O |
 | Tamaños predefinidos | WM+. / WM+, | Super+. / Super+, |
 | Columna más estrecha / ancha | WM+− / WM+= | Super+− / Super++ |
 | Expandir / todo el ancho | WM+F / WM+Shift+F | Super+F / Super+Shift+F |
 | Alto inicial | WM+R | Super+R |
-| Pantalla completa | WM+Enter | Super+Enter |
+| Ampliar sin tapar la barra | sin equivalente | Super+Enter |
+| Pantalla completa | WM+Enter | Super+Shift+Enter |
 | Columna en pestañas | WM+T | Super+T |
 | Flotante ↔ mosaico / saltar el foco | WM+V / WM+Shift+V | Super+V / Super+Shift+V |
+| Meter o sacar la ventana de la columna vecina | sin equivalente | Super+Shift+, / Super+Shift+. |
+| Ventanas de la misma aplicación (tecla «Ventana→») | Cmd+º | Alt+º |
+| Bloquear la pantalla | el del sistema | Super+L |
+| Centro de control | sin equivalente | Super+N |
+| Reloj y calendario | sin equivalente | Super+D |
+| Apagar, reiniciar o cerrar sesión | el del sistema | Super+Shift+E |
+| Historial del portapapeles | sin equivalente | Super+C |
+| Lista de atajos | sin equivalente | Super+H |
 | Paleta / lanzador | WM+Espacio | Super+Espacio (fuzzel) |
 | Terminal flotante | WM+Esc | Super+Esc (abre un Ghostty flotante nuevo) |
 
@@ -122,6 +137,10 @@ niri no tiene scratchpad, ni terminal desplegable que se esconda, ni deshacer,
 ni un segundo layout: esos atajos de OmniWM no tienen equivalente. Super+Esc,
 que en niri suspende los atajos, pasa a Super+Shift+Esc. Ctrl+Alt+letra queda
 libre para Ghostty.
+
+Los atajos de niri solo usan teclas que el teclado español tiene sin AltGr ni
+Shift: niri compara la tecla sin modificadores, así que «/», «[» y «]» no se
+pueden pulsar.
 
 Los nombres de las acciones salen de la configuración por defecto de niri
 26.04, salvo `focus-window-previous` y `focus-workspace-previous`, que no

@@ -1,0 +1,149 @@
+diff --git a/include/modules/niri/workspace.hpp b/include/modules/niri/workspace.hpp
+index cba7322..d8c2a7f 100644
+--- a/include/modules/niri/workspace.hpp
++++ b/include/modules/niri/workspace.hpp
+@@ -1,5 +1,6 @@
+ #pragma once
+ 
++#include <giomm/icon.h>
+ #include <gtkmm/box.h>
+ #include <gtkmm/button.h>
+ #include <gtkmm/image.h>
+@@ -39,7 +40,7 @@ class Workspace {
+ 
+   void rebuildTaskbar(const std::vector<Json::Value>& my_windows);
+ 
+-  Glib::RefPtr<Gdk::Pixbuf> loadIcon(const std::string& app_id, int size);
++  Glib::RefPtr<Gio::Icon> findIcon(const std::string& app_id, int size);
+ 
+   Workspaces& manager_;
+   uint64_t id_;
+diff --git a/man/waybar-niri-workspaces.5.scd b/man/waybar-niri-workspaces.5.scd
+index 636081a..5ca1728 100644
+--- a/man/waybar-niri-workspaces.5.scd
++++ b/man/waybar-niri-workspaces.5.scd
+@@ -106,6 +106,11 @@ If none of the sorting options are enabled, workspaces keep their output/index o
+ 		default: 16 ++
+ 		Size of the icons in the workspace taskbar.
+ 
++	*show-label*: ++
++		typeof: bool ++
++		default: false ++
++		Keep the workspace label (see *format*) before the icons.
++
+ *ignore-workspaces*: ++
+ 	typeof: array ++
+ 	default: [] ++
+diff --git a/src/modules/niri/workspace.cpp b/src/modules/niri/workspace.cpp
+index e157685..96e628f 100644
+--- a/src/modules/niri/workspace.cpp
++++ b/src/modules/niri/workspace.cpp
+@@ -6,6 +6,7 @@
+ #include <spdlog/spdlog.h>
+ #include <giomm/desktopappinfo.h>
+ #include <giomm/icon.h>
++#include <giomm/themedicon.h>
+ 
+ #include <algorithm>
+ 
+@@ -129,8 +130,8 @@ void Workspace::update(const Json::Value& data, const std::vector<Json::Value>&
+     });
+ 
+     rebuildTaskbar(my_windows);
+-    taskbar_box_.show();
+-    label_.hide();
++    taskbar_box_.set_visible(!my_windows.empty());
++    label_.set_visible(taskbar_cfg["show-label"].asBool());
+   } else {
+     taskbar_buttons_.clear();
+     taskbar_box_.hide();
+@@ -176,9 +177,13 @@ void Workspace::rebuildTaskbar(const std::vector<Json::Value>& my_windows) {
+ 
+     if (is_new || entry.app_id != app_id) {
+       entry.app_id = app_id;
+-      auto pixbuf = loadIcon(app_id, icon_size);
+-      if (pixbuf) entry.image.set(pixbuf);
+-      Gtk::Widget& child = pixbuf ? static_cast<Gtk::Widget&>(entry.image) : entry.label;
++      // A Gio::Icon rather than a pixbuf: GTK renders it at the scale of each output.
++      const auto icon = findIcon(app_id, icon_size);
++      if (icon) {
++        entry.image.set(Glib::RefPtr<const Gio::Icon>(icon), Gtk::ICON_SIZE_MENU);
++        entry.image.set_pixel_size(icon_size);
++      }
++      Gtk::Widget& child = icon ? static_cast<Gtk::Widget&>(entry.image) : entry.label;
+       if (btn.get_child() != &child) {
+         if (btn.get_child() != nullptr) btn.remove();
+         btn.add(child);
+@@ -243,52 +248,27 @@ void Workspace::rebuildTaskbar(const std::vector<Json::Value>& my_windows) {
+ 
+ // ── Icon loading ─────────────────────────────────────────────────────────────
+ 
+-Glib::RefPtr<Gdk::Pixbuf> Workspace::loadIcon(const std::string& app_id, int size) {
+-    if (app_id.empty()) return {};
+-    auto app_info = Gio::DesktopAppInfo::create(app_id + ".desktop");
+-        
+-    if (app_info) {
+-        auto icon = app_info->get_icon();
+-        if (icon) {
+-          auto theme = Gtk::IconTheme::get_default();
+-          auto icon_info = theme->lookup_icon(icon, size, Gtk::ICON_LOOKUP_FORCE_SIZE);
+-        
+-          if (icon_info) {
+-              try {
+-                  
+-                  return icon_info.load_icon(); 
+-              } catch (...) {
+-                
+-              }
+-          }
+-      }
+-    }
+-
+-    auto theme = Gtk::IconTheme::get_default();
+-    
+-    auto tryLoad = [&](const std::string& name) -> Glib::RefPtr<Gdk::Pixbuf> {
+-        if (!theme->has_icon(name)) return {};
+-        try {
+-            return theme->load_icon(name, size, Gtk::ICON_LOOKUP_FORCE_SIZE);
+-        } catch (...) {
+-            return {};
+-        }
+-    };
+-
+-    if (auto pb = tryLoad(app_id)) return pb;
++Glib::RefPtr<Gio::Icon> Workspace::findIcon(const std::string& app_id, int size) {
++  if (app_id.empty()) return {};
++  auto theme = Gtk::IconTheme::get_default();
+ 
+-    std::string lower = app_id;
+-    std::transform(lower.begin(), lower.end(), lower.begin(), ::tolower);
+-    if (auto pb = tryLoad(lower)) return pb;
+-
+-    auto dot = app_id.rfind('.');
+-    if (dot != std::string::npos) {
+-        std::string last = app_id.substr(dot + 1);
+-        std::transform(last.begin(), last.end(), last.begin(), ::tolower);
+-        if (auto pb = tryLoad(last)) return pb;
+-    }
++  if (auto app_info = Gio::DesktopAppInfo::create(app_id + ".desktop")) {
++    auto icon = app_info->get_icon();
++    if (icon && theme->lookup_icon(icon, size, Gtk::ICON_LOOKUP_FORCE_SIZE)) return icon;
++  }
+ 
+-    return {};
++  auto lower = [](std::string str) {
++    std::transform(str.begin(), str.end(), str.begin(), ::tolower);
++    return str;
++  };
++  std::vector<std::string> names{app_id, lower(app_id)};
++  if (const auto dot = app_id.rfind('.'); dot != std::string::npos) {
++    names.push_back(lower(app_id.substr(dot + 1)));
++  }
++  for (const auto& name : names) {
++    if (theme->has_icon(name)) return Gio::ThemedIcon::create(name);
++  }
++  return {};
+ }
+ 
+ }  // namespace waybar::modules::niri
+\ No newline at end of file
